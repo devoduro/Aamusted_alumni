@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Printer System') }}</title>
+    <title>{{ config('app.name', 'AAMUSTED Alumni Management System') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,17 +78,17 @@
         [x-cloak] { display: none !important; }
         
         .gradient-bg {
-            background: linear-gradient(135deg, #0ea5e9 0%, #075985 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #520C30 100%);
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, #0ea5e9 0%, #075985 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         
         .gradient-border {
-            border-image: linear-gradient(135deg, #0ea5e9 0%, #075985 100%) 1;
+            border-image: linear-gradient(135deg, #9E1C60 0%, #520C30 100%) 1;
         }
     </style>
     

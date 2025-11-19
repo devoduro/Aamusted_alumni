@@ -119,13 +119,22 @@
 
                     <!-- Member Selection Dropdown -->
                     <div id="member-selection" class="md:col-span-2 hidden">
-                        <label for="member_id" class="block text-sm font-semibold text-gray-800 mb-2">Select Your Profile</label>
-                        <select name="member_id" id="member_id" class="block w-full px-4 py-3 bg-white/50 backdrop-blur-sm border-2 border-gray-200/50 rounded-2xl focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-300 text-gray-900 font-medium shadow-sm hover:shadow-md">
-                            <option value="">Select your member profile</option>
+                        <label for="member_id" class="block text-sm font-semibold text-gray-800 mb-2">
+                            <i class="fas fa-search mr-2 text-primary-500"></i>Select Your Profile
+                        </label>
+                        <select name="member_id" id="member_id" class="member-select block w-full px-4 py-3 bg-white/50 backdrop-blur-sm border-2 border-gray-200/50 rounded-2xl focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-300 text-gray-900 font-medium shadow-sm hover:shadow-md">
+                            <option value="">Search by name or student ID...</option>
                             @foreach($members ?? [] as $member)
-                                <option value="{{ $member->id }}">{{ $member->full_name }} ({{ $member->member_id }})</option>
+                                <option value="{{ $member->id }}" 
+                                        data-name="{{ $member->full_name }}"
+                                        data-index="{{ $member->student_id ?? $member->member_id }}">
+                                    {{ $member->full_name }} ({{ $member->student_id ?? $member->member_id }})
+                                </option>
                             @endforeach
                         </select>
+                        <p class="mt-2 text-xs text-gray-500">
+                            <i class="fas fa-info-circle mr-1"></i>Type your name or student ID to search
+                        </p>
                     </div>
 
                     <!-- Manual Information -->
@@ -229,9 +238,118 @@
     </div>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    .select2-container--default .select2-selection--single {
+        border: 2px solid rgba(229, 231, 235, 0.5) !important;
+        border-radius: 1rem !important;
+        height: auto !important;
+        padding: 0.75rem 1rem !important;
+        background: rgba(255, 255, 255, 0.5) !important;
+        backdrop-filter: blur(8px) !important;
+    }
+    
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: #9E1C60 !important;
+        box-shadow: 0 0 0 4px rgba(158, 28, 96, 0.2) !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #111827 !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
+    }
+    
+    .select2-dropdown {
+        border: 2px solid #9E1C60 !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 10px 25px rgba(158, 28, 96, 0.15) !important;
+    }
+    
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%) !important;
+    }
+    
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(158, 28, 96, 0.1) !important;
+        color: #9E1C60 !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field {
+        border: 2px solid #e5e7eb !important;
+        border-radius: 0.5rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field:focus {
+        border-color: #9E1C60 !important;
+        outline: none !important;
+    }
+    
+    .select2-results__option {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .member-option-name {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    
+    .member-option-index {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-left: 0.5rem;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+$(document).ready(function() {
+    // Initialize Select2 with custom search
+    if ($('#member_id').length) {
+        $('#member_id').select2({
+            placeholder: 'Search by name or student ID...',
+            allowClear: true,
+            width: '100%',
+            dropdownAutoWidth: true,
+            minimumResultsForSearch: 0,
+            matcher: function(params, data) {
+                if ($.trim(params.term) === '') return data;
+                if (typeof data.text === 'undefined') return null;
+                
+                var term = params.term.toLowerCase();
+                var $option = $(data.element);
+                var name = ($option.data('name') || '').toString().toLowerCase();
+                var index = ($option.data('index') || '').toString().toLowerCase();
+                var text = data.text.toLowerCase();
+                
+                if (name.indexOf(term) > -1 || index.indexOf(term) > -1 || text.indexOf(term) > -1) {
+                    return data;
+                }
+                return null;
+            },
+            templateResult: function(data) {
+                if (!data.id) return data.text;
+                var $option = $(data.element);
+                var name = $option.data('name');
+                var index = $option.data('index');
+                if (!name || !index) return data.text;
+                return $('<div class="member-option"><span class="member-option-name">' + name + '</span><span class="member-option-index">(' + index + ')</span></div>');
+            },
+            templateSelection: function(data) {
+                if (!data.id) return data.text;
+                var $option = $(data.element);
+                var name = $option.data('name');
+                var index = $option.data('index');
+                if (!name || !index) return data.text;
+                return name + ' (' + index + ')';
+            }
+        });
+        console.log('Select2 initialized for admin donation form');
+    }
+
     // Amount button handlers
     document.querySelectorAll('.amount-btn').forEach(btn => {
         btn.addEventListener('click', function() {
@@ -252,6 +370,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 manualInfo.classList.add('hidden');
                 document.getElementById('donor_name').required = false;
                 document.getElementById('donor_email').required = false;
+                setTimeout(function() { $('#member_id').select2('open'); }, 100);
             } else {
                 memberSelection.classList.add('hidden');
                 manualInfo.classList.remove('hidden');

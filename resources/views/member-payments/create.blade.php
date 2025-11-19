@@ -49,23 +49,26 @@
                         </div>
                     </label>
                     <div class="relative">
-                        <select name="member_id" id="member_id" required class="w-full rounded-2xl border-2 border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 transition-all duration-200 py-4 px-5 text-slate-700 font-medium bg-white/80 backdrop-blur-sm @error('member_id') border-red-400 focus:border-red-500 focus:ring-red-100 @enderror">
-                            <option value="" class="text-slate-400">Choose an alumni member...</option>
+                        <select name="student_id" id="student_id" required class="member-select w-full rounded-2xl border-2 border-slate-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 transition-all duration-200 py-4 px-5 text-slate-700 font-medium bg-white/80 backdrop-blur-sm @error('student_id') border-red-400 focus:border-red-500 focus:ring-red-100 @enderror">
+                            <option value="">Search by name or student ID...</option>
                             @foreach($members as $member)
-                                <option value="{{ $member->id }}" {{ old('member_id') == $member->id ? 'selected' : '' }} class="py-2">
-                                    {{ $member->first_name }} {{ $member->last_name }} • {{ $member->member_id }}
+                                <option value="{{ $member->id }}" 
+                                        data-name="{{ $member->first_name }} {{ $member->last_name }}"
+                                        data-index="{{ $member->student_id ?? $member->member_id }}"
+                                        {{ old('student_id') == $member->id ? 'selected' : '' }}>
+                                    {{ $member->first_name }} {{ $member->last_name }} ({{ $member->student_id ?? $member->member_id }})
                                 </option>
                             @endforeach
                         </select>
-                        <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                            <i class="fas fa-chevron-down text-slate-400"></i>
-                        </div>
                     </div>
-                    @error('member_id')
+                    @error('student_id')
                         <p class="mt-2 text-sm text-red-600 flex items-center">
                             <i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}
                         </p>
                     @enderror
+                    <p class="mt-2 text-xs text-slate-500">
+                        <i class="fas fa-search mr-1"></i>Type to search by name or student ID
+                    </p>
                 </div>
 
                 <!-- Payment Type and Amount Row -->
@@ -298,14 +301,163 @@
     </div>
 </div>
 
-@push('scripts')
-<script>
-// Auto-focus on member selection
-document.addEventListener('DOMContentLoaded', function() {
-    const memberSelect = document.getElementById('member_id');
-    if (memberSelect) {
-        memberSelect.focus();
+@push('styles')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    /* Custom Select2 styling for AAMUSTED brand */
+    .select2-container--default .select2-selection--single {
+        border: 2px solid #e2e8f0 !important;
+        border-radius: 1rem !important;
+        height: auto !important;
+        padding: 0.75rem 1.25rem !important;
+        background: rgba(255, 255, 255, 0.8) !important;
+        backdrop-filter: blur(8px) !important;
     }
+    
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: #9E1C60 !important;
+        box-shadow: 0 0 0 4px rgba(158, 28, 96, 0.1) !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #334155 !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: #94a3b8 !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 100% !important;
+        right: 1rem !important;
+    }
+    
+    .select2-dropdown {
+        border: 2px solid #9E1C60 !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 10px 25px rgba(158, 28, 96, 0.15) !important;
+    }
+    
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%) !important;
+    }
+    
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(158, 28, 96, 0.1) !important;
+        color: #9E1C60 !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field {
+        border: 2px solid #e2e8f0 !important;
+        border-radius: 0.75rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field:focus {
+        border-color: #9E1C60 !important;
+        outline: none !important;
+    }
+    
+    .select2-results__option {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    /* Member info styling in dropdown */
+    .member-option-name {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    
+    .member-option-index {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-left: 0.5rem;
+    }
+</style>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Select2 with custom search
+    $('#student_id').select2({
+        placeholder: 'Search by name or student ID...',
+        allowClear: true,
+        width: '100%',
+        matcher: function(params, data) {
+            // If there are no search terms, return all data
+            if ($.trim(params.term) === '') {
+                return data;
+            }
+            
+            // Skip if there is no 'children' property
+            if (typeof data.text === 'undefined') {
+                return null;
+            }
+            
+            // Get the search term
+            var term = params.term.toLowerCase();
+            
+            // Get the option element
+            var $option = $(data.element);
+            var name = $option.data('name') ? $option.data('name').toLowerCase() : '';
+            var index = $option.data('index') ? $option.data('index').toLowerCase() : '';
+            var text = data.text.toLowerCase();
+            
+            // Search in name, index number, or full text
+            if (name.indexOf(term) > -1 || index.indexOf(term) > -1 || text.indexOf(term) > -1) {
+                return data;
+            }
+            
+            return null;
+        },
+        templateResult: function(data) {
+            if (!data.id) {
+                return data.text;
+            }
+            
+            var $option = $(data.element);
+            var name = $option.data('name');
+            var index = $option.data('index');
+            
+            if (!name || !index) {
+                return data.text;
+            }
+            
+            var $result = $(
+                '<div class="member-option">' +
+                    '<span class="member-option-name">' + name + '</span>' +
+                    '<span class="member-option-index">(' + index + ')</span>' +
+                '</div>'
+            );
+            
+            return $result;
+        },
+        templateSelection: function(data) {
+            if (!data.id) {
+                return data.text;
+            }
+            
+            var $option = $(data.element);
+            var name = $option.data('name');
+            var index = $option.data('index');
+            
+            if (!name || !index) {
+                return data.text;
+            }
+            
+            return name + ' (' + index + ')';
+        }
+    });
+    
+    // Auto-focus on member selection
+    setTimeout(function() {
+        $('#student_id').select2('open');
+    }, 300);
 });
 </script>
 @endpush

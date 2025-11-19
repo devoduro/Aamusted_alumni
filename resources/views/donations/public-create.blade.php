@@ -191,12 +191,19 @@
                         Select Your Member Profile *
                     </label>
                     <select name="member_id" id="member_id"
-                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500">
-                        <option value="">Search and select your name...</option>
+                            class="member-select w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500">
+                        <option value="">Search by name or student ID...</option>
                         @foreach($members as $member)
-                            <option value="{{ $member->id }}">{{ $member->full_name }} ({{ $member->member_id }})</option>
+                            <option value="{{ $member->id }}" 
+                                    data-name="{{ $member->full_name }}"
+                                    data-index="{{ $member->student_id ?? $member->member_id }}">
+                                {{ $member->full_name }} ({{ $member->student_id }})
+                            </option>
                         @endforeach
                     </select>
+                    <p class="mt-2 text-xs text-gray-500">
+                        <i class="fas fa-info-circle mr-1"></i>Type your name or student ID to search
+                    </p>
                 </div>
 
                 <!-- Non-Member Information (Shown by default) -->
@@ -314,9 +321,159 @@
     </div>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    /* Custom Select2 styling for AAMUSTED brand */
+    .select2-container--default .select2-selection--single {
+        border: 2px solid #d1d5db !important;
+        border-radius: 0.75rem !important;
+        height: auto !important;
+        padding: 0.75rem 1rem !important;
+        background: white !important;
+    }
+    
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: #9E1C60 !important;
+        box-shadow: 0 0 0 4px rgba(158, 28, 96, 0.1) !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #374151 !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: #9ca3af !important;
+    }
+    
+    .select2-dropdown {
+        border: 2px solid #9E1C60 !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0 10px 25px rgba(158, 28, 96, 0.15) !important;
+    }
+    
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%) !important;
+    }
+    
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(158, 28, 96, 0.1) !important;
+        color: #9E1C60 !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field {
+        border: 2px solid #e5e7eb !important;
+        border-radius: 0.5rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field:focus {
+        border-color: #9E1C60 !important;
+        outline: none !important;
+    }
+    
+    .select2-results__option {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .member-option-name {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    
+    .member-option-index {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-left: 0.5rem;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+// Wait for jQuery and Select2 to be fully loaded
+$(document).ready(function() {
+    // Initialize Select2 for member selection with custom search
+    if ($('#member_id').length) {
+        $('#member_id').select2({
+            placeholder: 'Search by name or student ID...',
+            allowClear: true,
+            width: '100%',
+            dropdownAutoWidth: true,
+            minimumResultsForSearch: 0, // Always show search box
+            matcher: function(params, data) {
+                // If there are no search terms, return all data
+                if ($.trim(params.term) === '') {
+                    return data;
+                }
+                
+                // Do not display the item if there is no 'text' property
+                if (typeof data.text === 'undefined') {
+                    return null;
+                }
+                
+                // Get search term in lowercase
+                var term = params.term.toLowerCase();
+                
+                // Get the option element and its data attributes
+                var $option = $(data.element);
+                var name = ($option.data('name') || '').toString().toLowerCase();
+                var index = ($option.data('index') || '').toString().toLowerCase();
+                var text = data.text.toLowerCase();
+                
+                // Search in name, index, or full text
+                if (name.indexOf(term) > -1 || index.indexOf(term) > -1 || text.indexOf(term) > -1) {
+                    return data;
+                }
+                
+                // Return null if the term should not be displayed
+                return null;
+            },
+            templateResult: function(data) {
+                if (!data.id) {
+                    return data.text;
+                }
+                
+                var $option = $(data.element);
+                var name = $option.data('name');
+                var index = $option.data('index');
+                
+                if (!name || !index) {
+                    return data.text;
+                }
+                
+                var $result = $(
+                    '<div class="member-option">' +
+                        '<span class="member-option-name">' + name + '</span>' +
+                        '<span class="member-option-index">(' + index + ')</span>' +
+                    '</div>'
+                );
+                
+                return $result;
+            },
+            templateSelection: function(data) {
+                if (!data.id) {
+                    return data.text;
+                }
+                
+                var $option = $(data.element);
+                var name = $option.data('name');
+                var index = $option.data('index');
+                
+                if (!name || !index) {
+                    return data.text;
+                }
+                
+                return name + ' (' + index + ')';
+            }
+        });
+        
+        console.log('Select2 initialized successfully');
+    }
+    
+    // Rest of the form functionality
     const form = document.getElementById('donation-form');
     const amountInput = document.getElementById('amount');
     const amountBtns = document.querySelectorAll('.amount-btn');
@@ -352,6 +509,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('member_id').required = true;
                 document.getElementById('donor_name').required = false;
                 document.getElementById('donor_email').required = false;
+                // Open Select2 dropdown when member option is selected
+                setTimeout(function() {
+                    $('#member_id').select2('open');
+                }, 100);
             } else {
                 memberSection.classList.add('hidden');
                 nonMemberSection.classList.remove('hidden');

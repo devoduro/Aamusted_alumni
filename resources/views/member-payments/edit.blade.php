@@ -26,17 +26,23 @@
                     <label for="member_id" class="block text-sm font-medium text-gray-700 mb-2">
                         <i class="fas fa-user mr-2 text-blue-500"></i>Member *
                     </label>
-                    <select name="member_id" id="member_id" required class="w-full rounded-xl border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @error('member_id') border-red-500 @enderror">
-                        <option value="">Select a member</option>
+                    <select name="member_id" id="member_id" required class="member-select w-full rounded-xl border-gray-300 focus:border-emerald-500 focus:ring-emerald-500 @error('member_id') border-red-500 @enderror">
+                        <option value="">Search by name or student ID...</option>
                         @foreach($members as $member)
-                            <option value="{{ $member->id }}" {{ (old('member_id', $payment->member_id) == $member->id) ? 'selected' : '' }}>
-                                {{ $member->first_name }} {{ $member->last_name }} ({{ $member->member_id }})
+                            <option value="{{ $member->id }}" 
+                                    data-name="{{ $member->first_name }} {{ $member->last_name }}"
+                                    data-index="{{ $member->student_id ?? $member->member_id }}"
+                                    {{ (old('member_id', $payment->member_id) == $member->id) ? 'selected' : '' }}>
+                                {{ $member->first_name }} {{ $member->last_name }} ({{ $member->student_id ?? $member->member_id }})
                             </option>
                         @endforeach
                     </select>
                     @error('member_id')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
+                    <p class="mt-2 text-xs text-gray-500">
+                        <i class="fas fa-search mr-1"></i>Type to search by name or student ID
+                    </p>
                 </div>
 
                 <!-- Payment Type and Amount Row -->
@@ -218,4 +224,145 @@
         @endif
     </div>
 </div>
+@push('styles')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    /* Custom Select2 styling for AAMUSTED brand */
+    .select2-container--default .select2-selection--single {
+        border: 2px solid #e2e8f0 !important;
+        border-radius: 0.75rem !important;
+        height: auto !important;
+        padding: 0.625rem 1rem !important;
+        background: white !important;
+    }
+    
+    .select2-container--default.select2-container--focus .select2-selection--single {
+        border-color: #10b981 !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #374151 !important;
+        font-weight: 500 !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
+    }
+    
+    .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: #9ca3af !important;
+    }
+    
+    .select2-dropdown {
+        border: 2px solid #10b981 !important;
+        border-radius: 0.75rem !important;
+        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15) !important;
+    }
+    
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    }
+    
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(16, 185, 129, 0.1) !important;
+        color: #10b981 !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field {
+        border: 2px solid #e2e8f0 !important;
+        border-radius: 0.5rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .select2-search--dropdown .select2-search__field:focus {
+        border-color: #10b981 !important;
+        outline: none !important;
+    }
+    
+    .select2-results__option {
+        padding: 0.75rem 1rem !important;
+    }
+    
+    .member-option-name {
+        font-weight: 600;
+        color: #1e293b;
+    }
+    
+    .member-option-index {
+        font-size: 0.875rem;
+        color: #64748b;
+        margin-left: 0.5rem;
+    }
+</style>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    $('#member_id').select2({
+        placeholder: 'Search by name or student ID...',
+        allowClear: true,
+        width: '100%',
+        matcher: function(params, data) {
+            if ($.trim(params.term) === '') {
+                return data;
+            }
+            
+            if (typeof data.text === 'undefined') {
+                return null;
+            }
+            
+            var term = params.term.toLowerCase();
+            var $option = $(data.element);
+            var name = $option.data('name') ? $option.data('name').toLowerCase() : '';
+            var index = $option.data('index') ? $option.data('index').toLowerCase() : '';
+            var text = data.text.toLowerCase();
+            
+            if (name.indexOf(term) > -1 || index.indexOf(term) > -1 || text.indexOf(term) > -1) {
+                return data;
+            }
+            
+            return null;
+        },
+        templateResult: function(data) {
+            if (!data.id) {
+                return data.text;
+            }
+            
+            var $option = $(data.element);
+            var name = $option.data('name');
+            var index = $option.data('index');
+            
+            if (!name || !index) {
+                return data.text;
+            }
+            
+            var $result = $(
+                '<div class="member-option">' +
+                    '<span class="member-option-name">' + name + '</span>' +
+                    '<span class="member-option-index">(' + index + ')</span>' +
+                '</div>'
+            );
+            
+            return $result;
+        },
+        templateSelection: function(data) {
+            if (!data.id) {
+                return data.text;
+            }
+            
+            var $option = $(data.element);
+            var name = $option.data('name');
+            var index = $option.data('index');
+            
+            if (!name || !index) {
+                return data.text;
+            }
+            
+            return name + ' (' + index + ')';
+        }
+    });
+});
+</script>
+@endpush
 @endsection

@@ -67,6 +67,9 @@
         }
     </script>
     
+    <!-- jQuery (required for Select2) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
@@ -78,7 +81,7 @@
         [x-cloak] { display: none !important; }
         
         .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #520C30 100%);
         }
         
         .alumni-gradient {
@@ -86,7 +89,7 @@
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
