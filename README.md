@@ -1,5 +1,5 @@
 # AAMUSTED Alumni Database System
-**AAMUSTED Old Students Association Management Platform**
+**AAMUSTED Alumni Association Management Platform**
 
 A comprehensive alumni management system designed specifically for AAMUSTED (Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development) Old Students Association with full Student ID integration.
 

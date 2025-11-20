@@ -4,19 +4,19 @@
 @section('subtitle', 'Share career opportunities with the AAMUSTED alumni community')
 
 @section('content')
-<!-- Job Creation Form with Glass Morphism -->
-<div class="relative min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50">
+<!-- Job Creation Form with AAMUSTED Branding -->
+<div class="relative min-h-screen" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.03) 0%, rgba(245, 173, 24, 0.03) 100%);">
     <!-- Background Pattern -->
     <div class="absolute inset-0 bg-white/40 backdrop-blur-sm"></div>
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-600/5 via-secondary-600/5 to-accent-600/5"></div>
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.02) 0%, rgba(245, 173, 24, 0.02) 100%);"></div>
     
     <div class="relative z-10 py-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Header -->
             <div class="text-center mb-12">
-                <div class="w-20 h-20 bg-gradient-to-br from-accent-500 to-accent-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
-                    <i class="fas fa-plus text-white text-3xl"></i>
+                <div class="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
+                    <i class="fas fa-briefcase-medical text-white text-3xl"></i>
                 </div>
                 <h1 class="text-4xl font-bold mb-4" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
                     Post a Job Opportunity
@@ -29,10 +29,29 @@
             <form action="{{ route('jobs.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
                 @csrf
                 
+                <!-- Validation Errors -->
+                @if ($errors->any())
+                    <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-circle text-red-500 text-2xl"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h3 class="text-lg font-bold text-red-800 mb-2">Please fix the following errors:</h3>
+                                <ul class="list-disc list-inside space-y-1 text-red-700">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+                
                 <!-- Job Basic Information -->
                 <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
                     <div class="flex items-center mb-8">
-                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg mr-4">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mr-4" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
                             <i class="fas fa-briefcase text-white text-lg"></i>
                         </div>
                         <div>
@@ -58,12 +77,16 @@
                                    placeholder="Company or Organization Name">
                         </div>
 
-                        <!-- Company Logo -->
+                        <!-- Job Flyer/Poster -->
                         <div>
-                            <label for="company_logo" class="block text-sm font-bold text-gray-800 mb-3">Company Logo</label>
-                            <input type="file" name="company_logo" id="company_logo" accept="image/*"
+                            <label for="job_flyer" class="block text-sm font-bold text-gray-800 mb-3">
+                                <i class="fas fa-image mr-2" style="color: #F5AD18;"></i>Job Flyer/Poster
+                            </label>
+                            <input type="file" name="job_flyer" id="job_flyer" accept="image/*,application/pdf"
                                    class="block w-full px-4 py-4 bg-white border-2 border-gray-300 rounded-2xl focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 transition-all duration-300">
-                            <p class="text-sm text-gray-500 mt-2">PNG, JPG, GIF up to 2MB</p>
+                            <p class="text-sm text-gray-500 mt-2">
+                                <i class="fas fa-info-circle mr-1"></i>Upload job flyer or poster (PNG, JPG, PDF up to 5MB)
+                            </p>
                         </div>
 
                         <!-- Location -->
@@ -88,7 +111,7 @@
                 <!-- Job Details -->
                 <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
                     <div class="flex items-center mb-8">
-                        <div class="w-12 h-12 bg-gradient-to-br from-secondary-500 to-secondary-600 rounded-2xl flex items-center justify-center shadow-lg mr-4">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mr-4" style="background: linear-gradient(135deg, #F5AD18 0%, #9E1C60 100%);">
                             <i class="fas fa-cogs text-white text-lg"></i>
                         </div>
                         <div>
@@ -104,23 +127,11 @@
                             <select name="job_type" id="job_type" required
                                     class="block w-full px-4 py-4 bg-white border-2 border-gray-300 rounded-2xl focus:ring-4 focus:ring-secondary-500/20 focus:border-secondary-500 transition-all duration-300 text-gray-900 font-semibold shadow-lg hover:shadow-xl">
                                 <option value="">Select Job Type</option>
-                                <option value="full-time" {{ old('job_type') == 'full-time' ? 'selected' : '' }}>Full Time</option>
-                                <option value="part-time" {{ old('job_type') == 'part-time' ? 'selected' : '' }}>Part Time</option>
-                                <option value="contract" {{ old('job_type') == 'contract' ? 'selected' : '' }}>Contract</option>
-                                <option value="freelance" {{ old('job_type') == 'freelance' ? 'selected' : '' }}>Freelance</option>
-                                <option value="internship" {{ old('job_type') == 'internship' ? 'selected' : '' }}>Internship</option>
-                            </select>
-                        </div>
-
-                        <!-- Employment Type -->
-                        <div>
-                            <label for="employment_type" class="block text-sm font-bold text-gray-800 mb-3">Employment Type *</label>
-                            <select name="employment_type" id="employment_type" required
-                                    class="block w-full px-4 py-4 bg-white border-2 border-gray-300 rounded-2xl focus:ring-4 focus:ring-secondary-500/20 focus:border-secondary-500 transition-all duration-300 text-gray-900 font-semibold shadow-lg hover:shadow-xl">
-                                <option value="">Select Employment Type</option>
-                                <option value="permanent" {{ old('employment_type') == 'permanent' ? 'selected' : '' }}>Permanent</option>
-                                <option value="temporary" {{ old('employment_type') == 'temporary' ? 'selected' : '' }}>Temporary</option>
-                                <option value="contract" {{ old('employment_type') == 'contract' ? 'selected' : '' }}>Contract</option>
+                                <option value="Full Time" {{ old('job_type') == 'Full Time' ? 'selected' : '' }}>Full Time</option>
+                                <option value="Part Time" {{ old('job_type') == 'Part Time' ? 'selected' : '' }}>Part Time</option>
+                                <option value="Contract" {{ old('job_type') == 'Contract' ? 'selected' : '' }}>Contract</option>
+                                <option value="Freelance" {{ old('job_type') == 'Freelance' ? 'selected' : '' }}>Freelance</option>
+                                <option value="Internship" {{ old('job_type') == 'Internship' ? 'selected' : '' }}>Internship</option>
                             </select>
                         </div>
 
@@ -130,10 +141,10 @@
                             <select name="experience_level" id="experience_level" required
                                     class="block w-full px-4 py-4 bg-white border-2 border-gray-300 rounded-2xl focus:ring-4 focus:ring-secondary-500/20 focus:border-secondary-500 transition-all duration-300 text-gray-900 font-semibold shadow-lg hover:shadow-xl">
                                 <option value="">Select Experience Level</option>
-                                <option value="entry" {{ old('experience_level') == 'entry' ? 'selected' : '' }}>Entry Level</option>
-                                <option value="mid" {{ old('experience_level') == 'mid' ? 'selected' : '' }}>Mid Level</option>
-                                <option value="senior" {{ old('experience_level') == 'senior' ? 'selected' : '' }}>Senior Level</option>
-                                <option value="executive" {{ old('experience_level') == 'executive' ? 'selected' : '' }}>Executive</option>
+                                <option value="Entry Level" {{ old('experience_level') == 'Entry Level' ? 'selected' : '' }}>Entry Level</option>
+                                <option value="Mid Level" {{ old('experience_level') == 'Mid Level' ? 'selected' : '' }}>Mid Level</option>
+                                <option value="Senior Level" {{ old('experience_level') == 'Senior Level' ? 'selected' : '' }}>Senior Level</option>
+                                <option value="Executive" {{ old('experience_level') == 'Executive' ? 'selected' : '' }}>Executive</option>
                             </select>
                         </div>
 
@@ -150,7 +161,7 @@
                 <!-- Salary Information -->
                 <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
                     <div class="flex items-center mb-8">
-                        <div class="w-12 h-12 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center shadow-lg mr-4">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mr-4" style="background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);">
                             <i class="fas fa-dollar-sign text-white text-lg"></i>
                         </div>
                         <div>
@@ -193,7 +204,7 @@
                 <!-- Job Description -->
                 <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
                     <div class="flex items-center mb-8">
-                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg mr-4">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mr-4" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
                             <i class="fas fa-file-alt text-white text-lg"></i>
                         </div>
                         <div>
@@ -237,6 +248,12 @@
                             <p class="text-sm text-gray-500 mt-2">Separate multiple benefits with commas</p>
                         </div>
                     </div>
+                </div>
+
+                <!-- Application Information -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mr-4" style="background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);">
                             <i class="fas fa-paper-plane text-white text-lg"></i>
                         </div>
                         <div>
@@ -294,21 +311,21 @@
 
                 <!-- Submit Button -->
                 <div class="text-center pb-12">
-                    <button type="submit" class="inline-flex items-center px-12 py-5 bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-bold text-lg rounded-3xl hover:from-primary-700 hover:to-secondary-700 transition-all duration-300 shadow-2xl hover:shadow-3xl transform hover:scale-105">
+                    <button type="submit" class="inline-flex items-center px-12 py-5 text-white font-bold text-lg rounded-3xl transition-all duration-300 shadow-2xl hover:shadow-3xl transform hover:scale-105" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
                         <i class="fas fa-briefcase mr-4 text-xl"></i>
                         <span>Post Job Opportunity</span>
                     </button>
                     <div class="mt-6 flex items-center justify-center space-x-6 text-sm text-gray-600">
                         <div class="flex items-center">
-                            <i class="fas fa-users mr-2 text-primary-600"></i>
+                            <i class="fas fa-users mr-2" style="color: #9E1C60;"></i>
                             <span>Reach Alumni Network</span>
                         </div>
                         <div class="flex items-center">
-                            <i class="fas fa-eye mr-2 text-secondary-600"></i>
+                            <i class="fas fa-eye mr-2" style="color: #F5AD18;"></i>
                             <span>Professional Visibility</span>
                         </div>
                         <div class="flex items-center">
-                            <i class="fas fa-handshake mr-2 text-accent-600"></i>
+                            <i class="fas fa-handshake mr-2" style="color: #228B22;"></i>
                             <span>Quality Candidates</span>
                         </div>
                     </div>

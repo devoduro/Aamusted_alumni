@@ -1,0 +1,52 @@
+# Laravel specific
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+
+# IDE specific
+/.fleet
+/.idea
+/.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Laravel Mix / Vite
+/public/css
+/public/js
+/public/mix-manifest.json
+/public/build
+
+# Logs
+*.log
+storage/logs/*.log
+
+# Cache
+/bootstrap/cache/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Uploads (keep directory structure but ignore files)
+/storage/app/public/*
+!/storage/app/public/.gitignore
+
+# Testing
+.phpunit.cache
+/coverage
+
+# Backup files
+*.sql
+*.backup

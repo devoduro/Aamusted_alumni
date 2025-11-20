@@ -33,17 +33,19 @@ class UserController extends Controller
      */
     public function updateProfile(Request $request)
     {
-        $user = Auth::user();
+        // Check which guard is authenticated
+        $isMember = Auth::guard('member')->check();
+        $user = $isMember ? Auth::guard('member')->user() : Auth::user();
+        
         $rules = [
-            'name' => 'required|string|max:255',
             'email' => [
                 'required',
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($user->id),
+                Rule::unique($isMember ? 'members' : 'users')->ignore($user->id),
             ],
-            'profile_photo' => 'nullable|image|max:2048',
+            'profile_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
 
         // Handle password change
@@ -68,7 +70,6 @@ class UserController extends Controller
         }
 
         $userData = [
-            'name' => $request->input('name'),
             'email' => $request->input('email'),
         ];
 
@@ -78,16 +79,17 @@ class UserController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             // Delete old profile photo if exists
-            if ($user->profile_photo) {
-                \Storage::disk('public')->delete($user->profile_photo);
+            if ($user->photo_path) {
+                \Storage::disk('public')->delete($user->photo_path);
             }
             
             $path = $request->file('profile_photo')->store('profile-photos', 'public');
-            $userData['profile_photo'] = $path;
+            $userData[$isMember ? 'photo_path' : 'profile_photo'] = $path;
             
             // Debug logging
             \Log::info('Profile photo uploaded', [
                 'user_id' => $user->id,
+                'user_type' => $isMember ? 'member' : 'user',
                 'file_path' => $path,
                 'full_path' => storage_path('app/public/' . $path)
             ]);

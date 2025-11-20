@@ -26,3 +26,12 @@ Route::middleware(['web', 'auth'])->group(function () {
 
 // Public API routes for attendance
 Route::get('/members/search', [App\Http\Controllers\Api\MemberController::class, 'search'])->name('api.members.search');
+
+// Academic structure API routes (public for registration forms)
+Route::prefix('academic')->group(function () {
+    Route::get('/faculties', [App\Http\Controllers\Api\AcademicController::class, 'getFaculties']);
+    Route::get('/departments', [App\Http\Controllers\Api\AcademicController::class, 'getDepartments']);
+    Route::get('/departments/faculty/{facultyId}', [App\Http\Controllers\Api\AcademicController::class, 'getDepartmentsByFaculty']);
+    Route::get('/programs', [App\Http\Controllers\Api\AcademicController::class, 'getPrograms']);
+    Route::get('/programs/department/{departmentId}', [App\Http\Controllers\Api\AcademicController::class, 'getProgramsByDepartment']);
+});

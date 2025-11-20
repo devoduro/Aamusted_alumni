@@ -17,6 +17,7 @@ class Faculty extends Model
         'dean',
         'contact_email',
         'contact_phone',
+        'campus',
         'is_active'
     ];
 
@@ -31,6 +32,12 @@ class Faculty extends Model
     }
 
     public function members()
+    {
+        return $this->hasMany(Member::class, 'faculty_id');
+    }
+
+    // Legacy relationship (deprecated)
+    public function membersByName()
     {
         return $this->hasMany(Member::class, 'faculty', 'name');
     }

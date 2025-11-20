@@ -225,14 +225,14 @@
             </div>
             
             <form method="GET" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-8 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <!-- Search Input -->
                     <div class="lg:col-span-2">
                         <div class="relative">
                             <input type="text" 
                                    name="search" 
                                    value="{{ request('search') }}"
-                                   placeholder="Search by name or Student ID..."
+                                   placeholder="Search by name, email, phone or Student ID..."
                                    class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent transition-all duration-200 bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
                             <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                         </div>
@@ -248,36 +248,6 @@
                         </select>
                     </div>
 
-                    <!-- Faculty Filter -->
-                    <div>
-                        <select name="faculty" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
-                            <option value="">All Faculties</option>
-                            @foreach($faculties as $faculty)
-                                <option value="{{ $faculty }}" {{ request('faculty') == $faculty ? 'selected' : '' }}>{{ $faculty }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <!-- Department Filter -->
-                    <div>
-                        <select name="department" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
-                            <option value="">All Departments</option>
-                            @foreach($departments as $department)
-                                <option value="{{ $department }}" {{ request('department') == $department ? 'selected' : '' }}>{{ $department }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <!-- Hall Filter -->
-                    <div>
-                        <select name="hall" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
-                            <option value="">All Halls</option>
-                            @foreach($halls as $hall)
-                                <option value="{{ $hall }}" {{ request('hall') == $hall ? 'selected' : '' }}>{{ $hall }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
                     <!-- Verification Status Filter -->
                     <div>
                         <select name="verification" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
@@ -286,11 +256,52 @@
                             <option value="pending" {{ request('verification') == 'pending' ? 'selected' : '' }}>Pending</option>
                         </select>
                     </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Faculty Filter -->
+                    <div>
+                        <select name="faculty_id" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
+                            <option value="">All Faculties</option>
+                            @foreach($faculties as $faculty)
+                                <option value="{{ $faculty->id }}" {{ request('faculty_id') == $faculty->id ? 'selected' : '' }}>{{ $faculty->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Department Filter -->
+                    <div>
+                        <select name="department_id" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
+                            <option value="">All Departments</option>
+                            @foreach($departments as $department)
+                                <option value="{{ $department->id }}" {{ request('department_id') == $department->id ? 'selected' : '' }}>{{ $department->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Program Filter -->
+                    <div>
+                        <select name="program_id" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
+                            <option value="">All Programs</option>
+                            @foreach($programs as $program)
+                                <option value="{{ $program->id }}" {{ request('program_id') == $program->id ? 'selected' : '' }}>{{ $program->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Campus Filter -->
+                    <div>
+                        <select name="campus" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent bg-white" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';">
+                            <option value="">All Campuses</option>
+                            <option value="Kumasi" {{ request('campus') == 'Kumasi' ? 'selected' : '' }}>Kumasi</option>
+                            <option value="Mampong" {{ request('campus') == 'Mampong' ? 'selected' : '' }}>Mampong</option>
+                        </select>
+                    </div>
 
                     <!-- Search Button -->
                     <div>
                         <button type="submit" class="w-full px-4 py-3 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105" style="background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);" onmouseover="this.style.background='linear-gradient(135deg, #8B1854 0%, #6D1439 100%)';" onmouseout="this.style.background='linear-gradient(135deg, #9E1C60 0%, #811844 100%)';">
-                            <i class="fas fa-search mr-2"></i>Search
+                            <i class="fas fa-search mr-2"></i>Filter
                         </button>
                     </div>
                 </div>
@@ -382,6 +393,12 @@
                                 <div class="flex items-center text-sm text-gray-600">
                                     <i class="fas fa-home mr-3 w-4" style="color: #F5AD18;"></i>
                                     <span>{{ $member->hall_residence }}</span>
+                                </div>
+                            @endif
+                            @if($member->campus)
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-3 w-4" style="color: #9E1C60;"></i>
+                                    <span>{{ $member->campus }} Campus</span>
                                 </div>
                             @endif
                             @if($member->industry)

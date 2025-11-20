@@ -513,7 +513,7 @@ class DonationController extends Controller
         $reference = $request->query('reference');
         
         if (!$reference) {
-            return redirect()->route('donations.create')->with('error', 'Invalid payment reference.');
+            return redirect()->route('dashboard')->with('error', 'Payment was cancelled or invalid reference.');
         }
 
         try {
@@ -521,53 +521,88 @@ class DonationController extends Controller
             $donation = Donation::where('paystack_reference', $reference)->first();
             
             if (!$donation) {
-                return redirect()->route('donations.create')->with('error', 'Donation not found.');
+                return redirect()->route('dashboard')->with('error', 'Donation not found.');
             }
 
             // Verify transaction with Paystack
             $verification = $this->paystackService->verifyTransaction($reference);
 
-            if ($verification['status'] && $verification['data']['status'] === 'success') {
+            if ($verification['status'] && isset($verification['data']['status'])) {
                 $transactionData = $verification['data'];
+                $paystackStatus = $transactionData['status'];
                 
-                // Calculate fees
-                $transactionFee = $transactionData['fees'] / 100; // Convert from kobo
-                $netAmount = ($transactionData['amount'] / 100) - $transactionFee;
+                // Handle different payment statuses
+                if ($paystackStatus === 'success') {
+                    // Payment successful
+                    $transactionFee = $transactionData['fees'] / 100; // Convert from kobo
+                    $netAmount = ($transactionData['amount'] / 100) - $transactionFee;
 
-                // Update donation
-                $donation->update([
-                    'status' => 'confirmed',
-                    'paystack_transaction_id' => $transactionData['id'],
-                    'payment_gateway_response' => json_encode($transactionData),
-                    'transaction_fee' => $transactionFee,
-                    'net_amount' => $netAmount,
-                    'confirmed_at' => now(),
-                ]);
+                    $donation->update([
+                        'status' => 'confirmed',
+                        'paystack_transaction_id' => $transactionData['id'],
+                        'payment_gateway_response' => $transactionData,
+                        'transaction_fee' => $transactionFee,
+                        'net_amount' => $netAmount,
+                    ]);
 
-                // Log successful donation
-                Log::info('Donation confirmed', [
-                    'donation_id' => $donation->id,
-                    'reference' => $reference,
-                    'amount' => $donation->amount
-                ]);
+                    Log::info('Donation confirmed', [
+                        'donation_id' => $donation->id,
+                        'reference' => $reference,
+                        'amount' => $donation->amount
+                    ]);
 
-                return redirect()->route('donations.success', $donation->id)
-                               ->with('success', 'Thank you for your generous donation!');
+                    return redirect()->route('donations.success', $donation->id)
+                                   ->with('success', 'Thank you for your generous donation!');
+                                   
+                } elseif ($paystackStatus === 'abandoned' || $paystackStatus === 'cancelled') {
+                    // Payment was cancelled or abandoned
+                    $donation->update([
+                        'status' => 'cancelled',
+                        'payment_gateway_response' => $transactionData
+                    ]);
+
+                    Log::info('Donation cancelled', [
+                        'donation_id' => $donation->id,
+                        'reference' => $reference,
+                        'paystack_status' => $paystackStatus
+                    ]);
+
+                    return redirect()->route('dashboard')
+                                   ->with('info', 'Payment was cancelled. No charges were made.');
+                                   
+                } else {
+                    // Payment failed or other status (mark as cancelled since 'failed' is not in ENUM)
+                    $donation->update([
+                        'status' => 'cancelled',
+                        'payment_gateway_response' => $transactionData,
+                        'notes' => 'Payment status: ' . $paystackStatus
+                    ]);
+
+                    Log::warning('Donation failed', [
+                        'donation_id' => $donation->id,
+                        'reference' => $reference,
+                        'paystack_status' => $paystackStatus
+                    ]);
+
+                    return redirect()->route('dashboard')
+                                   ->with('error', 'Payment failed. Please try again.');
+                }
             } else {
-                // Payment failed
+                // Verification request failed
                 $donation->update([
-                    'status' => 'failed',
-                    'payment_gateway_response' => json_encode($verification)
+                    'status' => 'cancelled',
+                    'payment_gateway_response' => $verification,
+                    'notes' => 'Verification failed'
                 ]);
 
-                return redirect()->route('donations.create')
+                return redirect()->route('dashboard')
                                ->with('error', 'Payment verification failed. Please try again.');
             }
 
         } catch (\Exception $e) {
             Log::error('Payment verification failed: ' . $e->getMessage());
             
-            return redirect()->route('donations.create')
+            return redirect()->route('dashboard')
                            ->with('error', 'An error occurred while verifying your payment.');
         }
     }

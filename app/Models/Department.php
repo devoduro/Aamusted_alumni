@@ -33,12 +33,18 @@ class Department extends Model
 
     public function members()
     {
-        return $this->hasMany(Member::class, 'department', 'name');
+        return $this->hasMany(Member::class, 'department_id');
     }
 
     public function programs()
     {
         return $this->hasMany(AcademicProgram::class);
+    }
+
+    // Legacy relationship (deprecated)
+    public function membersByName()
+    {
+        return $this->hasMany(Member::class, 'department', 'name');
     }
 
     // Scopes

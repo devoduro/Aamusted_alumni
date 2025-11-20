@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'AAMUSTED Alumni Dashboard')
-@section('subtitle', 'Welcome to AAMUSTED Old Students Association Management System')
+@section('subtitle', 'Welcome to AAMUSTED Alumni Association Management System')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 space-y-8">

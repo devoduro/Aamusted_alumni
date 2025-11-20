@@ -49,6 +49,11 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
+        // If user is already logged in, redirect to dashboard
+        if (Auth::guard('web')->check() || Auth::guard('member')->check()) {
+            return redirect('/dashboard');
+        }
+        
         return view('auth.login');
     }
     
@@ -62,25 +67,18 @@ class LoginController extends Controller
      */
     public function login(Request $request)
     {
+        // If already logged in, redirect to dashboard
+        if (Auth::guard('web')->check() || Auth::guard('member')->check()) {
+            return redirect('/dashboard')->with('info', 'You are already logged in.');
+        }
+        
         $this->validateLogin($request);
 
-        // If the class is using the ThrottlesLogins trait, we can automatically throttle
-        // the login attempts for this application. We'll key this by the username and
-        // the IP address of the client making these requests into this application.
-        if ($this->hasTooManyLoginAttempts($request)) {
-            $this->fireLockoutEvent($request);
-
-            return $this->sendLockoutResponse($request);
-        }
-
         if ($this->attemptLogin($request)) {
+            // Clear login attempts on successful login
+            $this->clearLoginAttempts($request);
             return $this->sendLoginResponse($request);
         }
-
-        // If the login attempt was unsuccessful we will increment the number of attempts
-        // to login and redirect the user back to the login form. Of course, when this
-        // user surpasses their maximum number of attempts they will get locked out.
-        $this->incrementLoginAttempts($request);
 
         return $this->sendFailedLoginResponse($request);
     }
@@ -96,7 +94,7 @@ class LoginController extends Controller
     protected function validateLogin(Request $request)
     {
         $request->validate([
-            'email' => 'required|string|email',
+            'email' => 'required|string', // Allow both email and student_id
             'password' => 'required|string',
         ]);
     }
@@ -109,13 +107,27 @@ class LoginController extends Controller
      */
     protected function attemptLogin(Request $request)
     {
-        // Allow both admin and staff users to log in through this form
-        $credentials = $request->only('email', 'password');
+        $loginField = $request->input('email');
+        $password = $request->input('password');
         
-        return Auth::attempt(
-            $credentials,
-            $request->boolean('remember')
-        );
+        // First, try to authenticate as a User (admin/staff) with email
+        $credentials = ['email' => $loginField, 'password' => $password];
+        if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
+            return true;
+        }
+        
+        // Try to authenticate as a Member (alumni) with email
+        if (Auth::guard('member')->attempt($credentials, $request->boolean('remember'))) {
+            return true;
+        }
+        
+        // If email fails, try with student_id for members
+        $studentCredentials = ['student_id' => $loginField, 'password' => $password];
+        if (Auth::guard('member')->attempt($studentCredentials, $request->boolean('remember'))) {
+            return true;
+        }
+        
+        return false;
     }
     
     /**
@@ -126,17 +138,34 @@ class LoginController extends Controller
      */
     protected function sendLoginResponse(Request $request)
     {
+        // Regenerate session to prevent fixation attacks
         $request->session()->regenerate();
         
         // Set last activity timestamp
         $request->session()->put('last_activity', time());
         
-        $user = Auth::user();
+        // Check which guard was used for authentication
+        $user = Auth::guard('web')->user() ?? Auth::guard('member')->user();
+        
+        if (!$user) {
+            // If no user found, something went wrong
+            return $this->sendFailedLoginResponse($request);
+        }
+        
         $redirectPath = $this->redirectTo();
         
-        // Log successful login with redirect path for debugging
-        $userRole = $user->role === \App\Models\User::ROLE_ADMIN ? 'Admin' : 'User';
-        app(ActivityLogger::class)->log('login', $userRole . ' logged in successfully. Role: ' . $user->role . ', Redirecting to: ' . $redirectPath);
+        // Log successful login
+        try {
+            if (Auth::guard('web')->check()) {
+                $userRole = $user->role === \App\Models\User::ROLE_ADMIN ? 'Admin' : 'User';
+                app(ActivityLogger::class)->log('login', $userRole . ' logged in successfully. Role: ' . $user->role . ', Redirecting to: ' . $redirectPath);
+            } else {
+                app(ActivityLogger::class)->log('login', 'Member logged in successfully. Email: ' . $user->email . ', Redirecting to: ' . $redirectPath);
+            }
+        } catch (\Exception $e) {
+            // Log error but don't fail login
+            \Log::error('Activity logging failed: ' . $e->getMessage());
+        }
 
         return redirect()->intended($redirectPath);
     }
@@ -152,8 +181,19 @@ class LoginController extends Controller
     protected function sendFailedLoginResponse(Request $request)
     {
         throw ValidationException::withMessages([
-            'email' => [trans('auth.failed')],
+            'email' => ['These credentials do not match our records. Please check your email/student ID and password.'],
         ]);
+    }
+    
+    /**
+     * Clear the login locks for the given user credentials.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return void
+     */
+    protected function clearLoginAttempts(Request $request)
+    {
+        // Clear any throttling if implemented
     }
     
     /**
@@ -210,11 +250,13 @@ class LoginController extends Controller
     public function logout(Request $request)
     {
         // Log logout activity before logging out
-        if (Auth::check()) {
-            app(ActivityLogger::class)->log('logout', 'Admin logged out');
+        if (Auth::guard('web')->check()) {
+            app(ActivityLogger::class)->log('logout', 'User logged out');
+            Auth::guard('web')->logout();
+        } elseif (Auth::guard('member')->check()) {
+            app(ActivityLogger::class)->log('logout', 'Member logged out');
+            Auth::guard('member')->logout();
         }
-
-        Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

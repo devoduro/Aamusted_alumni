@@ -244,8 +244,8 @@
             <div class="church-logo">
                 🏛️
             </div>
-            <div class="church-name">Presbyterian Church of Ghana</div>
-            <div class="church-subtitle">Serving God, Serving Community</div>
+            <div class="church-name">AAMUSTED Alumni </div>
+
             <div class="receipt-title">DONATION RECEIPT</div>
         </div>
         
@@ -434,11 +434,9 @@
         <div class="receipt-footer">
             <div class="thank-you">Thank you for your generous donation!</div>
             <div class="footer-text">
-                This receipt serves as acknowledgment of your donation to Presbyterian Church of Ghana.<br>
+                This receipt serves as acknowledgment of your donation to Aamusted Alumni Association.<br>
                 Please keep this receipt for your records and tax purposes.<br><br>
-                
-                <strong>Presbyterian Church of Ghana</strong><br>
-                Serving God, Serving Community<br>
+               
                 Generated on: {{ now()->format('F d, Y \a\t g:i A') }}
             </div>
         </div>

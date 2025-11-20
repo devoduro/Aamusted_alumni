@@ -15,6 +15,8 @@ class Job extends Model
     protected $fillable = [
         'title',
         'company',
+        'company_logo',
+        'job_flyer',
         'industry',
         'location',
         'job_type',

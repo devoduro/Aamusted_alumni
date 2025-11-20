@@ -178,7 +178,7 @@
                         </div>
                         <div class="flex items-start p-4 bg-secondary-50 rounded-2xl border border-secondary-200">
                             <div class="w-8 h-8 bg-secondary-500 text-white text-sm font-bold rounded-xl flex items-center justify-center mr-4 mt-0.5">2</div>
-                            <p class="text-gray-700 font-medium">Ensure all required fields are filled: first_name, last_name, email, phone, student_id, graduation_year, faculty, department, program</p>
+                            <p class="text-gray-700 font-medium">Ensure all required fields are filled: first_name, last_name, student_id, graduation_year. Use faculty_id, department_id, academic_program_id for proper linking.</p>
                         </div>
                         <div class="flex items-start p-4 bg-accent-50 rounded-2xl border border-accent-200">
                             <div class="w-8 h-8 bg-accent-500 text-white text-sm font-bold rounded-xl flex items-center justify-center mr-4 mt-0.5">3</div>
@@ -215,10 +215,8 @@
                             </div>
                             <div class="space-y-2 text-sm">
                                 <p class="flex items-center"><i class="fas fa-user mr-2 text-red-500"></i>first_name, last_name</p>
-                                <p class="flex items-center"><i class="fas fa-envelope mr-2 text-red-500"></i>email, phone</p>
-                                <p class="flex items-center"><i class="fas fa-id-card mr-2 text-red-500"></i>student_id</p>
+                                <p class="flex items-center"><i class="fas fa-id-card mr-2 text-red-500"></i>student_id (must be unique)</p>
                                 <p class="flex items-center"><i class="fas fa-graduation-cap mr-2 text-red-500"></i>graduation_year</p>
-                                <p class="flex items-center"><i class="fas fa-university mr-2 text-red-500"></i>faculty, department, program</p>
                             </div>
                         </div>
                         <div class="bg-accent-50 rounded-2xl p-6 border border-accent-200">
@@ -227,11 +225,34 @@
                                 <span class="text-accent-800 font-bold text-lg">Optional Fields</span>
                             </div>
                             <div class="space-y-2 text-sm">
-                                <p class="flex items-center"><i class="fas fa-home mr-2 text-accent-500"></i>hall_residence, cgpa</p>
-                                <p class="flex items-center"><i class="fas fa-briefcase mr-2 text-accent-500"></i>current_position, employer</p>
+                                <p class="flex items-center"><i class="fas fa-user mr-2 text-accent-500"></i>middle_name, email, phone</p>
+                                <p class="flex items-center"><i class="fas fa-university mr-2 text-accent-500"></i>faculty_id, department_id, academic_program_id</p>
+                                <p class="flex items-center"><i class="fas fa-building mr-2 text-accent-500"></i>faculty, department, program (legacy)</p>
+                                <p class="flex items-center"><i class="fas fa-home mr-2 text-accent-500"></i>hall_residence, cgpa, class_of_degree</p>
+                                <p class="flex items-center"><i class="fas fa-briefcase mr-2 text-accent-500"></i>current_position, employer, industry</p>
                                 <p class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-accent-500"></i>city, country</p>
                                 <p class="flex items-center"><i class="fas fa-linkedin mr-2 text-accent-500"></i>linkedin_profile</p>
                                 <p class="flex items-center"><i class="fas fa-tags mr-2 text-accent-500"></i>skills (comma-separated)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Note about Foreign Keys -->
+                    <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-2xl">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-600 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="text-blue-900 font-bold text-lg mb-2">How to Get Faculty, Department & Program IDs</h3>
+                                <div class="text-blue-800 space-y-2 text-sm">
+                                    <p><strong>Option 1 (Recommended):</strong> Use the foreign key IDs for proper data linking:</p>
+                                    <ul class="list-disc ml-5 space-y-1">
+                                        <li><strong>faculty_id:</strong> Get from Admin → Faculties page (ID column)</li>
+                                        <li><strong>department_id:</strong> Get from Admin → Departments page (ID column)</li>
+                                        <li><strong>academic_program_id:</strong> Get from Admin → Academic Programs page (ID column)</li>
+                                    </ul>
+                                    <p class="mt-3"><strong>Option 2 (Legacy):</strong> Use text fields (faculty, department, program) - these will need manual migration later.</p>
+                                    <p class="mt-2 text-blue-700 italic">💡 Tip: Using IDs ensures accurate data relationships and prevents spelling errors!</p>
+                                </div>
                             </div>
                         </div>
                     </div>

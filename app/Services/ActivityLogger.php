@@ -9,11 +9,17 @@ class ActivityLogger
 {
     public static function log($action, $description = null)
     {
-        $user = Auth::user();
+        // Check both guards for authenticated user
+        $user = Auth::guard('web')->user() ?? Auth::guard('member')->user();
+        
+        // Only log if user is authenticated
+        if (!$user) {
+            return null;
+        }
         
         return ActivityLog::create([
-            'user_id' => $user ? $user->id : null,
-            'user_type' => $user ? get_class($user) : null,
+            'user_id' => $user->id,
+            'user_type' => get_class($user),
             'action' => $action,
             'description' => $description,
             'ip_address' => request()->ip(),

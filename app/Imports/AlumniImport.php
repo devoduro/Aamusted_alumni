@@ -83,15 +83,19 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation
 
         return new Member([
             'first_name' => $row['first_name'] ?? '',
+            'middle_name' => $row['middle_name'] ?? null,
             'last_name' => $row['last_name'] ?? '',
-            'email' => $row['email'] ?? '',
+            'email' => $row['email'] ?? null,
             'phone' => (string)($row['phone'] ?? ''),
             'student_id' => (string)($row['student_id'] ?? ''),
             'graduation_year' => $row['graduation_year'] ?? date('Y'),
-            'faculty' => $row['faculty'] ?? '',
-            'department' => $row['department'] ?? '',
-            'program' => $row['program'] ?? '',
-            'hall_residence' => $row['hall_residence'] ?? '',
+            'faculty_id' => $row['faculty_id'] ?? null,
+            'department_id' => $row['department_id'] ?? null,
+            'academic_program_id' => $row['academic_program_id'] ?? null,
+            'faculty' => $row['faculty'] ?? null,
+            'department' => $row['department'] ?? null,
+            'program' => $row['program'] ?? null,
+            'hall_residence' => $row['hall_residence'] ?? null,
             'cgpa' => $row['cgpa'] ?? null,
             'class_of_degree' => $row['class_of_degree'] ?? 'second_class_lower',
             'current_position' => $row['current_position'] ?? '',
@@ -127,14 +131,18 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation
     {
         return [
             'first_name' => 'required|string|max:255',
+            'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'nullable|email|unique:members,email',
             'phone' => 'nullable',
             'student_id' => 'required|unique:members,student_id',
             'graduation_year' => 'required|integer|min:1950|max:' . (date('Y') + 1),
-            'faculty' => 'required|string',
-            'department' => 'required|string',
-            'program' => 'required|string',
+            'faculty_id' => 'nullable|exists:faculties,id',
+            'department_id' => 'nullable|exists:departments,id',
+            'academic_program_id' => 'nullable|exists:academic_programs,id',
+            'faculty' => 'nullable|string',
+            'department' => 'nullable|string',
+            'program' => 'nullable|string',
         ];
     }
 

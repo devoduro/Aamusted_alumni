@@ -20,7 +20,7 @@
                             <p class="text-blue-100 text-lg">Design and configure your program with advanced settings</p>
                         </div>
                     </div>
-                    <a href="{{ route('admin.programs.index') }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
+                    <a href="{{ route('admin.event-programs.index') }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
                         <i class="fas fa-arrow-left mr-2"></i>Back to Programs
                     </a>
                 </div>
@@ -57,7 +57,7 @@
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('admin.programs.store') }}" enctype="multipart/form-data" id="programForm">
+                <form method="POST" action="{{ route('admin.event-programs.store') }}" enctype="multipart/form-data" id="programForm">
                     @csrf
 
                     <!-- Step 1: Basic Information -->

@@ -16,7 +16,7 @@
                 🎓 Alumni Registration
             </h1>
             <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                Join the AAMUSTED Old Students Association and connect with fellow graduates
+                Join the AAMUSTED Alumni Association and connect with fellow graduates
             </p>
             
             <!-- Bulk Import Link for Admins -->
@@ -259,11 +259,11 @@
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Faculty *</label>
                             <select name="faculty" required id="faculty-select"
-                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200>
                                 <option value="">Select Faculty</option>
                                 @foreach($faculties as $faculty)
-                                    <option value="{{ $faculty }}" {{ old('faculty') == $faculty ? 'selected' : '' }}>
-                                        {{ $faculty }}
+                                    <option value="{{ $faculty->name }}" data-faculty-id="{{ $faculty->id }}" {{ old('faculty') == $faculty->name ? 'selected' : '' }}>
+                                        {{ $faculty->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -275,8 +275,8 @@
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Department *</label>
                             <select name="department" required id="department-select"
-                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
-                                <option value="">Select Department</option>
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200>
+                                <option value="">Select Faculty First</option>
                             </select>
                             @error('department')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -286,10 +286,24 @@
                     
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Program / Course of Study *</label>
-                        <input type="text" name="program" value="{{ old('program') }}" required
-                               placeholder="e.g. Computer Science, Business Administration"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
+                        <select name="program" required id="program-select"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200>
+                            <option value="">Select Department First</option>
+                        </select>
                         @error('program')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Campus</label>
+                        <select name="campus"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
+                            <option value="">Select Campus</option>
+                            <option value="Kumasi" {{ old('campus') == 'Kumasi' ? 'selected' : '' }}>Kumasi Campus</option>
+                            <option value="Mampong" {{ old('campus') == 'Mampong' ? 'selected' : '' }}>Mampong Campus</option>
+                        </select>
+                        @error('campus')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
@@ -442,30 +456,79 @@
 
 @push('scripts')
 <script>
-    // Faculty-Department dependency
-    document.getElementById('faculty-select').addEventListener('change', function() {
-        const facultyName = this.value;
-        const departmentSelect = document.getElementById('department-select');
+    // Faculty-Department-Program cascading dropdowns
+    const facultySelect = document.getElementById('faculty-select');
+    const departmentSelect = document.getElementById('department-select');
+    const programSelect = document.getElementById('program-select');
+    
+    // Faculty change handler
+    facultySelect.addEventListener('change', async function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const facultyId = selectedOption.getAttribute('data-faculty-id');
         
-        // Clear department options
-        departmentSelect.innerHTML = '<option value="">Select Department</option>';
+        // Clear and disable department and program
+        departmentSelect.innerHTML = '<option value="">Loading...</option>';
+        departmentSelect.disabled = true;
+        programSelect.innerHTML = '<option value="">Select Department First</option>';
+        programSelect.disabled = true;
         
-        if (facultyName) {
-            // Populate all departments (since we don't have faculty-department mapping)
-            const departments = @json($departments);
-            
-            departments.forEach(dept => {
-                const option = document.createElement('option');
-                option.value = dept;
-                option.textContent = dept;
-                departmentSelect.appendChild(option);
-            });
+        if (facultyId) {
+            try {
+                const response = await fetch(`/api/academic/departments/faculty/${facultyId}`);
+                const departments = await response.json();
+                
+                departmentSelect.innerHTML = '<option value="">Select Department</option>';
+                departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept.name;
+                    option.setAttribute('data-department-id', dept.id);
+                    option.textContent = dept.name;
+                    departmentSelect.appendChild(option);
+                });
+                departmentSelect.disabled = false;
+            } catch (error) {
+                console.error('Error loading departments:', error);
+                departmentSelect.innerHTML = '<option value="">Error loading departments</option>';
+            }
+        } else {
+            departmentSelect.innerHTML = '<option value="">Select Faculty First</option>';
         }
     });
     
-    // Trigger change event if faculty is pre-selected
-    if (document.getElementById('faculty-select').value) {
-        document.getElementById('faculty-select').dispatchEvent(new Event('change'));
+    // Department change handler
+    departmentSelect.addEventListener('change', async function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const departmentId = selectedOption.getAttribute('data-department-id');
+        
+        // Clear and disable program
+        programSelect.innerHTML = '<option value="">Loading...</option>';
+        programSelect.disabled = true;
+        
+        if (departmentId) {
+            try {
+                const response = await fetch(`/api/academic/programs/department/${departmentId}`);
+                const programs = await response.json();
+                
+                programSelect.innerHTML = '<option value="">Select Program</option>';
+                programs.forEach(prog => {
+                    const option = document.createElement('option');
+                    option.value = prog.name;
+                    option.textContent = prog.name;
+                    programSelect.appendChild(option);
+                });
+                programSelect.disabled = false;
+            } catch (error) {
+                console.error('Error loading programs:', error);
+                programSelect.innerHTML = '<option value="">Error loading programs</option>';
+            }
+        } else {
+            programSelect.innerHTML = '<option value="">Select Department First</option>';
+        }
+    });
+    
+    // Trigger change event if faculty is pre-selected (for edit mode)
+    if (facultySelect.value) {
+        facultySelect.dispatchEvent(new Event('change'));
     }
 
     // Form submission handler for debugging

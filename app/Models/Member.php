@@ -41,7 +41,11 @@ class Member extends Authenticatable
         'program',
         'department',
         'faculty',
+        'faculty_id',
+        'department_id',
+        'academic_program_id',
         'hall_residence',
+        'campus',
         'degree_type',
         'cgpa',
         'linkedin_profile',
@@ -85,7 +89,10 @@ class Member extends Authenticatable
         'allow_networking',
         'is_active',
         'password',
-        'remember_token'
+        'remember_token',
+        'is_first_login',
+        'force_password_change',
+        'last_password_change'
     ];
 
     protected $hidden = [
@@ -118,7 +125,9 @@ class Member extends Authenticatable
         'profile_public' => 'boolean',
         'allow_networking' => 'boolean',
         'is_active' => 'boolean',
-        'password' => 'hashed'
+        'is_first_login' => 'boolean',
+        'force_password_change' => 'boolean',
+        'last_password_change' => 'datetime'
     ];
 
     // Relationships
@@ -166,6 +175,22 @@ class Member extends Authenticatable
     }
 
     // Alumni-specific relationships
+    public function faculty()
+    {
+        return $this->belongsTo(Faculty::class, 'faculty_id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+    public function academicProgram()
+    {
+        return $this->belongsTo(AcademicProgram::class, 'academic_program_id');
+    }
+
+    // Legacy string-based relationships (deprecated)
     public function facultyModel()
     {
         return $this->belongsTo(Faculty::class, 'faculty', 'name');
@@ -176,7 +201,7 @@ class Member extends Authenticatable
         return $this->belongsTo(Department::class, 'department', 'name');
     }
 
-    public function academicProgram()
+    public function programModel()
     {
         return $this->belongsTo(AcademicProgram::class, 'program', 'name');
     }

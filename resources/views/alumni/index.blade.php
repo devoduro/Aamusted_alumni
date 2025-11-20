@@ -333,16 +333,25 @@
         <div class="absolute inset-0 overflow-hidden">
             <!-- Graduate Background Image -->
             <div class="absolute inset-0" style="
-                background-image: url('https://picsum.photos/1920/1080?grayscale');
+                background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
                 background-size: cover;
                 background-position: center;
                 background-repeat: no-repeat;
-                opacity: 0.12;
-                filter: blur(0.5px);
+                opacity: 0.25;
             "></div>
             
-            <!-- Gradient Overlay -->
-            <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(253, 245, 248, 0.88) 0%, rgba(255, 255, 255, 0.92) 50%, rgba(254, 249, 240, 0.88) 100%);"></div>
+            <!-- University Campus/Pattern Overlay -->
+            <div class="absolute inset-0" style="
+                background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                opacity: 0.90;
+                mix-blend-mode: multiply;
+            "></div>
+            
+            <!-- Color Tint Overlay -->
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.75) 0%, rgba(113, 37, 72, 0.82) 50%, rgba(158, 28, 96, 0.75) 100%);"></div>
             
             <!-- Decorative Background Elements -->
             <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
@@ -358,11 +367,11 @@
                     </span>
                 </div>
                 
-                <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up delay-100" style="color: #9E1C60;">
+                <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up delay-100" style="color: #febd0aff;">
                     Welcome to <span class="inline-block px-6 py-2 rounded-2xl text-white animate-gradient" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); background-size: 200% 200%; box-shadow: 0 0 40px rgba(158, 28, 96, 0.6);">AAMUSTED Connect</span>
                 </h1>
                 
-                <p class="text-xl lg:text-2xl text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed animate-fade-in-up delay-200">
+                <p class="text-xl lg:text-2xl text-white max-w-4xl mx-auto mb-12 leading-relaxed animate-fade-in-up delay-200">
                     The exclusive digital home for AAMUSTED alumni worldwide. Connect with {{ number_format($stats['public_profiles']) }} verified graduates, grow your career, and make a difference together.
                 </p>
                 
@@ -606,32 +615,32 @@
                             </select>
                         </div>
 
+                        <!-- Faculty Filter -->
+                        <div>
+                            <select name="faculty_id" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
+                                <option value="">All Faculties</option>
+                                @foreach($faculties as $faculty)
+                                    <option value="{{ $faculty->id }}" {{ request('faculty_id') == $faculty->id ? 'selected' : '' }}>{{ $faculty->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <!-- Department Filter -->
                         <div>
-                            <select name="department" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-secondary-100 focus:border-secondary-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
+                            <select name="department_id" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-secondary-100 focus:border-secondary-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
                                 <option value="">All Departments</option>
                                 @foreach($departments as $department)
-                                    <option value="{{ $department }}" {{ request('department') == $department ? 'selected' : '' }}>{{ $department }}</option>
+                                    <option value="{{ $department->id }}" {{ request('department_id') == $department->id ? 'selected' : '' }}>{{ $department->name }}</option>
                                 @endforeach
                             </select>
                         </div>
 
                         <!-- Program Filter -->
                         <div>
-                            <select name="program" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-accent-100 focus:border-accent-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
+                            <select name="program_id" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-accent-100 focus:border-accent-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
                                 <option value="">All Programs</option>
                                 @foreach($programs as $program)
-                                    <option value="{{ $program }}" {{ request('program') == $program ? 'selected' : '' }}>{{ $program }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Hall Filter -->
-                        <div>
-                            <select name="hall" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500 bg-white text-gray-900 transition-all duration-200 cursor-pointer">
-                                <option value="">All Halls</option>
-                                @foreach($halls as $hall)
-                                    <option value="{{ $hall }}" {{ request('hall') == $hall ? 'selected' : '' }}>{{ $hall }}</option>
+                                    <option value="{{ $program->id }}" {{ request('program_id') == $program->id ? 'selected' : '' }}>{{ $program->name }}</option>
                                 @endforeach
                             </select>
                         </div>

@@ -155,26 +155,26 @@
                             </div>
                         @endif
 
-                        @if($member->program)
-                            <div class="flex items-center p-4 rounded-2xl" style="background-color: rgba(245, 173, 24, 0.1);">
-                                <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: #F5AD18;">
-                                    <i class="fas fa-book text-white"></i>
+                        @if($member->campus)
+                            <div class="flex items-center p-4 rounded-2xl" style="background-color: rgba(158, 28, 96, 0.1);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: #9E1C60;">
+                                    <i class="fas fa-building text-white"></i>
                                 </div>
                                 <div>
-                                    <p class="text-sm text-gray-600">Program</p>
-                                    <p class="text-lg font-semibold text-gray-900">{{ $member->program }}</p>
+                                    <p class="text-sm text-gray-600">Campus</p>
+                                    <p class="text-lg font-semibold text-gray-900">{{ $member->campus }} Campus</p>
                                 </div>
                             </div>
                         @endif
 
-                        @if($member->cgpa)
-                            <div class="flex items-center p-4 rounded-2xl" style="background-color: rgba(245, 173, 24, 0.1);">
-                                <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: #F5AD18;">
-                                    <i class="fas fa-star text-white"></i>
+                        @if($member->academicProgram)
+                            <div class="flex items-center p-4 rounded-2xl" style="background-color: rgba(158, 28, 96, 0.1);">
+                                <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: #9E1C60;">
+                                    <i class="fas fa-book text-white"></i>
                                 </div>
                                 <div>
-                                    <p class="text-sm text-gray-600">CGPA</p>
-                                    <p class="text-lg font-semibold text-gray-900">{{ number_format($member->cgpa, 2) }}</p>
+                                    <p class="text-sm text-gray-600">Programme</p>
+                                    <p class="text-lg font-semibold text-gray-900">{{ $member->academicProgram->name }}</p>
                                 </div>
                             </div>
                         @endif

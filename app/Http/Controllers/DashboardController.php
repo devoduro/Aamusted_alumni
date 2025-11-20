@@ -33,8 +33,15 @@ class DashboardController extends Controller
      */
     public function index(Request $request)
     {
-        $user = auth()->user();
+        // Check if user is a Member (alumni) or Admin/Staff
+        $user = auth()->guard('web')->user() ?? auth()->guard('member')->user();
         
+        // If logged in as a member, show member dashboard
+        if (auth()->guard('member')->check()) {
+            return $this->memberDashboard($user);
+        }
+        
+        // Otherwise show admin dashboard
         // Get Alumni System Statistics
         $alumniStats = [
             // Alumni Statistics
@@ -204,5 +211,108 @@ class DashboardController extends Controller
             'facultyStats',
             'graduationYearStats'
         ));
+    }
+    
+    /**
+     * Display the member/alumni dashboard
+     */
+    protected function memberDashboard($member)
+    {
+        // Get member's personal statistics
+        $memberStats = [
+            'profile_completion' => $this->calculateProfileCompletion($member),
+            'total_applications' => JobApplication::where('applicant_id', $member->id)->count(),
+            'pending_applications' => JobApplication::where('applicant_id', $member->id)->where('status', 'pending')->count(),
+            'shortlisted_applications' => JobApplication::where('applicant_id', $member->id)->where('status', 'shortlisted')->count(),
+            'total_donations' => Donation::where('member_id', $member->id)->where('status', 'confirmed')->sum('amount'),
+            'donations_this_year' => Donation::where('member_id', $member->id)->where('status', 'confirmed')->whereYear('created_at', now()->year)->sum('amount'),
+        ];
+        
+        // Get member's mentorship info
+        $asMentor = Mentorship::where('mentor_id', $member->id)->count();
+        $asMentee = Mentorship::where('mentee_id', $member->id)->count();
+        $activeMentorships = Mentorship::where(function($q) use ($member) {
+            $q->where('mentor_id', $member->id)->orWhere('mentee_id', $member->id);
+        })->where('status', 'active')->count();
+        
+        // Get available jobs
+        $availableJobs = Job::where('is_active', true)
+            ->orderBy('created_at', 'desc')
+            ->limit(5)
+            ->get();
+        
+        // Get member's recent applications
+        $recentApplications = JobApplication::with('job')
+            ->where('applicant_id', $member->id)
+            ->orderBy('created_at', 'desc')
+            ->limit(5)
+            ->get();
+        
+        // Get batch mates (same graduation year and department)
+        $batchMates = Member::where('graduation_year', $member->graduation_year)
+            ->where('department_id', $member->department_id)
+            ->where('id', '!=', $member->id)
+            ->where('is_active', true)
+            ->orderBy('last_name')
+            ->limit(12)
+            ->get();
+        
+        // Get total batch mates count
+        $totalBatchMates = Member::where('graduation_year', $member->graduation_year)
+            ->where('department_id', $member->department_id)
+            ->where('id', '!=', $member->id)
+            ->where('is_active', true)
+            ->count();
+        
+        // Get potential mentors
+        $potentialMentors = Member::where('willing_to_mentor', true)
+            ->where('department_id', $member->department_id)
+            ->where('graduation_year', '<', $member->graduation_year)
+            ->where('is_active', true)
+            ->limit(6)
+            ->get();
+        
+        // Get recent confirmed donations only
+        $recentDonations = Donation::where('member_id', $member->id)
+            ->where('status', 'confirmed')
+            ->orderBy('donation_date', 'desc')
+            ->limit(5)
+            ->get();
+        
+        return view('member-dashboard', compact(
+            'member',
+            'memberStats',
+            'asMentor',
+            'asMentee',
+            'activeMentorships',
+            'availableJobs',
+            'recentApplications',
+            'batchMates',
+            'totalBatchMates',
+            'potentialMentors',
+            'recentDonations'
+        ));
+    }
+    
+    /**
+     * Calculate profile completion percentage
+     */
+    protected function calculateProfileCompletion($member)
+    {
+        $fields = [
+            'first_name', 'last_name', 'email', 'phone', 'date_of_birth',
+            'gender', 'address', 'city', 'country', 'graduation_year',
+            'department_id', 'faculty_id', 'academic_program_id',
+            'current_position', 'employer', 'industry', 'linkedin_profile'
+        ];
+        
+        $completed = 0;
+        foreach ($fields as $field) {
+            if (!empty($member->$field)) {
+                $completed++;
+            }
+        }
+        
+        return round(($completed / count($fields)) * 100);
     }
 }

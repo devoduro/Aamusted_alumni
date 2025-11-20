@@ -220,14 +220,14 @@
                                 </div>
                             @endif
 
-                            @if($alumni->cgpa)
-                                <div class="flex items-center p-4 bg-yellow-50 rounded-2xl">
-                                    <div class="w-12 h-12 bg-yellow-600 rounded-xl flex items-center justify-center mr-4">
-                                        <i class="fas fa-star text-white"></i>
+                            @if($alumni->academicProgram)
+                                <div class="flex items-center p-4 rounded-2xl" style="background-color: rgba(158, 28, 96, 0.1);">
+                                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background-color: #9E1C60;">
+                                        <i class="fas fa-book text-white"></i>
                                     </div>
                                     <div>
-                                        <p class="text-sm text-gray-600">CGPA</p>
-                                        <p class="text-lg font-semibold text-gray-900">{{ number_format($alumni->cgpa, 2) }}</p>
+                                        <p class="text-sm text-gray-600">Programme</p>
+                                        <p class="text-lg font-semibold text-gray-900">{{ $alumni->academicProgram->name }}</p>
                                     </div>
                                 </div>
                             @endif
@@ -305,7 +305,7 @@
                         <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-8 border border-white/50">
                             <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
                                 <i class="fas fa-users mr-3 text-purple-600"></i>
-                                Class of {{ $alumni->graduation_year }} Batch Mates
+                                 Class of {{ $alumni->graduation_year }} Batch Mates
                             </h2>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

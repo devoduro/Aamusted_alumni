@@ -38,16 +38,16 @@ class AlumniController extends Controller
             $query->where('graduation_year', $request->graduation_year);
         }
 
-        if ($request->filled('department')) {
-            $query->where('department', $request->department);
+        if ($request->filled('faculty_id')) {
+            $query->where('faculty_id', $request->faculty_id);
         }
 
-        if ($request->filled('program')) {
-            $query->where('program', $request->program);
+        if ($request->filled('department_id')) {
+            $query->where('department_id', $request->department_id);
         }
 
-        if ($request->filled('hall')) {
-            $query->where('hall_residence', $request->hall);
+        if ($request->filled('program_id')) {
+            $query->where('academic_program_id', $request->program_id);
         }
 
         if ($request->filled('industry')) {
@@ -79,30 +79,10 @@ class AlumniController extends Controller
             'recent_graduates' => Member::where('is_active', true)->where('is_verified', true)->where('graduation_year', '>=', date('Y') - 5)->count(),
         ];
 
-        // Get filter options from actual data
-        $departments = Member::where('is_active', true)
-                            ->where('is_verified', true)
-                            ->where('profile_public', true)
-                            ->whereNotNull('department')
-                            ->distinct()
-                            ->pluck('department')
-                            ->sort();
-
-        $programs = Member::where('is_active', true)
-                         ->where('is_verified', true)
-                         ->where('profile_public', true)
-                         ->whereNotNull('program')
-                         ->distinct()
-                         ->pluck('program')
-                         ->sort();
-
-        $halls = Member::where('is_active', true)
-                      ->where('is_verified', true)
-                      ->where('profile_public', true)
-                      ->whereNotNull('hall_residence')
-                      ->distinct()
-                      ->pluck('hall_residence')
-                      ->sort();
+        // Get filter options from database tables
+        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        $departments = \App\Models\Department::active()->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
 
         $industries = Member::where('is_active', true)
                            ->where('is_verified', true)
@@ -129,7 +109,7 @@ class AlumniController extends Controller
                           ->pluck('city')
                           ->sort();
 
-        return view('alumni.index', compact('alumni', 'stats', 'departments', 'programs', 'halls', 'industries', 'graduationYears', 'locations'));
+        return view('alumni.index', compact('alumni', 'stats', 'faculties', 'departments', 'programs', 'industries', 'graduationYears', 'locations'));
     }
 
     /**
@@ -137,12 +117,13 @@ class AlumniController extends Controller
      */
     public function create()
     {
-        // Get available options for form dropdowns
-        $faculties = Member::whereNotNull('faculty')->distinct()->pluck('faculty')->sort();
-        $departments = Member::whereNotNull('department')->distinct()->pluck('department')->sort();
+        // Get available options for form dropdowns from academic structure
+        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        $departments = \App\Models\Department::active()->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
         $halls = Member::whereNotNull('hall_residence')->distinct()->pluck('hall_residence')->sort();
         
-        return view('alumni.register', compact('faculties', 'departments', 'halls'));
+        return view('alumni.register', compact('faculties', 'departments', 'programs', 'halls'));
     }
 
     /**
@@ -160,6 +141,7 @@ class AlumniController extends Controller
             'program' => 'required|string',
             'department' => 'required|string',
             'faculty' => 'required|string',
+            'campus' => 'nullable|in:Kumasi,Mampong',
             'password' => 'required|string|min:8|confirmed',
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:male,female',
@@ -520,11 +502,15 @@ class AlumniController extends Controller
     {
         $headers = [
             'first_name',
+            'middle_name',
             'last_name', 
             'email',
             'phone',
             'student_id',
             'graduation_year',
+            'faculty_id',
+            'department_id',
+            'academic_program_id',
             'faculty',
             'department',
             'program',
@@ -554,11 +540,15 @@ class AlumniController extends Controller
         $sampleData = [
             [
                 'John',
+                'Kwame',
                 'Doe',
                 'john.doe@example.com',
                 '+233 24 123 4567',
                 'AMMU/2020/001',
                 '2020',
+                '1',
+                '5',
+                '12',
                 'Faculty of Education and Communication Sciences',
                 'Computer Science',
                 'BSc Computer Science',

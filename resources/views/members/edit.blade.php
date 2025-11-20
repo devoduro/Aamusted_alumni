@@ -196,7 +196,7 @@
                         <select name="faculty" id="faculty" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
                             <option value="">Select Faculty</option>
                             @foreach($faculties ?? [] as $faculty)
-                                <option value="{{ $faculty }}" {{ old('faculty', $member->faculty) == $faculty ? 'selected' : '' }}>{{ $faculty }}</option>
+                                <option value="{{ $faculty->name }}" data-faculty-id="{{ $faculty->id }}" {{ old('faculty', $member->faculty) == $faculty->name ? 'selected' : '' }}>{{ $faculty->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -205,19 +205,16 @@
                     <div>
                         <label for="department" class="block text-sm font-semibold text-gray-700 mb-2">Department</label>
                         <select name="department" id="department" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
-                            <option value="">Select Department</option>
-                            @foreach($departments ?? [] as $department)
-                                <option value="{{ $department }}" {{ old('department', $member->department) == $department ? 'selected' : '' }}>{{ $department }}</option>
-                            @endforeach
+                            <option value="">Select Faculty First</option>
                         </select>
                     </div>
 
                     <!-- Program -->
                     <div>
                         <label for="program" class="block text-sm font-semibold text-gray-700 mb-2">Program</label>
-                        <input type="text" name="program" id="program" value="{{ old('program', $member->program) }}"
-                               placeholder="e.g., BSc Computer Science"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                        <select name="program" id="program" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                            <option value="">Select Department First</option>
+                        </select>
                     </div>
 
                     <!-- Hall of Residence -->
@@ -228,6 +225,16 @@
                             @foreach($halls ?? [] as $hall)
                                 <option value="{{ $hall }}" {{ old('hall_residence', $member->hall_residence) == $hall ? 'selected' : '' }}>{{ $hall }}</option>
                             @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Campus -->
+                    <div>
+                        <label for="campus" class="block text-sm font-semibold text-gray-700 mb-2">Campus</label>
+                        <select name="campus" id="campus" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                            <option value="">Select Campus</option>
+                            <option value="Kumasi" {{ old('campus', $member->campus) == 'Kumasi' ? 'selected' : '' }}>Kumasi Campus</option>
+                            <option value="Mampong" {{ old('campus', $member->campus) == 'Mampong' ? 'selected' : '' }}>Mampong Campus</option>
                         </select>
                     </div>
 
@@ -428,3 +435,99 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Faculty-Department-Program cascading dropdowns for edit form
+    const facultySelect = document.getElementById('faculty');
+    const departmentSelect = document.getElementById('department');
+    const programSelect = document.getElementById('program');
+    
+    // Store current values for pre-selection
+    const currentDepartment = "{{ old('department', $member->department) }}";
+    const currentProgram = "{{ old('program', $member->program) }}";
+    const memberFacultyId = "{{ $memberFaculty->id ?? '' }}";
+    const memberDepartmentId = "{{ $memberDepartment->id ?? '' }}";
+    
+    // Faculty change handler
+    facultySelect.addEventListener('change', async function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const facultyId = selectedOption.getAttribute('data-faculty-id');
+        
+        // Clear and disable department and program
+        departmentSelect.innerHTML = '<option value="">Loading...</option>';
+        departmentSelect.disabled = true;
+        programSelect.innerHTML = '<option value="">Select Department First</option>';
+        programSelect.disabled = true;
+        
+        if (facultyId) {
+            try {
+                const response = await fetch(`/api/academic/departments/faculty/${facultyId}`);
+                const departments = await response.json();
+                
+                departmentSelect.innerHTML = '<option value="">Select Department</option>';
+                departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept.name;
+                    option.setAttribute('data-department-id', dept.id);
+                    option.textContent = dept.name;
+                    if (dept.name === currentDepartment) {
+                        option.selected = true;
+                    }
+                    departmentSelect.appendChild(option);
+                });
+                departmentSelect.disabled = false;
+                
+                // Trigger department change if there's a pre-selected value
+                if (currentDepartment) {
+                    departmentSelect.dispatchEvent(new Event('change'));
+                }
+            } catch (error) {
+                console.error('Error loading departments:', error);
+                departmentSelect.innerHTML = '<option value="">Error loading departments</option>';
+            }
+        } else {
+            departmentSelect.innerHTML = '<option value="">Select Faculty First</option>';
+        }
+    });
+    
+    // Department change handler
+    departmentSelect.addEventListener('change', async function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const departmentId = selectedOption.getAttribute('data-department-id');
+        
+        // Clear and disable program
+        programSelect.innerHTML = '<option value="">Loading...</option>';
+        programSelect.disabled = true;
+        
+        if (departmentId) {
+            try {
+                const response = await fetch(`/api/academic/programs/department/${departmentId}`);
+                const programs = await response.json();
+                
+                programSelect.innerHTML = '<option value="">Select Program</option>';
+                programs.forEach(prog => {
+                    const option = document.createElement('option');
+                    option.value = prog.name;
+                    option.textContent = prog.name;
+                    if (prog.name === currentProgram) {
+                        option.selected = true;
+                    }
+                    programSelect.appendChild(option);
+                });
+                programSelect.disabled = false;
+            } catch (error) {
+                console.error('Error loading programs:', error);
+                programSelect.innerHTML = '<option value="">Error loading programs</option>';
+            }
+        } else {
+            programSelect.innerHTML = '<option value="">Select Department First</option>';
+        }
+    });
+    
+    // Initialize cascading dropdowns on page load
+    if (facultySelect.value) {
+        facultySelect.dispatchEvent(new Event('change'));
+    }
+</script>
+@endpush

@@ -33,6 +33,12 @@ class AcademicProgram extends Model
 
     public function members()
     {
+        return $this->hasMany(Member::class, 'academic_program_id');
+    }
+
+    // Legacy relationship (deprecated)
+    public function membersByName()
+    {
         return $this->hasMany(Member::class, 'program', 'name');
     }
 

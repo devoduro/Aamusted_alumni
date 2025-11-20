@@ -39,10 +39,10 @@
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3">
-                        <a href="{{ route('admin.programs.show', $program) }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
+                        <a href="{{ route('admin.event-programs.show', $program) }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
                             <i class="fas fa-eye mr-2"></i>View Program
                         </a>
-                        <a href="{{ route('admin.programs.index') }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
+                        <a href="{{ route('admin.event-programs.index') }}" class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm text-white font-semibold rounded-2xl hover:bg-white/30 transition-all duration-200 border border-white/30">
                             <i class="fas fa-arrow-left mr-2"></i>Back to Programs
                         </a>
                     </div>
@@ -80,7 +80,7 @@
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('admin.programs.update', $program) }}" enctype="multipart/form-data" id="programEditForm">
+                <form method="POST" action="{{ route('admin.event-programs.update', $program) }}" enctype="multipart/form-data" id="programEditForm">
                     @csrf
                     @method('PUT')
 
@@ -459,7 +459,7 @@
                 <!-- Form Actions -->
                 <div class="flex items-center justify-between pt-6 border-t border-gray-200">
                     <div class="flex space-x-3">
-                        <a href="{{ route('admin.programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                        <a href="{{ route('admin.event-programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
                             Cancel
                         </a>
                     </div>

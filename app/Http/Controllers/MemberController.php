@@ -59,18 +59,23 @@ class MemberController extends Controller
         }
         
         // Filter by faculty
-        if ($request->filled('faculty')) {
-            $query->where('faculty', $request->faculty);
+        if ($request->filled('faculty_id')) {
+            $query->where('faculty_id', $request->faculty_id);
         }
         
         // Filter by department
-        if ($request->filled('department')) {
-            $query->where('department', $request->department);
+        if ($request->filled('department_id')) {
+            $query->where('department_id', $request->department_id);
         }
         
-        // Filter by hall residence
-        if ($request->filled('hall')) {
-            $query->where('hall_residence', $request->hall);
+        // Filter by program
+        if ($request->filled('program_id')) {
+            $query->where('academic_program_id', $request->program_id);
+        }
+        
+        // Filter by campus
+        if ($request->filled('campus')) {
+            $query->where('campus', $request->campus);
         }
         
         // Filter by industry
@@ -112,24 +117,10 @@ class MemberController extends Controller
             ],
         ];
         
-        // Get filter options
-        $faculties = Member::where('is_active', true)
-                          ->whereNotNull('faculty')
-                          ->distinct()
-                          ->pluck('faculty')
-                          ->sort();
-                          
-        $departments = Member::where('is_active', true)
-                            ->whereNotNull('department')
-                            ->distinct()
-                            ->pluck('department')
-                            ->sort();
-                            
-        $halls = Member::where('is_active', true)
-                      ->whereNotNull('hall_residence')
-                      ->distinct()
-                      ->pluck('hall_residence')
-                      ->sort();
+        // Get filter options from database tables
+        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        $departments = \App\Models\Department::active()->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
                       
         $industries = Member::where('is_active', true)
                            ->whereNotNull('industry')
@@ -150,7 +141,7 @@ class MemberController extends Controller
                                ->limit(10)
                                ->get();
         
-        return view('members.index', compact('members', 'stats', 'faculties', 'departments', 'halls', 'industries', 'graduationYears', 'pendingMembers'));
+        return view('members.index', compact('members', 'stats', 'faculties', 'departments', 'programs', 'industries', 'graduationYears', 'pendingMembers'));
     }
 
     /**
@@ -271,12 +262,23 @@ class MemberController extends Controller
      */
     public function edit(Member $member)
     {
-        // Get available options for form dropdowns from existing alumni data
-        $faculties = Member::whereNotNull('faculty')->distinct()->pluck('faculty')->sort();
-        $departments = Member::whereNotNull('department')->distinct()->pluck('department')->sort();
+        // Get available options for form dropdowns from academic structure
+        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        $departments = \App\Models\Department::active()->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
         $halls = Member::whereNotNull('hall_residence')->distinct()->pluck('hall_residence')->sort();
         
-        return view('members.edit', compact('member', 'faculties', 'departments', 'halls'));
+        // Get member's current faculty and department IDs for pre-selection
+        $memberFaculty = null;
+        $memberDepartment = null;
+        if ($member->faculty) {
+            $memberFaculty = \App\Models\Faculty::where('name', $member->faculty)->first();
+        }
+        if ($member->department) {
+            $memberDepartment = \App\Models\Department::where('name', $member->department)->first();
+        }
+        
+        return view('members.edit', compact('member', 'faculties', 'departments', 'programs', 'halls', 'memberFaculty', 'memberDepartment'));
     }
 
     /**
@@ -302,6 +304,7 @@ class MemberController extends Controller
             'department' => 'nullable|string|max:255',
             'program' => 'nullable|string|max:255',
             'hall_residence' => 'nullable|string|max:255',
+            'campus' => 'nullable|in:Kumasi,Mampong',
             'cgpa' => 'nullable|numeric|min:0|max:4',
             'class_of_degree' => 'nullable|in:first_class,second_class_upper,second_class_lower,third_class,pass',
             

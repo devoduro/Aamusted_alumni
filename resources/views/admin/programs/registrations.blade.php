@@ -9,10 +9,10 @@
             <p class="text-gray-600">{{ $program->name }}</p>
         </div>
         <div class="flex space-x-3">
-            <a href="{{ route('admin.programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+            <a href="{{ route('admin.event-programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
                 <i class="fas fa-arrow-left mr-2"></i>Back to Programs
             </a>
-            <a href="{{ route('admin.programs.registrations.export', $program) }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+            <a href="{{ route('admin.event-programs.registrations.export', $program) }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
                 <i class="fas fa-download mr-2"></i>Export CSV
             </a>
         </div>
@@ -84,7 +84,7 @@
     @if($registrations->count() > 0)
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
         <div class="p-6">
-            <form method="POST" action="{{ route('admin.programs.registrations.bulk-update', $program) }}" id="bulkForm">
+            <form method="POST" action="{{ route('admin.event-programs.registrations.bulk-update', $program) }}" id="bulkForm">
                 @csrf
                 <div class="flex items-center space-x-4">
                     <div class="flex items-center">
@@ -182,12 +182,12 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                         <div class="flex space-x-2">
-                                            <a href="{{ route('admin.programs.registrations.show', [$program, $registration]) }}" 
+                                            <a href="{{ route('admin.event-programs.registrations.show', [$program, $registration]) }}" 
                                                class="text-blue-600 hover:text-blue-900" title="View Details">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                             @if($registration->status == 'pending')
-                                                <form method="POST" action="{{ route('admin.programs.registrations.update-status', [$program, $registration]) }}" class="inline">
+                                                <form method="POST" action="{{ route('admin.event-programs.registrations.update-status', [$program, $registration]) }}" class="inline">
                                                     @csrf
                                                     @method('PATCH')
                                                     <input type="hidden" name="status" value="approved">
@@ -195,7 +195,7 @@
                                                         <i class="fas fa-check"></i>
                                                     </button>
                                                 </form>
-                                                <form method="POST" action="{{ route('admin.programs.registrations.update-status', [$program, $registration]) }}" class="inline">
+                                                <form method="POST" action="{{ route('admin.event-programs.registrations.update-status', [$program, $registration]) }}" class="inline">
                                                     @csrf
                                                     @method('PATCH')
                                                     <input type="hidden" name="status" value="rejected">

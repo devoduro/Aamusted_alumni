@@ -144,8 +144,17 @@ Route::prefix('analytics')->name('analytics.')->middleware(['auth', 'admin'])->g
     Route::get('/export', [App\Http\Controllers\AnalyticsController::class, 'export'])->name('export');
 });
 
+// Member First Login Routes (no middleware - must be accessible after login)
+Route::middleware(['auth:member'])->group(function () {
+    Route::get('/member/first-login/email', [App\Http\Controllers\Member\FirstLoginController::class, 'showEmailForm'])->name('member.first-login.email');
+    Route::post('/member/first-login/email', [App\Http\Controllers\Member\FirstLoginController::class, 'updateEmail'])->name('member.first-login.email.update');
+    Route::get('/member/first-login/password', [App\Http\Controllers\Member\FirstLoginController::class, 'showPasswordForm'])->name('member.first-login.password');
+    Route::post('/member/first-login/password', [App\Http\Controllers\Member\FirstLoginController::class, 'updatePassword'])->name('member.first-login.password.update');
+});
+
 // Dashboard Routes (Role-based access)
-Route::middleware(['auth'])->group(function () {
+// Check both web and member guards for authentication
+Route::middleware(['auth:web,member', 'member.first.login'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     
     // Debug route to check user role (remove this after debugging)
@@ -380,8 +389,8 @@ Route::prefix('member')->name('member.')->group(function () {
     });
 });
 
-// Protected Routes
-Route::middleware(['auth'])->group(function () {
+// Protected Routes (accessible to both web and member guards after first login)
+Route::middleware(['auth:web,member', 'member.first.login'])->group(function () {
     // Password Change Routes
     Route::get('/password/change', [\App\Http\Controllers\PasswordController::class, 'edit'])->name('password.change');
     Route::put('/password/update', [\App\Http\Controllers\PasswordController::class, 'update'])->name('password.update');
@@ -394,7 +403,7 @@ Route::middleware(['auth'])->group(function () {
     
     // Church Management Routes (Available to all authenticated users)
     
-    // Members - View access for all users
+    // Members - View access for all users (both web and member guards)
     Route::get('/members', [\App\Http\Controllers\MemberController::class, 'index'])->name('members.index');
     Route::get('/members/statistics', [\App\Http\Controllers\MemberController::class, 'statistics'])->name('members.statistics');
     
@@ -559,8 +568,33 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/statistics/overview', [\App\Http\Controllers\Admin\PrayerRequestController::class, 'statistics'])->name('statistics');
         });
 
-        // Admin Program Management Routes
-        Route::prefix('admin/programs')->name('admin.programs.')->middleware(['auth', 'admin'])->group(function () {
+        // Academic Structure Management Routes (Admin Only)
+        Route::prefix('admin')->name('admin.')->group(function () {
+            // Faculties Management
+            Route::resource('faculties', \App\Http\Controllers\Admin\FacultyController::class);
+            
+            // Departments Management
+            Route::resource('departments', \App\Http\Controllers\Admin\DepartmentController::class);
+            
+            // Academic Programs Management
+            Route::resource('academic-programs', App\Http\Controllers\Admin\AcademicProgramController::class);
+
+            // Password Management
+            Route::prefix('password-management')->name('password-management.')->group(function () {
+                Route::get('/', [App\Http\Controllers\Admin\PasswordManagementController::class, 'index'])->name('index');
+                Route::get('/bulk-reset', [App\Http\Controllers\Admin\PasswordManagementController::class, 'bulkResetForm'])->name('bulk-reset');
+                Route::post('/bulk-reset', [App\Http\Controllers\Admin\PasswordManagementController::class, 'processBulkReset'])->name('bulk-reset.process');
+                Route::get('/history', [App\Http\Controllers\Admin\PasswordManagementController::class, 'history'])->name('history');
+                Route::get('/{member}/reset', [App\Http\Controllers\Admin\PasswordManagementController::class, 'resetIndividual'])->name('reset-individual');
+                Route::post('/{member}/reset', [App\Http\Controllers\Admin\PasswordManagementController::class, 'processIndividualReset'])->name('reset-individual.process');
+            });
+        });
+
+        // Redirect old admin/programs to admin/event-programs
+        Route::redirect('/admin/programs', '/admin/event-programs', 301);
+
+        // Admin Event Programs Management Routes (Renamed to avoid conflict with Academic Programs)
+        Route::prefix('admin/event-programs')->name('admin.event-programs.')->middleware(['auth', 'admin'])->group(function () {
             Route::get('/', [App\Http\Controllers\ProgramController::class, 'index'])->name('index');
             Route::get('/create', [App\Http\Controllers\ProgramController::class, 'create'])->name('create');
             Route::post('/', [App\Http\Controllers\ProgramController::class, 'store'])->name('store');
@@ -635,15 +669,15 @@ Route::prefix('jobs')->name('jobs.')->group(function () {
     // Public job listings
     Route::get('/', [App\Http\Controllers\JobController::class, 'index'])->name('index');
     Route::get('/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('show');
-    
-    // Authenticated routes
-    Route::middleware('auth')->group(function () {
-        Route::get('/create', [App\Http\Controllers\JobController::class, 'create'])->name('create');
-        Route::post('/', [App\Http\Controllers\JobController::class, 'store'])->name('store');
-        Route::post('/{job}/apply', [App\Http\Controllers\JobController::class, 'apply'])->name('apply');
-        Route::get('/my/applications', [App\Http\Controllers\JobController::class, 'myApplications'])->name('my-applications');
-        Route::get('/my/jobs', [App\Http\Controllers\JobController::class, 'myJobs'])->name('my-jobs');
-    });
+});
+
+// Job Management Routes (Authenticated)
+Route::middleware(['auth:web,member', 'member.first.login'])->group(function () {
+    Route::get('/post-job', [App\Http\Controllers\JobController::class, 'create'])->name('jobs.create');
+    Route::post('/post-job', [App\Http\Controllers\JobController::class, 'store'])->name('jobs.store');
+    Route::post('/jobs/{job}/apply', [App\Http\Controllers\JobController::class, 'apply'])->name('jobs.apply');
+    Route::get('/my-job-applications', [App\Http\Controllers\JobController::class, 'myApplications'])->name('jobs.my-applications');
+    Route::get('/my-posted-jobs', [App\Http\Controllers\JobController::class, 'myJobs'])->name('jobs.my-jobs');
 });
 
 // Mentorship Routes

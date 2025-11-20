@@ -134,9 +134,91 @@
             </div>
             
             <!-- Navigation -->
-            <nav class="p-4 space-y-2">
+            <nav class="p-4 space-y-2 overflow-y-auto" style="max-height: calc(100vh - 80px);">
                 
-                @if(auth()->check() && auth()->user()->role === 'admin')
+                @if(auth()->guard('member')->check())
+                <!-- MEMBER/ALUMNI SIDEBAR -->
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: #9E1C60;">My Dashboard</h3>
+                    </div>
+                    
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-yellow-50 rounded-xl group {{ request()->routeIs('dashboard') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('dashboard') ? 'background: linear-gradient(135deg, rgba(158, 28, 96, 0.1) 0%, rgba(245, 173, 24, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
+                            <i class="fas fa-home text-white"></i>
+                        </div>
+                        <span class="font-medium">Home</span>
+                    </a>
+                    
+                    <a href="{{ route('members.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 rounded-xl group {{ request()->routeIs('members.index') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('members.index') ? 'background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);">
+                            <i class="fas fa-users text-white"></i>
+                        </div>
+                        <span class="font-medium">Batch Mates</span>
+                    </a>
+                </div>
+
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: #F5AD18;">Career & Growth</h3>
+                    </div>
+                    
+                    <a href="{{ route('jobs.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 rounded-xl group {{ request()->routeIs('jobs.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('jobs.*') ? 'background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #F97316 0%, #EF4444 100%);">
+                            <i class="fas fa-briefcase text-white"></i>
+                        </div>
+                        <span class="font-medium">Job Board</span>
+                    </a>
+                    
+                    <a href="{{ route('mentorship.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-teal-50 hover:to-green-50 rounded-xl group {{ request()->routeIs('mentorship.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('mentorship.*') ? 'background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(34, 197, 94, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #14B8A6 0%, #22C55E 100%);">
+                            <i class="fas fa-hands-helping text-white"></i>
+                        </div>
+                        <span class="font-medium">Mentorship</span>
+                    </a>
+                </div>
+
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-600">Contribute</h3>
+                    </div>
+                    
+                    <a href="#donate-section" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 rounded-xl group">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #EC4899 0%, #A855F7 100%);">
+                            <i class="fas fa-hand-holding-heart text-white"></i>
+                        </div>
+                        <span class="font-medium">Make Donation</span>
+                    </a>
+                    
+                    <a href="{{ route('member-payments.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-emerald-50 hover:to-cyan-50 rounded-xl group {{ request()->routeIs('member-payments.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('member-payments.*') ? 'background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);">
+                            <i class="fas fa-coins text-white"></i>
+                        </div>
+                        <span class="font-medium">Alumni Dues</span>
+                    </a>
+                </div>
+
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500">Account</h3>
+                    </div>
+                    
+                    <a href="{{ route('profile') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-slate-50 hover:to-gray-50 rounded-xl group {{ request()->routeIs('profile*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('profile*') ? 'background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(107, 114, 128, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #64748B 0%, #6B7280 100%);">
+                            <i class="fas fa-user-circle text-white"></i>
+                        </div>
+                        <span class="font-medium">My Profile</span>
+                    </a>
+                    
+                    <a href="{{ route('password.change') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50 rounded-xl group {{ request()->routeIs('password.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('password.*') ? 'background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%);' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #EF4444 0%, #F43F5E 100%);">
+                            <i class="fas fa-key text-white"></i>
+                        </div>
+                        <span class="font-medium">Change Password</span>
+                    </a>
+                </div>
+
+                @elseif(auth()->check() && auth()->user()->role === 'admin')
                 <!-- Alumni Management Section -->
                 <div class="mb-6">
                     <div class="px-2 mb-3">
@@ -246,7 +328,33 @@
                     </a>
                 </div>
 
-
+                <!-- Academic Structure Section -->
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Academic Structure</h3>
+                    </div>
+                    
+                    <a href="{{ route('admin.faculties.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl {{ request()->routeIs('admin.faculties.*') ? 'bg-indigo-50 text-indigo-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-university text-white text-sm"></i>
+                        </div>
+                        <span>Faculties</span>
+                    </a>
+                    
+                    <a href="{{ route('admin.departments.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-cyan-50 hover:text-cyan-600 rounded-xl {{ request()->routeIs('admin.departments.*') ? 'bg-cyan-50 text-cyan-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                            <i class="fas fa-building text-white text-sm"></i>
+                        </div>
+                        <span>Departments</span>
+                    </a>
+                    
+                    <a href="{{ route('admin.academic-programs.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-teal-50 hover:text-teal-600 rounded-xl {{ request()->routeIs('admin.academic-programs.*') ? 'bg-teal-50 text-teal-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center">
+                            <i class="fas fa-book-open text-white text-sm"></i>
+                        </div>
+                        <span>Academic Programs</span>
+                    </a>
+                </div>
 
                 <!-- System Management Section -->
                 <div class="mb-6">
@@ -259,6 +367,13 @@
                             <i class="fas fa-users-cog text-white text-sm"></i>
                         </div>
                         <span>User Management</span>
+                    </a>
+                    
+                    <a href="{{ route('admin.password-management.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-red-50 hover:text-red-600 rounded-xl {{ request()->routeIs('admin.password-management.*') ? 'bg-red-50 text-red-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                            <i class="fas fa-key text-white text-sm"></i>
+                        </div>
+                        <span>Password Management</span>
                     </a>
                     
                     <a href="{{ route('documents.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-slate-50 hover:text-slate-600 rounded-xl {{ request()->routeIs('documents.*') ? 'bg-slate-50 text-slate-600 font-medium shadow-sm' : '' }}">
@@ -411,16 +526,6 @@
                                     </form>
                                 </div>
                             </div>
-                        </div>
-                        @else
-                        <!-- Guest Login Button -->
-                        <div class="flex items-center space-x-3">
-                            <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
-                                <i class="fas fa-sign-in-alt mr-1"></i> Login
-                            </a>
-                            <a href="{{ route('alumni.register') }}" class="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                                <i class="fas fa-user-plus mr-1"></i> Register
-                            </a>
                         </div>
                         @endauth
                     </div>

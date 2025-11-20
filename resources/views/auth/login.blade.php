@@ -200,17 +200,20 @@
                 <form method="POST" action="{{ route('login') }}" class="space-y-6" x-data="{ showPassword: false }">
                     @csrf
                     
-                    <!-- Email Field -->
+                    <!-- Email or Student ID Field -->
                     <div class="space-y-2">
-                        <label for="email" class="block text-sm font-semibold text-gray-700">Email Address</label>
+                        <label for="email" class="block text-sm font-semibold text-gray-700">Email Address or Student ID</label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <i class="fas fa-envelope text-gray-400"></i>
+                                <i class="fas fa-user text-gray-400"></i>
                             </div>
-                            <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus 
+                            <input id="email" name="email" type="text" value="{{ old('email') }}" required autofocus 
                                    class="input-focus block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
-                                   placeholder="Enter your email address">
+                                   placeholder="Enter your email or student ID">
                         </div>
+                        <p class="text-xs text-gray-500 mt-1">
+                            <i class="fas fa-info-circle mr-1"></i>Alumni can login with either email or student ID
+                        </p>
                     </div>
                     
                     <!-- Password Field -->

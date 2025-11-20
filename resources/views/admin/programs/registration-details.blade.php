@@ -12,10 +12,10 @@
                 <p class="text-gray-600">{{ $program->name }} - {{ $registration->business_name }}</p>
             </div>
             <div class="flex space-x-3">
-                <a href="{{ route('admin.programs.registrations', $program) }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+                <a href="{{ route('admin.event-programs.registrations', $program) }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
                     <i class="fas fa-arrow-left mr-2"></i>Back to Registrations
                 </a>
-                <a href="{{ route('admin.programs.show', $program) }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                <a href="{{ route('admin.event-programs.show', $program) }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
                     <i class="fas fa-eye mr-2"></i>View Program
                 </a>
             </div>
@@ -267,7 +267,7 @@
                     <h3 class="text-lg font-semibold text-gray-900">Status Management</h3>
                 </div>
                 <div class="p-6">
-                    <form method="POST" action="{{ route('admin.programs.registrations.update-status', [$program, $registration]) }}">
+                    <form method="POST" action="{{ route('admin.event-programs.registrations.update-status', [$program, $registration]) }}">
                         @csrf
                         @method('PATCH')
                         

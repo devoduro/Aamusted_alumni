@@ -69,7 +69,7 @@
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="{{ route('admin.programs.create') }}" class="inline-flex items-center px-6 py-3 bg-white text-gray-900 font-semibold rounded-2xl hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <a href="{{ route('admin.event-programs.create') }}" class="inline-flex items-center px-6 py-3 bg-white text-gray-900 font-semibold rounded-2xl hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                             <i class="fas fa-plus mr-2"></i>
                             Create Program
                         </a>
@@ -103,7 +103,7 @@
 
             <!-- Advanced Filters -->
             <div id="advancedFilters" class="hidden">
-                <form method="GET" action="{{ route('admin.programs.index') }}" class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <form method="GET" action="{{ route('admin.event-programs.index') }}" class="grid grid-cols-1 md:grid-cols-5 gap-6">
                     <input type="hidden" name="search" value="{{ request('search') }}">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-3">Program Type</label>
@@ -280,22 +280,22 @@
                                             </td>
                                             <td class="px-6 py-6 whitespace-nowrap">
                                                 <div class="flex items-center space-x-2">
-                                                    <a href="{{ route('admin.programs.show', $program) }}" 
+                                                    <a href="{{ route('admin.event-programs.show', $program) }}" 
                                                        class="inline-flex items-center justify-center w-8 h-8 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors" 
                                                        title="View Details">
                                                         <i class="fas fa-eye text-sm"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.programs.edit', $program) }}" 
+                                                    <a href="{{ route('admin.event-programs.edit', $program) }}" 
                                                        class="inline-flex items-center justify-center w-8 h-8 bg-yellow-100 text-yellow-600 rounded-lg hover:bg-yellow-200 transition-colors" 
                                                        title="Edit Program">
                                                         <i class="fas fa-edit text-sm"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.programs.registrations', $program) }}" 
+                                                    <a href="{{ route('admin.event-programs.registrations', $program) }}" 
                                                        class="inline-flex items-center justify-center w-8 h-8 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition-colors" 
                                                        title="View Registrations">
                                                         <i class="fas fa-users text-sm"></i>
                                                     </a>
-                                                    <form method="POST" action="{{ route('admin.programs.destroy', $program) }}" 
+                                                    <form method="POST" action="{{ route('admin.event-programs.destroy', $program) }}" 
                                                           class="inline" onsubmit="return confirm('Are you sure you want to delete this program? This action cannot be undone.')">
                                                         @csrf
                                                         @method('DELETE')
@@ -326,7 +326,7 @@
                             </div>
                             <h3 class="text-2xl font-bold text-gray-900 mb-3">No programs found</h3>
                             <p class="text-gray-600 mb-8 text-lg">Get started by creating your first program.</p>
-                            <a href="{{ route('admin.programs.create') }}" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-2xl hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <a href="{{ route('admin.event-programs.create') }}" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-2xl hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                                 <i class="fas fa-plus mr-3"></i>
                                 Create First Program
                             </a>
@@ -410,21 +410,21 @@
 
                         <!-- Program Actions -->
                         <div class="space-y-3">
-                            <a href="{{ route('admin.programs.show', $program) }}" 
+                            <a href="{{ route('admin.event-programs.show', $program) }}" 
                                class="w-full inline-flex items-center justify-center px-4 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-2xl hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                                 <i class="fas fa-eye mr-2"></i>
                                 View Details
                             </a>
                             <div class="grid grid-cols-3 gap-2">
-                                <a href="{{ route('admin.programs.edit', $program) }}" 
+                                <a href="{{ route('admin.event-programs.edit', $program) }}" 
                                    class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-yellow-600 bg-yellow-50 rounded-xl hover:bg-yellow-100 transition-colors">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="{{ route('admin.programs.registrations', $program) }}" 
+                                <a href="{{ route('admin.event-programs.registrations', $program) }}" 
                                    class="inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-green-600 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
                                     <i class="fas fa-users"></i>
                                 </a>
-                                <form method="POST" action="{{ route('admin.programs.destroy', $program) }}" 
+                                <form method="POST" action="{{ route('admin.event-programs.destroy', $program) }}" 
                                       class="inline" onsubmit="return confirm('Are you sure?')">
                                     @csrf
                                     @method('DELETE')
@@ -498,7 +498,7 @@ function exportPrograms() {
     params.set('export', 'csv');
     
     // Create temporary link and trigger download
-    const exportUrl = `{{ route('admin.programs.index') }}?${params.toString()}`;
+    const exportUrl = `{{ route('admin.event-programs.index') }}?${params.toString()}`;
     window.open(exportUrl, '_blank');
 }
 

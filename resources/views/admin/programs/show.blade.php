@@ -9,13 +9,13 @@
             <p class="text-gray-600">Program Details</p>
         </div>
         <div class="flex space-x-3">
-            <a href="{{ route('admin.programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+            <a href="{{ route('admin.event-programs.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
                 <i class="fas fa-arrow-left mr-2"></i>Back to Programs
             </a>
-            <a href="{{ route('admin.programs.edit', $program) }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+            <a href="{{ route('admin.event-programs.edit', $program) }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
                 <i class="fas fa-edit mr-2"></i>Edit Program
             </a>
-            <a href="{{ route('admin.programs.registrations', $program) }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+            <a href="{{ route('admin.event-programs.registrations', $program) }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
                 <i class="fas fa-users mr-2"></i>View Registrations
             </a>
         </div>
@@ -324,7 +324,7 @@
                         @endforeach
                     </div>
                     <div class="mt-4 pt-4 border-t border-gray-200">
-                        <a href="{{ route('admin.programs.registrations', $program) }}" class="text-sm text-blue-600 hover:text-blue-800">
+                        <a href="{{ route('admin.event-programs.registrations', $program) }}" class="text-sm text-blue-600 hover:text-blue-800">
                             View all registrations →
                         </a>
                     </div>
@@ -340,7 +340,7 @@
                 <div class="p-6">
                     <div class="space-y-3">
                         @if($program->status === 'draft')
-                        <form method="POST" action="{{ route('admin.programs.update', $program) }}">
+                        <form method="POST" action="{{ route('admin.event-programs.update', $program) }}">
                             @csrf
                             @method('PUT')
                             <input type="hidden" name="status" value="published">
@@ -354,11 +354,11 @@
                             <i class="fas fa-external-link-alt mr-2"></i>View Public Page
                         </a>
 
-                        <a href="{{ route('admin.programs.registrations.export', $program) }}" class="block w-full bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors text-sm text-center">
+                        <a href="{{ route('admin.event-programs.registrations.export', $program) }}" class="block w-full bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors text-sm text-center">
                             <i class="fas fa-download mr-2"></i>Export Registrations
                         </a>
 
-                        <form method="POST" action="{{ route('admin.programs.destroy', $program) }}" onsubmit="return confirm('Are you sure you want to delete this program? This action cannot be undone.')">
+                        <form method="POST" action="{{ route('admin.event-programs.destroy', $program) }}" onsubmit="return confirm('Are you sure you want to delete this program? This action cannot be undone.')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors text-sm">
