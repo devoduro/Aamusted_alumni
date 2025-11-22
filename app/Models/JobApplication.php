@@ -11,8 +11,8 @@ class JobApplication extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'job_id',
-        'member_id',
+        'job_posting_id',
+        'applicant_id',
         'applicant_name',
         'applicant_email',
         'applicant_phone',
@@ -24,7 +24,8 @@ class JobApplication extends Model
         'status',
         'admin_notes',
         'reviewed_at',
-        'reviewed_by'
+        'reviewed_by',
+        'notes'
     ];
 
     protected $casts = [
@@ -37,17 +38,17 @@ class JobApplication extends Model
     // Relationships
     public function job()
     {
-        return $this->belongsTo(Job::class, 'job_id');
+        return $this->belongsTo(Job::class, 'job_posting_id');
     }
 
     public function member()
     {
-        return $this->belongsTo(Member::class, 'member_id');
+        return $this->belongsTo(Member::class, 'applicant_id');
     }
 
     public function applicant()
     {
-        return $this->belongsTo(Member::class, 'member_id');
+        return $this->belongsTo(Member::class, 'applicant_id');
     }
 
     public function reviewer()

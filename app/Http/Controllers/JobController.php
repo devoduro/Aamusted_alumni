@@ -13,6 +13,50 @@ use Illuminate\Support\Facades\Validator;
 class JobController extends Controller
 {
     /**
+     * Get the current authenticated member ID
+     * Handles both member and web guard authentication
+     * For admins, creates or retrieves a default admin member profile
+     */
+    protected function getCurrentMemberId()
+    {
+        if (Auth::guard('member')->check()) {
+            return Auth::guard('member')->id();
+        } elseif (Auth::guard('web')->check()) {
+            $user = Auth::guard('web')->user();
+            
+            // For admins, create or get a default admin member profile
+            if ($user->isAdmin()) {
+                $member = Member::firstOrCreate(
+                    ['email' => $user->email],
+                    [
+                        'first_name' => explode(' ', $user->name)[0] ?? 'System',
+                        'last_name' => explode(' ', $user->name)[1] ?? 'Administrator',
+                        'member_id' => 'ADMIN-' . $user->id,
+                        'student_id' => 'ADMIN-' . $user->id,
+                        'graduation_year' => date('Y'), // Current year as default
+                        'is_admin' => true,
+                        'is_verified' => true,
+                        'membership_status' => 'active',
+                        'alumni_status' => 'active', // Valid values: active, inactive, life_member, honorary
+                        'membership_type' => 'honorary', // Valid values: regular, life_member, honorary, associate, student_member
+                        'profile_public' => false,
+                        'allow_networking' => false,
+                        'is_active' => true,
+                        'password' => bcrypt('admin123'), // Default password
+                        'alumni_registration_date' => now()
+                    ]
+                );
+                return $member->id;
+            }
+            
+            // For non-admins, try to find their member profile
+            $member = Member::where('email', $user->email)->first();
+            return $member ? $member->id : null;
+        }
+        return null;
+    }
+
+    /**
      * Display job board listing
      */
     public function index(Request $request)
@@ -91,13 +135,14 @@ class JobController extends Controller
     public function show(Job $job)
     {
         $job->load('postedBy', 'applications.applicant');
-        $job->incrementViews();
+        // $job->incrementViews(); // Disabled: views_count column doesn't exist
 
         // Check if current user has applied
         $hasApplied = false;
-        if (Auth::check()) {
-            $hasApplied = JobApplication::where('job_id', $job->id)
-                ->where('applicant_id', Auth::id())
+        $memberId = $this->getCurrentMemberId();
+        if ($memberId) {
+            $hasApplied = JobApplication::where('job_posting_id', $job->id)
+                ->where('applicant_id', $memberId)
                 ->exists();
         }
 
@@ -115,13 +160,21 @@ class JobController extends Controller
     }
 
     /**
-     * Show job creation form
+     * Show job creation form (Admin only)
      */
     public function create()
     {
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return redirect()->route('jobs.index')
+                ->withErrors(['error' => 'Only administrators can post jobs.']);
+        }
+        
         \Log::info('Job create method called', [
-            'user_id' => auth()->guard('web')->id() ?? auth()->guard('member')->id(),
-            'guard' => auth()->guard('web')->check() ? 'web' : (auth()->guard('member')->check() ? 'member' : 'none')
+            'user_id' => $user->id,
+            'user_name' => $user->name,
+            'is_admin' => $user->isAdmin()
         ]);
         
         try {
@@ -163,8 +216,25 @@ class JobController extends Controller
                 ->withInput();
         }
 
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return redirect()->back()
+                ->withErrors(['error' => 'Only administrators can post jobs.'])
+                ->withInput();
+        }
+        
         $jobData = $request->all();
-        $jobData['posted_by'] = Auth::id();
+        
+        // Get the member ID (will auto-create for admins)
+        $memberId = $this->getCurrentMemberId();
+        if (!$memberId) {
+            return redirect()->back()
+                ->withErrors(['error' => 'Unable to create job posting. Please contact support.'])
+                ->withInput();
+        }
+        
+        $jobData['posted_by'] = $memberId;
         $jobData['is_active'] = true;
         
         // Store job_type and experience_level in salary_range field temporarily
@@ -182,16 +252,25 @@ class JobController extends Controller
             $jobData['description'] = trim($jobData['description']);
         }
         
-        // Always use default requirements to avoid constraint issues
-        // The CHECK constraint is too strict and unpredictable
-        $jobData['requirements'] = "Job Requirements:\n\n" .
-            "- Bachelor's degree or equivalent qualification in relevant field\n" .
-            "- Relevant work experience as specified by the employer\n" .
-            "- Strong communication and interpersonal skills\n" .
-            "- Ability to work independently and as part of a team\n" .
-            "- Proficiency in required technical skills\n" .
-            "- Additional requirements will be discussed during the interview process\n\n" .
-            "Note: Specific requirements may vary based on the position level and department needs.";
+        // Convert requirements to JSON array format as expected by the database
+        if (!empty($jobData['requirements'])) {
+            // Split by newlines and filter empty lines
+            $requirementsList = array_filter(
+                array_map('trim', explode("\n", $jobData['requirements'])),
+                function($item) { return !empty($item); }
+            );
+            $jobData['requirements'] = $requirementsList;
+        } else {
+            // Use default requirements if none provided
+            $jobData['requirements'] = [
+                "Bachelor's degree or equivalent qualification in relevant field",
+                "Relevant work experience as specified by the employer",
+                "Strong communication and interpersonal skills",
+                "Ability to work independently and as part of a team",
+                "Proficiency in required technical skills",
+                "Additional requirements will be discussed during the interview process"
+            ];
+        }
         
         // Remove problematic ENUM fields
         unset($jobData['job_type']);
@@ -230,9 +309,16 @@ class JobController extends Controller
                 ->withInput();
         }
 
+        // Get member ID
+        $memberId = $this->getCurrentMemberId();
+        if (!$memberId) {
+            return redirect()->route('login')
+                ->withErrors(['error' => 'You must be logged in to apply for jobs.']);
+        }
+
         // Check if already applied
-        $existingApplication = JobApplication::where('job_id', $job->id)
-            ->where('applicant_id', Auth::id())
+        $existingApplication = JobApplication::where('job_posting_id', $job->id)
+            ->where('applicant_id', $memberId)
             ->first();
 
         if ($existingApplication) {
@@ -244,8 +330,8 @@ class JobController extends Controller
         $resumePath = $request->file('resume')->store('resumes', 'public');
 
         JobApplication::create([
-            'job_id' => $job->id,
-            'applicant_id' => Auth::id(),
+            'job_posting_id' => $job->id,
+            'applicant_id' => $memberId,
             'cover_letter' => $request->cover_letter,
             'resume_path' => $resumePath,
             'status' => 'pending',
@@ -263,8 +349,13 @@ class JobController extends Controller
      */
     public function myApplications()
     {
+        $memberId = $this->getCurrentMemberId();
+        if (!$memberId) {
+            return redirect()->route('login');
+        }
+
         $applications = JobApplication::with('job.postedBy')
-            ->where('applicant_id', Auth::id())
+            ->where('applicant_id', $memberId)
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -276,8 +367,13 @@ class JobController extends Controller
      */
     public function myJobs()
     {
+        $memberId = $this->getCurrentMemberId();
+        if (!$memberId) {
+            return redirect()->route('login');
+        }
+
         $jobs = Job::with('applications.applicant')
-            ->where('posted_by', Auth::id())
+            ->where('posted_by', $memberId)
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 

@@ -39,7 +39,10 @@ class Job extends Model
         'application_deadline' => 'date',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
-        'is_remote' => 'boolean'
+        'is_remote' => 'boolean',
+        'requirements' => 'array',
+        'department_preference' => 'array',
+        'graduation_year_preference' => 'array'
     ];
 
     protected $dates = [
@@ -120,7 +123,7 @@ class Job extends Model
     public function getDaysRemainingAttribute()
     {
         if ($this->application_deadline) {
-            return $this->application_deadline->diffInDays(now());
+            return (int) $this->application_deadline->diffInDays(now());
         }
         return null;
     }

@@ -314,9 +314,9 @@ class UserController extends Controller
         
         // Get user-specific statistics
         $userStats = [
-            'total_prints' => $user->total_prints ?? 0,
-            'unique_documents_printed' => $user->unique_printed_documents ?? 0,
-            'last_print' => $user->documentPrints()->latest('last_printed_at')->first()?->last_printed_at ?? null
+            'total_prints' => 0,
+            'unique_documents_printed' => 0,
+            'last_print' => null
         ];
             
         // Get general statistics
@@ -325,10 +325,8 @@ class UserController extends Controller
             'categories_count' => \App\Models\DocumentCategory::where('is_active', true)->count()
         ];
         
-        // Get recent documents that user has printed
-        $recentDocuments = \App\Models\Document::whereHas('userDocumentPrints', function($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })
+        // Get recent documents
+        $recentDocuments = \App\Models\Document::where('is_active', true)
         ->with(['category'])
         ->orderBy('updated_at', 'desc')
         ->take(6)
@@ -385,9 +383,9 @@ class UserController extends Controller
             
         // Get user-specific statistics
         $userStats = [
-            'total_prints' => $user->total_prints,
-            'unique_documents_printed' => $user->unique_printed_documents,
-            'last_print' => $user->documentPrints()->latest('last_printed_at')->first()?->last_printed_at
+            'total_prints' => 0,
+            'unique_documents_printed' => 0,
+            'last_print' => null
         ];
             
         // Get general statistics

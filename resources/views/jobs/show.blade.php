@@ -5,10 +5,10 @@
 
 @section('content')
 <!-- Job Details with Glass Morphism -->
-<div class="relative min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+<div class="relative min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50">
     <!-- Background Pattern -->
     <div class="absolute inset-0 bg-white/40 backdrop-blur-sm"></div>
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-purple-600/5 to-green-600/5"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-600/5 via-secondary-600/5 to-accent-600/5"></div>
     
     <div class="relative z-10 px-4 sm:px-6 lg:px-8 py-8">
         <div class="max-w-6xl mx-auto">
@@ -25,6 +25,13 @@
                 <!-- Main Job Content -->
                 <div class="lg:col-span-2 space-y-8">
                     
+                    <!-- Job Flyer (if exists) -->
+                    @if($job->job_flyer)
+                        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden border border-white/50">
+                            <img src="{{ asset('storage/' . $job->job_flyer) }}" alt="{{ $job->title }} Flyer" class="w-full h-auto object-cover">
+                        </div>
+                    @endif
+
                     <!-- Job Header -->
                     <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-white/50">
                         <div class="flex items-start justify-between mb-8">
@@ -32,7 +39,7 @@
                                 @if($job->company_logo)
                                     <img src="{{ asset('storage/' . $job->company_logo) }}" alt="{{ $job->company }}" class="w-20 h-20 rounded-3xl object-cover shadow-xl">
                                 @else
-                                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl flex items-center justify-center shadow-xl">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-primary-600 to-primary-800 rounded-3xl flex items-center justify-center shadow-xl">
                                         <i class="fas fa-building text-white text-2xl"></i>
                                     </div>
                                 @endif
@@ -53,7 +60,7 @@
                             
                             <div class="flex flex-col items-end space-y-2">
                                 @if($job->is_featured)
-                                    <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-yellow-100 text-yellow-800">
+                                    <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-secondary-100 text-secondary-800">
                                         <i class="fas fa-star mr-2"></i>Featured Job
                                     </span>
                                 @endif
@@ -72,25 +79,25 @@
 
                         <!-- Job Quick Info -->
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                            <div class="text-center p-4 bg-blue-50 rounded-2xl border border-blue-200">
-                                <i class="fas fa-map-marker-alt text-blue-600 text-xl mb-2"></i>
+                            <div class="text-center p-4 bg-primary-50 rounded-2xl border border-primary-200">
+                                <i class="fas fa-map-marker-alt text-primary-600 text-xl mb-2"></i>
                                 <div class="font-semibold text-gray-900">{{ $job->location }}</div>
                                 @if($job->is_remote)
                                     <div class="text-sm text-green-600 font-medium">Remote Available</div>
                                 @endif
                             </div>
-                            <div class="text-center p-4 bg-purple-50 rounded-2xl border border-purple-200">
-                                <i class="fas fa-clock text-purple-600 text-xl mb-2"></i>
+                            <div class="text-center p-4 bg-secondary-50 rounded-2xl border border-secondary-200">
+                                <i class="fas fa-clock text-secondary-600 text-xl mb-2"></i>
                                 <div class="font-semibold text-gray-900">{{ ucfirst(str_replace('-', ' ', $job->job_type)) }}</div>
                                 <div class="text-sm text-gray-600">{{ ucfirst($job->employment_type) }}</div>
                             </div>
-                            <div class="text-center p-4 bg-green-50 rounded-2xl border border-green-200">
-                                <i class="fas fa-dollar-sign text-green-600 text-xl mb-2"></i>
+                            <div class="text-center p-4 bg-accent-50 rounded-2xl border border-accent-200">
+                                <i class="fas fa-dollar-sign text-accent-600 text-xl mb-2"></i>
                                 <div class="font-semibold text-gray-900">{{ $job->formatted_salary }}</div>
                                 <div class="text-sm text-gray-600">Salary Range</div>
                             </div>
-                            <div class="text-center p-4 bg-orange-50 rounded-2xl border border-orange-200">
-                                <i class="fas fa-chart-line text-orange-600 text-xl mb-2"></i>
+                            <div class="text-center p-4 bg-primary-50 rounded-2xl border border-primary-200">
+                                <i class="fas fa-chart-line text-primary-600 text-xl mb-2"></i>
                                 <div class="font-semibold text-gray-900">{{ ucfirst($job->experience_level) }}</div>
                                 <div class="text-sm text-gray-600">Experience Level</div>
                             </div>
@@ -102,7 +109,7 @@
                                 <h3 class="text-lg font-bold text-gray-900 mb-4">Required Skills</h3>
                                 <div class="flex flex-wrap gap-3">
                                     @foreach($job->skills_required as $skill)
-                                        <span class="inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+                                        <span class="inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold bg-primary-100 text-primary-800 border border-primary-200">
                                             {{ $skill }}
                                         </span>
                                     @endforeach
@@ -114,7 +121,7 @@
                     <!-- Job Description -->
                     <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-10 border border-white/50">
                         <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                            <i class="fas fa-file-alt mr-3 text-blue-600"></i>Job Description
+                            <i class="fas fa-file-alt mr-3 text-primary-600"></i>Job Description
                         </h2>
                         <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
                             {!! nl2br(e($job->description)) !!}
@@ -124,10 +131,21 @@
                     <!-- Requirements -->
                     <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-10 border border-white/50">
                         <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                            <i class="fas fa-list-check mr-3 text-purple-600"></i>Requirements
+                            <i class="fas fa-list-check mr-3 text-primary-600"></i>Requirements
                         </h2>
                         <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
-                            {!! nl2br(e($job->requirements)) !!}
+                            @if(is_array($job->requirements))
+                                <ul class="space-y-3">
+                                    @foreach($job->requirements as $requirement)
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                                            <span>{{ $requirement }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                {!! nl2br(e($job->requirements)) !!}
+                            @endif
                         </div>
                     </div>
 
@@ -135,7 +153,7 @@
                     @if($job->benefits && count($job->benefits) > 0)
                         <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-10 border border-white/50">
                             <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                                <i class="fas fa-gift mr-3 text-green-600"></i>Benefits & Perks
+                                <i class="fas fa-gift mr-3 text-secondary-600"></i>Benefits & Perks
                             </h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 @foreach($job->benefits as $benefit)
@@ -152,13 +170,13 @@
                     @if($job->postedBy)
                         <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-10 border border-white/50">
                             <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                                <i class="fas fa-user-tie mr-3 text-indigo-600"></i>Posted By
+                                <i class="fas fa-user-tie mr-3 text-primary-600"></i>Posted By
                             </h2>
                             <div class="flex items-center space-x-4">
                                 @if($job->postedBy->photo_path)
                                     <img src="{{ asset('storage/' . $job->postedBy->photo_path) }}" alt="{{ $job->postedBy->full_name }}" class="w-16 h-16 rounded-2xl object-cover shadow-lg">
                                 @else
-                                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                    <div class="w-16 h-16 bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl flex items-center justify-center shadow-lg">
                                         <i class="fas fa-user-graduate text-white text-xl"></i>
                                     </div>
                                 @endif
@@ -185,58 +203,60 @@
                                 <h3 class="text-lg font-bold text-red-800 mb-2">Application Closed</h3>
                                 <p class="text-red-600">The application deadline for this job has passed.</p>
                             </div>
-                        @elseif($hasApplied)
-                            <div class="text-center p-6 bg-green-50 rounded-2xl border border-green-200 mb-6">
-                                <i class="fas fa-check-circle text-green-600 text-3xl mb-4"></i>
-                                <h3 class="text-lg font-bold text-green-800 mb-2">Application Submitted</h3>
-                                <p class="text-green-600">You have already applied for this position.</p>
-                            </div>
                         @else
                             <div class="text-center mb-6">
-                                <h3 class="text-xl font-bold text-gray-900 mb-4">Ready to Apply?</h3>
-                                <p class="text-gray-600 mb-6">Submit your application and take the next step in your career.</p>
-                                
-                                @auth
-                                    <button onclick="openApplicationModal()" class="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg rounded-2xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105">
-                                        <i class="fas fa-paper-plane mr-3"></i>Apply Now
-                                    </button>
-                                @else
-                                    <a href="{{ route('login') }}" class="block w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg rounded-2xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-xl hover:shadow-2xl text-center">
-                                        <i class="fas fa-sign-in-alt mr-3"></i>Login to Apply
-                                    </a>
-                                @endauth
+                                <div class="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-6 border-2 border-primary-200">
+                                    <i class="fas fa-info-circle text-primary-600 text-3xl mb-4"></i>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-3">How to Apply</h3>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        Please use the contact information provided below to submit your application directly to the employer. 
+                                        Review the job flyer and requirements carefully before applying.
+                                    </p>
+                                </div>
                             </div>
                         @endif
 
                         <!-- Contact Information -->
-                        <div class="space-y-4 pt-6 border-t border-gray-200">
-                            <h4 class="font-bold text-gray-900">Contact Information</h4>
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-gray-900 text-lg mb-4 flex items-center">
+                                <i class="fas fa-address-card mr-2 text-primary-600"></i>
+                                Contact Information
+                            </h4>
                             
                             @if($job->contact_email)
-                                <div class="flex items-center text-gray-600">
-                                    <i class="fas fa-envelope mr-3 text-blue-500"></i>
-                                    <a href="mailto:{{ $job->contact_email }}" class="hover:text-blue-600 transition-colors">
-                                        {{ $job->contact_email }}
-                                    </a>
-                                </div>
+                                <a href="mailto:{{ $job->contact_email }}" class="flex items-center p-4 bg-primary-50 rounded-xl hover:bg-primary-100 transition-all group border border-primary-200">
+                                    <div class="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-envelope text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-gray-600 font-medium">Email</div>
+                                        <div class="text-primary-700 font-semibold">{{ $job->contact_email }}</div>
+                                    </div>
+                                </a>
                             @endif
                             
                             @if($job->contact_phone)
-                                <div class="flex items-center text-gray-600">
-                                    <i class="fas fa-phone mr-3 text-green-500"></i>
-                                    <a href="tel:{{ $job->contact_phone }}" class="hover:text-green-600 transition-colors">
-                                        {{ $job->contact_phone }}
-                                    </a>
-                                </div>
+                                <a href="tel:{{ $job->contact_phone }}" class="flex items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-all group border border-green-200">
+                                    <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-phone text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-gray-600 font-medium">Phone</div>
+                                        <div class="text-green-700 font-semibold">{{ $job->contact_phone }}</div>
+                                    </div>
+                                </a>
                             @endif
                             
                             @if($job->application_url)
-                                <div class="flex items-center text-gray-600">
-                                    <i class="fas fa-external-link-alt mr-3 text-purple-500"></i>
-                                    <a href="{{ $job->application_url }}" target="_blank" class="hover:text-purple-600 transition-colors">
-                                        External Application
-                                    </a>
-                                </div>
+                                <a href="{{ $job->application_url }}" target="_blank" class="flex items-center p-4 bg-secondary-50 rounded-xl hover:bg-secondary-100 transition-all group border border-secondary-200">
+                                    <div class="w-12 h-12 bg-secondary-600 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-external-link-alt text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-gray-600 font-medium">Apply Online</div>
+                                        <div class="text-secondary-700 font-semibold">External Application Portal</div>
+                                    </div>
+                                </a>
                             @endif
                         </div>
 
@@ -263,13 +283,13 @@
                     @if($relatedJobs->count() > 0)
                         <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-8 border border-white/50">
                             <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
-                                <i class="fas fa-lightbulb mr-3 text-yellow-500"></i>Related Jobs
+                                <i class="fas fa-lightbulb mr-3 text-secondary-500"></i>Related Jobs
                             </h3>
                             <div class="space-y-4">
                                 @foreach($relatedJobs as $relatedJob)
                                     <div class="p-4 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors">
                                         <h4 class="font-semibold text-gray-900 mb-1">
-                                            <a href="{{ route('jobs.show', $relatedJob) }}" class="hover:text-blue-600 transition-colors">
+                                            <a href="{{ route('jobs.show', $relatedJob) }}" class="hover:text-primary-600 transition-colors">
                                                 {{ $relatedJob->title }}
                                             </a>
                                         </h4>

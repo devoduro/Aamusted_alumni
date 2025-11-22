@@ -342,7 +342,7 @@
             
             <!-- University Campus/Pattern Overlay -->
             <div class="absolute inset-0" style="
-                background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80');
+                background-image: url('{{ asset('images/pgrc-1.jpg') }}');
                 background-size: cover;
                 background-position: center;
                 background-repeat: no-repeat;

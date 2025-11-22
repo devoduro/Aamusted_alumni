@@ -235,6 +235,25 @@ class DashboardController extends Controller
             $q->where('mentor_id', $member->id)->orWhere('mentee_id', $member->id);
         })->where('status', 'active')->count();
         
+        // Get active mentorship connections with details
+        $myMentors = Mentorship::with('mentor')
+            ->where('mentee_id', $member->id)
+            ->where('status', 'active')
+            ->get();
+            
+        $myMentees = Mentorship::with('mentee')
+            ->where('mentor_id', $member->id)
+            ->where('status', 'active')
+            ->get();
+            
+        // Get pending mentorship requests
+        $pendingRequests = Mentorship::with(['mentor', 'mentee'])
+            ->where(function($q) use ($member) {
+                $q->where('mentor_id', $member->id)->orWhere('mentee_id', $member->id);
+            })
+            ->where('status', 'pending')
+            ->get();
+        
         // Get available jobs
         $availableJobs = Job::where('is_active', true)
             ->orderBy('created_at', 'desc')
@@ -285,6 +304,9 @@ class DashboardController extends Controller
             'asMentor',
             'asMentee',
             'activeMentorships',
+            'myMentors',
+            'myMentees',
+            'pendingRequests',
             'availableJobs',
             'recentApplications',
             'batchMates',

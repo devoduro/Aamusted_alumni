@@ -140,11 +140,15 @@
                             <span class="text-gray-900 font-semibold">Remote jobs only</span>
                         </label>
                         
-                        <div class="flex items-center space-x-4">
-                            <a href="{{ route('jobs.create') }}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-800 text-white font-bold rounded-xl hover:from-accent-700 hover:to-accent-900 transition-all duration-300 shadow-lg hover:shadow-xl">
-                                <i class="fas fa-plus mr-2"></i>Post a Job
-                            </a>
-                        </div>
+                        @auth('web')
+                            @if(auth()->guard('web')->user()->isAdmin())
+                                <div class="flex items-center space-x-4">
+                                    <a href="{{ route('jobs.create') }}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-800 text-white font-bold rounded-xl hover:from-accent-700 hover:to-accent-900 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                        <i class="fas fa-plus mr-2"></i>Post a Job
+                                    </a>
+                                </div>
+                            @endif
+                        @endauth
                     </div>
                 </form>
             </div>
@@ -153,7 +157,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
                 @forelse($jobs as $job)
                     <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-white/50 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                        <!-- Job Header -->
+                        <!-- Job Flyer (if exists) -->
+                        @if($job->job_flyer)
+                            <div class="w-full">
+                                <img src="{{ asset('storage/' . $job->job_flyer) }}" alt="{{ $job->title }} Flyer" class="w-full h-64 object-cover">
+                            </div>
+                        @endif
+
+                        <!-- Job Content -->
                         <div class="p-8">
                             <div class="flex items-start justify-between mb-6">
                                 <div class="flex items-center space-x-4">
@@ -264,9 +275,13 @@
                             <p class="text-gray-600 mb-8 max-w-md mx-auto">
                                 We couldn't find any jobs matching your criteria. Try adjusting your filters or check back later for new opportunities.
                             </p>
-                            <a href="{{ route('jobs.create') }}" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-accent-600 to-accent-800 text-white font-bold rounded-2xl hover:from-accent-700 hover:to-accent-900 transition-all duration-300 shadow-lg hover:shadow-xl">
-                                <i class="fas fa-plus mr-3"></i>Post the First Job
-                            </a>
+                            @auth('web')
+                                @if(auth()->guard('web')->user()->isAdmin())
+                                    <a href="{{ route('jobs.create') }}" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-accent-600 to-accent-800 text-white font-bold rounded-2xl hover:from-accent-700 hover:to-accent-900 transition-all duration-300 shadow-lg hover:shadow-xl">
+                                        <i class="fas fa-plus mr-3"></i>Post the First Job
+                                    </a>
+                                @endif
+                            @endauth
                         </div>
                     </div>
                 @endforelse

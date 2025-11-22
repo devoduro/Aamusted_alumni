@@ -82,29 +82,20 @@
                         <div class="text-xs text-white text-opacity-70 mt-1">GH₵{{ number_format($memberStats['donations_this_year'], 2) }} this year</div>
                     </div>
                     <a href="#donate-section" class="block w-full bg-white text-center py-3 rounded-lg font-bold hover:bg-opacity-90 transition-all" style="color: #9E1C60;">
-                        <i class="fas fa-mobile-alt mr-2"></i>Donate via Mobile Money
+                        <i class="fas fa-mobile-alt mr-2"></i>Pay via Mobile Money
                     </a>
                 </div>
             </div>
 
             <!-- Stats Grid -->
-            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
-                    <div class="stat-icon rounded-lg p-3 w-fit mb-3">
-                        <i class="fas fa-briefcase text-2xl" style="color: #9E1C60;"></i>
-                    </div>
-                    <div class="text-3xl font-bold mb-1" style="color: #9E1C60;">{{ $memberStats['total_applications'] }}</div>
-                    <h3 class="text-gray-600 font-medium text-sm">Job Applications</h3>
-                    <p class="text-xs text-gray-500 mt-1">{{ $memberStats['pending_applications'] }} pending</p>
-                </div>
-
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
                     <div class="stat-icon rounded-lg p-3 w-fit mb-3">
                         <i class="fas fa-user-friends text-2xl" style="color: #F5AD18;"></i>
                     </div>
                     <div class="text-3xl font-bold mb-1" style="color: #F5AD18;">{{ $activeMentorships }}</div>
-                    <h3 class="text-gray-600 font-medium text-sm">Mentorships</h3>
-                    <p class="text-xs text-gray-500 mt-1">{{ $asMentor }} mentor, {{ $asMentee }} mentee</p>
+                    <h3 class="text-gray-600 font-medium text-sm">Active Mentorships</h3>
+                    <p class="text-xs text-gray-500 mt-1">{{ $asMentor }} as mentor, {{ $asMentee }} as mentee</p>
                 </div>
 
                 <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
@@ -118,27 +109,27 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            <!-- Available Jobs -->
+        <!-- Available Jobs Section -->
+        <div class="mb-8">
             <div class="bg-white rounded-2xl shadow-lg p-6">
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-2xl font-bold text-gray-900">
-                        <i class="fas fa-briefcase text-blue-600 mr-2"></i>Available Jobs
+                        <i class="fas fa-briefcase text-primary-600 mr-2"></i>Available Jobs
                     </h2>
-                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">
+                    <a href="{{ route('jobs.index') }}" class="text-primary-600 hover:text-primary-800 font-medium">
                         View All <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>
                 
                 @if($availableJobs->count() > 0)
-                    <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         @foreach($availableJobs as $job)
-                            <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-md transition-all">
+                            <div class="border border-gray-200 rounded-xl p-4 hover:border-primary-500 hover:shadow-md transition-all">
                                 <h3 class="font-bold text-gray-900 mb-1">{{ $job->title }}</h3>
                                 <p class="text-sm text-gray-600 mb-2">{{ $job->company }}</p>
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full">{{ $job->job_type }}</span>
-                                    <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                    <span class="text-xs bg-primary-100 text-primary-800 px-3 py-1 rounded-full">{{ $job->job_type }}</span>
+                                    <a href="{{ route('jobs.show', $job) }}" class="text-primary-600 hover:text-primary-800 text-sm font-medium">
                                         View Details →
                                     </a>
                                 </div>
@@ -152,41 +143,163 @@
                     </div>
                 @endif
             </div>
+        </div>
 
-            <!-- Recent Applications -->
+        <!-- My Mentorship Connections -->
+        <div class="mb-8">
             <div class="bg-white rounded-2xl shadow-lg p-6">
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-2xl font-bold text-gray-900">
-                        <i class="fas fa-file-alt text-green-600 mr-2"></i>My Applications
+                        <i class="fas fa-handshake text-secondary-600 mr-2"></i>My Mentorship Connections
                     </h2>
                 </div>
-                
-                @if($recentApplications->count() > 0)
-                    <div class="space-y-4">
-                        @foreach($recentApplications as $application)
-                            <div class="border border-gray-200 rounded-xl p-4">
-                                <h3 class="font-bold text-gray-900 mb-1">{{ $application->job->title }}</h3>
-                                <p class="text-sm text-gray-600 mb-2">Applied {{ $application->created_at->diffForHumans() }}</p>
-                                <span class="text-xs px-3 py-1 rounded-full
-                                    @if($application->status == 'pending') bg-yellow-100 text-yellow-800
-                                    @elseif($application->status == 'shortlisted') bg-green-100 text-green-800
-                                    @elseif($application->status == 'rejected') bg-red-100 text-red-800
-                                    @else bg-gray-100 text-gray-800
-                                    @endif">
-                                    {{ ucfirst($application->status) }}
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-8">
-                        <i class="fas fa-file-alt text-gray-300 text-5xl mb-4"></i>
-                        <p class="text-gray-500 mb-4">You haven't applied to any jobs yet</p>
-                        <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">
-                            Browse Jobs →
-                        </a>
+
+                <!-- Pending Requests -->
+                @if($pendingRequests->count() > 0)
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-clock text-orange-500 mr-2"></i>Pending Requests ({{ $pendingRequests->count() }})
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            @foreach($pendingRequests as $request)
+                                <div class="border-2 border-orange-200 bg-orange-50 rounded-xl p-4">
+                                    @if($request->mentor_id == $member->id)
+                                        <!-- Request from mentee -->
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                @if($request->mentee->photo_path)
+                                                    <img src="{{ asset('storage/' . $request->mentee->photo_path) }}" class="w-12 h-12 rounded-full object-cover">
+                                                @else
+                                                    <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-bold">
+                                                        {{ substr($request->mentee->first_name, 0, 1) }}{{ substr($request->mentee->last_name, 0, 1) }}
+                                                    </div>
+                                                @endif
+                                                <div>
+                                                    <h4 class="font-bold text-gray-900">{{ $request->mentee->full_name }}</h4>
+                                                    <p class="text-xs text-gray-600">Wants you as mentor</p>
+                                                    <p class="text-xs text-gray-500">Class of {{ $request->mentee->graduation_year }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col gap-2">
+                                                <form action="{{ route('mentorship.respond', $request) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    <input type="hidden" name="action" value="accept">
+                                                    <button type="submit" class="px-3 py-1 bg-green-600 text-white text-xs rounded-lg hover:bg-green-700 w-full">
+                                                        <i class="fas fa-check mr-1"></i>Accept
+                                                    </button>
+                                                </form>
+                                                <form action="{{ route('mentorship.respond', $request) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    <input type="hidden" name="action" value="decline">
+                                                    <button type="submit" class="px-3 py-1 bg-red-600 text-white text-xs rounded-lg hover:bg-red-700 w-full">
+                                                        <i class="fas fa-times mr-1"></i>Decline
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @else
+                                        <!-- Request to mentor -->
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                @if($request->mentor->photo_path)
+                                                    <img src="{{ asset('storage/' . $request->mentor->photo_path) }}" class="w-12 h-12 rounded-full object-cover">
+                                                @else
+                                                    <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-bold">
+                                                        {{ substr($request->mentor->first_name, 0, 1) }}{{ substr($request->mentor->last_name, 0, 1) }}
+                                                    </div>
+                                                @endif
+                                                <div>
+                                                    <h4 class="font-bold text-gray-900">{{ $request->mentor->full_name }}</h4>
+                                                    <p class="text-xs text-gray-600">Pending mentor request</p>
+                                                    <p class="text-xs text-gray-500">Class of {{ $request->mentor->graduation_year }}</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs text-orange-600 font-medium">
+                                                <i class="fas fa-hourglass-half mr-1"></i>Waiting
+                                            </span>
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 @endif
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- My Mentors -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-user-graduate text-primary-600 mr-2"></i>My Mentors ({{ $myMentors->count() }})
+                        </h3>
+                        @if($myMentors->count() > 0)
+                            <div class="space-y-3">
+                                @foreach($myMentors as $mentorship)
+                                    <a href="{{ route('members.show', $mentorship->mentor) }}" class="flex items-center p-4 border-2 border-primary-200 bg-primary-50 rounded-xl hover:shadow-md transition-all">
+                                        @if($mentorship->mentor->photo_path)
+                                            <img src="{{ asset('storage/' . $mentorship->mentor->photo_path) }}" class="w-14 h-14 rounded-full object-cover mr-4">
+                                        @else
+                                            <div class="w-14 h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white text-lg font-bold mr-4">
+                                                {{ substr($mentorship->mentor->first_name, 0, 1) }}{{ substr($mentorship->mentor->last_name, 0, 1) }}
+                                            </div>
+                                        @endif
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-gray-900">{{ $mentorship->mentor->full_name }}</h4>
+                                            <p class="text-sm text-gray-600">{{ $mentorship->mentor->current_position ?? 'Alumni' }}</p>
+                                            <p class="text-xs text-gray-500">Class of {{ $mentorship->mentor->graduation_year }}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                                                <i class="fas fa-check-circle mr-1"></i>Active
+                                            </span>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="text-center py-8 bg-gray-50 rounded-xl">
+                                <i class="fas fa-user-graduate text-gray-300 text-4xl mb-3"></i>
+                                <p class="text-gray-500 text-sm">No active mentors yet</p>
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- My Mentees -->
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-users text-secondary-600 mr-2"></i>My Mentees ({{ $myMentees->count() }})
+                        </h3>
+                        @if($myMentees->count() > 0)
+                            <div class="space-y-3">
+                                @foreach($myMentees as $mentorship)
+                                    <a href="{{ route('members.show', $mentorship->mentee) }}" class="flex items-center p-4 border-2 border-secondary-200 bg-secondary-50 rounded-xl hover:shadow-md transition-all">
+                                        @if($mentorship->mentee->photo_path)
+                                            <img src="{{ asset('storage/' . $mentorship->mentee->photo_path) }}" class="w-14 h-14 rounded-full object-cover mr-4">
+                                        @else
+                                            <div class="w-14 h-14 bg-gradient-to-br from-secondary-400 to-secondary-600 rounded-full flex items-center justify-center text-white text-lg font-bold mr-4">
+                                                {{ substr($mentorship->mentee->first_name, 0, 1) }}{{ substr($mentorship->mentee->last_name, 0, 1) }}
+                                            </div>
+                                        @endif
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-gray-900">{{ $mentorship->mentee->full_name }}</h4>
+                                            <p class="text-sm text-gray-600">{{ $mentorship->mentee->current_position ?? 'Student' }}</p>
+                                            <p class="text-xs text-gray-500">Class of {{ $mentorship->mentee->graduation_year }}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                                                <i class="fas fa-check-circle mr-1"></i>Active
+                                            </span>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                        @else
+                            <div class="text-center py-8 bg-gray-50 rounded-xl">
+                                <i class="fas fa-users text-gray-300 text-4xl mb-3"></i>
+                                <p class="text-gray-500 text-sm">No active mentees yet</p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -458,13 +571,17 @@
                 @if($batchMates->count() > 0)
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         @foreach($batchMates as $mate)
-                            <div class="border-2 border-gray-100 rounded-xl p-3 text-center hover:shadow-md transition-all" style="hover:border-color: #F5AD18;">
-                                <div class="w-14 h-14 aamusted-gradient rounded-full mx-auto mb-2 flex items-center justify-center text-white text-lg font-bold shadow-lg">
-                                    {{ substr($mate->first_name, 0, 1) }}{{ substr($mate->last_name, 0, 1) }}
-                                </div>
+                            <a href="{{ route('members.show', $mate) }}" class="border-2 border-gray-100 rounded-xl p-3 text-center hover:shadow-md transition-all block hover:border-secondary-400">
+                                @if($mate->photo_path)
+                                    <img src="{{ asset('storage/' . $mate->photo_path) }}" alt="{{ $mate->first_name }}" class="w-14 h-14 rounded-full mx-auto mb-2 object-cover">
+                                @else
+                                    <div class="w-14 h-14 aamusted-gradient rounded-full mx-auto mb-2 flex items-center justify-center text-white text-lg font-bold shadow-lg">
+                                        {{ substr($mate->first_name, 0, 1) }}{{ substr($mate->last_name, 0, 1) }}
+                                    </div>
+                                @endif
                                 <h3 class="font-bold text-gray-900 text-xs mb-1 truncate">{{ $mate->first_name }} {{ $mate->last_name }}</h3>
                                 <p class="text-xs text-gray-500 truncate">{{ $mate->current_position ?? 'Alumni' }}</p>
-                            </div>
+                            </a>
                         @endforeach
                     </div>
                     
@@ -487,9 +604,9 @@
             <div class="bg-white rounded-2xl shadow-lg p-6">
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-2xl font-bold text-gray-900">
-                        <i class="fas fa-user-tie text-purple-600 mr-2"></i>Potential Mentors
+                        <i class="fas fa-user-tie text-primary-600 mr-2"></i>Potential Mentors
                     </h2>
-                    <a href="#" class="text-purple-600 hover:text-purple-800 font-medium">
+                    <a href="{{ route('members.index') }}" class="text-primary-600 hover:text-primary-800 font-medium">
                         View All <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>
@@ -497,13 +614,22 @@
                 @if($potentialMentors->count() > 0)
                     <div class="grid grid-cols-2 gap-4">
                         @foreach($potentialMentors as $mentor)
-                            <div class="border border-gray-200 rounded-xl p-4 text-center hover:border-purple-500 hover:shadow-md transition-all">
-                                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full mx-auto mb-3 flex items-center justify-center text-white text-xl font-bold">
-                                    {{ substr($mentor->first_name, 0, 1) }}{{ substr($mentor->last_name, 0, 1) }}
-                                </div>
-                                <h3 class="font-bold text-gray-900 text-sm mb-1">{{ $mentor->first_name }} {{ $mentor->last_name }}</h3>
-                                <p class="text-xs text-gray-600 mb-2">Class of {{ $mentor->graduation_year }}</p>
-                                <p class="text-xs text-gray-500">{{ $mentor->current_position ?? 'Alumni' }}</p>
+                            <div class="border border-gray-200 rounded-xl p-4 text-center hover:border-primary-500 hover:shadow-md transition-all">
+                                <a href="{{ route('members.show', $mentor) }}" class="block">
+                                    @if($mentor->photo_path)
+                                        <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->first_name }}" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover">
+                                    @else
+                                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-3 flex items-center justify-center text-white text-xl font-bold">
+                                            {{ substr($mentor->first_name, 0, 1) }}{{ substr($mentor->last_name, 0, 1) }}
+                                        </div>
+                                    @endif
+                                    <h3 class="font-bold text-gray-900 text-sm mb-1">{{ $mentor->first_name }} {{ $mentor->last_name }}</h3>
+                                    <p class="text-xs text-gray-600 mb-2">Class of {{ $mentor->graduation_year }}</p>
+                                    <p class="text-xs text-gray-500 mb-3">{{ $mentor->current_position ?? 'Alumni' }}</p>
+                                </a>
+                                <button onclick="openMentorshipRequestModal({{ $mentor->id }}, '{{ $mentor->full_name }}')" class="w-full px-3 py-2 bg-gradient-to-r from-primary-600 to-primary-800 text-white text-xs font-semibold rounded-lg hover:from-primary-700 hover:to-primary-900 transition-all">
+                                    <i class="fas fa-user-plus mr-1"></i>Request Mentorship
+                                </button>
                             </div>
                         @endforeach
                     </div>
@@ -518,4 +644,85 @@
 
     </div>
 </div>
+
+<!-- Mentorship Request Modal -->
+<div id="mentorshipRequestModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 relative">
+        <button onclick="closeMentorshipRequestModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+        
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-br from-primary-600 to-primary-800 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <i class="fas fa-handshake text-white text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Request Mentorship</h3>
+            <p class="text-gray-600" id="mentorName"></p>
+        </div>
+
+        <form id="mentorshipRequestForm" method="POST" class="space-y-4">
+            @csrf
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Why do you want this mentor?</label>
+                <textarea name="message" rows="4" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Explain your goals and what you hope to learn..." required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-2">Your Goals (Select at least one)</label>
+                <div class="space-y-2">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="goals[]" value="Career Guidance" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                        <span class="ml-2 text-sm text-gray-700">Career Guidance</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="goals[]" value="Skill Development" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                        <span class="ml-2 text-sm text-gray-700">Skill Development</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="goals[]" value="Networking" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                        <span class="ml-2 text-sm text-gray-700">Networking</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="goals[]" value="Industry Insights" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                        <span class="ml-2 text-sm text-gray-700">Industry Insights</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="goals[]" value="Personal Development" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                        <span class="ml-2 text-sm text-gray-700">Personal Development</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex gap-3 pt-4">
+                <button type="button" onclick="closeMentorshipRequestModal()" class="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 font-bold rounded-xl hover:bg-gray-50 transition-all">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-800 text-white font-bold rounded-xl hover:from-primary-700 hover:to-primary-900 transition-all">
+                    <i class="fas fa-paper-plane mr-2"></i>Send Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openMentorshipRequestModal(mentorId, mentorName) {
+    document.getElementById('mentorName').textContent = 'Request mentorship from ' + mentorName;
+    document.getElementById('mentorshipRequestForm').action = '/mentorship/request/' + mentorId;
+    document.getElementById('mentorshipRequestModal').classList.remove('hidden');
+}
+
+function closeMentorshipRequestModal() {
+    document.getElementById('mentorshipRequestModal').classList.add('hidden');
+    document.getElementById('mentorshipRequestForm').reset();
+}
+
+// Close modal on outside click
+document.getElementById('mentorshipRequestModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeMentorshipRequestModal();
+    }
+});
+</script>
+
 @endsection
