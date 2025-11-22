@@ -405,20 +405,47 @@
                     </a>
                 </div>
                 @else
-                <!-- Staff Navigation -->
-                <a href="{{ route('users.dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl {{ request()->routeIs('users.dashboard') ? 'bg-indigo-50 text-indigo-600 font-medium shadow-sm' : '' }}">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                        <i class="fas fa-chart-bar text-white text-sm"></i>
+                <!-- Staff/Member Navigation - Same as Admin but limited access -->
+                <div class="mb-6">
+                    <div class="px-2 mb-3">
+                        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Alumni Management</h3>
                     </div>
-                    <span>My Dashboard</span>
-                </a>
-
-                <a href="{{ route('users.portal') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 rounded-xl {{ request()->routeIs('users.portal*') && !request()->has('category') ? 'bg-blue-50 text-blue-600 font-medium shadow-sm' : '' }}">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
-                        <i class="fas fa-file-alt text-white text-sm"></i>
-                    </div>
-                    <span>All Documents</span>
-                </a>
+                    
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 rounded-xl {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+                            <i class="fas fa-tachometer-alt text-white text-sm"></i>
+                        </div>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <a href="{{ route('members.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-green-50 hover:text-green-600 rounded-xl {{ request()->routeIs('members.*') ? 'bg-green-50 text-green-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                            <i class="fas fa-users text-white text-sm"></i>
+                        </div>
+                        <span>Alumni Directory</span>
+                    </a>
+                    
+                    <a href="{{ route('jobs.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-purple-50 hover:text-purple-600 rounded-xl {{ request()->routeIs('jobs.*') ? 'bg-purple-50 text-purple-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                            <i class="fas fa-briefcase text-white text-sm"></i>
+                        </div>
+                        <span>Job Board</span>
+                    </a>
+                    
+                    <a href="{{ route('mentorship.mentors') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-amber-50 hover:text-amber-600 rounded-xl {{ request()->routeIs('mentorship.*') ? 'bg-amber-50 text-amber-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+                            <i class="fas fa-user-tie text-white text-sm"></i>
+                        </div>
+                        <span>Mentorship</span>
+                    </a>
+                    
+                    <a href="{{ route('executives.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600 rounded-xl {{ request()->routeIs('executives.*') ? 'bg-rose-50 text-rose-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center">
+                            <i class="fas fa-users-crown text-white text-sm"></i>
+                        </div>
+                        <span>Executives</span>
+                    </a>
+                </div>
                 @endif
             </nav>
         </aside>

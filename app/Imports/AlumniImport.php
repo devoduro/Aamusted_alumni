@@ -7,13 +7,35 @@ use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Concerns\Importable;
+use Maatwebsite\Excel\Concerns\WithBatchInserts;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 
-class AlumniImport implements ToModel, WithHeadingRow, WithValidation
+class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatchInserts, WithChunkReading
 {
     use Importable;
+
+    private $currentMemberNumber = null;
+
+    /**
+     * Initialize the member number counter
+     */
+    public function __construct()
+    {
+        // Get the last member number once at the start
+        $memberIdPrefix = 'ALM' . date('Y');
+        $lastMember = Member::where('member_id', 'like', $memberIdPrefix . '%')
+                          ->orderBy('member_id', 'desc')
+                          ->first();
+        
+        if ($lastMember) {
+            $this->currentMemberNumber = (int) substr($lastMember->member_id, -4);
+        } else {
+            $this->currentMemberNumber = 0;
+        }
+    }
 
     /**
      * Parse date from various formats
@@ -65,21 +87,18 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation
     */
     public function model(array $row)
     {
-        // Generate member ID and digital ID
+        // Increment the member number for each row
+        $this->currentMemberNumber++;
+        $newNumber = str_pad($this->currentMemberNumber, 4, '0', STR_PAD_LEFT);
+        
         $memberIdPrefix = 'ALM' . date('Y');
-        $lastMember = Member::where('member_id', 'like', $memberIdPrefix . '%')
-                          ->orderBy('member_id', 'desc')
-                          ->first();
-        
-        if ($lastMember) {
-            $lastNumber = (int) substr($lastMember->member_id, -4);
-            $newNumber = str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
-        } else {
-            $newNumber = '0001';
-        }
-        
         $memberId = $memberIdPrefix . $newNumber;
         $digitalId = 'AAMUSTED' . date('Y') . $newNumber;
+        
+        // Generate default password: student_id or random if not provided
+        $defaultPassword = !empty($row['student_id']) 
+            ? (string)$row['student_id'] 
+            : 'AAMUSTED' . rand(1000, 9999);
 
         return new Member([
             'first_name' => $row['first_name'] ?? '',
@@ -121,6 +140,7 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation
             'receive_event_invites' => $row['receive_event_invites'] ?? true,
             'alumni_registration_date' => now(),
             'alumni_status' => 'active',
+            'password' => bcrypt($defaultPassword), // Use bcrypt for faster hashing
         ]);
     }
 
@@ -155,5 +175,21 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation
             'email.unique' => 'The email :input is already registered.',
             'student_id.unique' => 'The student ID :input is already registered.',
         ];
+    }
+
+    /**
+     * Batch size for inserts
+     */
+    public function batchSize(): int
+    {
+        return 100; // Insert 100 records at a time
+    }
+
+    /**
+     * Chunk size for reading
+     */
+    public function chunkSize(): int
+    {
+        return 100; // Read 100 rows at a time
     }
 }

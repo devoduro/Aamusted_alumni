@@ -208,8 +208,11 @@
                                 <i class="fas fa-user text-gray-400"></i>
                             </div>
                             <input id="email" name="email" type="text" value="{{ old('email') }}" required autofocus 
+                                   autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
                                    class="input-focus block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
-                                   placeholder="Enter your email or student ID">
+                                   placeholder="Enter your email or student ID"
+                                   onpaste="setTimeout(() => this.value = this.value.trim(), 0)"
+                                   onchange="this.value = this.value.trim()">
                         </div>
                         <p class="text-xs text-gray-500 mt-1">
                             <i class="fas fa-info-circle mr-1"></i>Alumni can login with either email or student ID
@@ -224,6 +227,7 @@
                                 <i class="fas fa-lock text-gray-400"></i>
                             </div>
                             <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required 
+                                   autocomplete="current-password"
                                    class="input-focus block w-full pl-12 pr-12 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
                                    placeholder="Enter your password">
                             <button type="button" @click="showPassword = !showPassword" 

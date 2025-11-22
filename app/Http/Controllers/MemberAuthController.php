@@ -191,4 +191,19 @@ class MemberAuthController extends Controller
 
         return back()->with('success', 'Password changed successfully.');
     }
+
+    /**
+     * Enable mentoring for the authenticated member
+     */
+    public function enableMentoring(Request $request)
+    {
+        $member = Auth::guard('member')->user();
+
+        $member->update([
+            'willing_to_mentor' => true,
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Congratulations! You are now a mentor. Mentees can now request your guidance.');
+    }
 }

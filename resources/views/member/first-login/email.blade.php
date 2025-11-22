@@ -23,7 +23,7 @@
                     <i class="fas fa-envelope text-white text-3xl"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2" style="color: #9E1C60;">Welcome, {{ $member->first_name }}!</h1>
-                <p class="text-gray-600">Please set your email address to continue</p>
+                <p class="text-gray-600">Please set your email and phone number to continue</p>
             </div>
 
             <!-- Info Alert -->
@@ -32,7 +32,7 @@
                     <i class="fas fa-info-circle mt-1 mr-3" style="color: #F5AD18;"></i>
                     <div class="text-sm" style="color: #9E1C60;">
                         <p class="font-semibold mb-1">First Time Login</p>
-                        <p>You're logging in for the first time. Please provide your email address to receive important updates and notifications.</p>
+                        <p>You're logging in for the first time. Please provide your email address and phone number to receive important updates, notifications, and SMS alerts.</p>
                     </div>
                 </div>
             </div>
@@ -74,6 +74,31 @@
                     @enderror
                     <p class="mt-2 text-xs text-gray-500">
                         <i class="fas fa-lock mr-1"></i>Your email will be kept private and secure
+                    </p>
+                </div>
+
+                <!-- Phone Number Input -->
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-phone mr-2"></i>Phone Number *
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        value="{{ old('phone', $member->phone) }}"
+                        required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 transition-all @error('phone') border-red-500 @enderror"
+                        style="focus:ring-color: #9E1C60; focus:border-color: #9E1C60;"
+                        placeholder="+233 24 123 4567"
+                    >
+                    @error('phone')
+                        <p class="mt-2 text-sm text-red-600">
+                            <i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}
+                        </p>
+                    @enderror
+                    <p class="mt-2 text-xs text-gray-500">
+                        <i class="fas fa-sms mr-1"></i>You'll receive a welcome SMS with your login details
                     </p>
                 </div>
 

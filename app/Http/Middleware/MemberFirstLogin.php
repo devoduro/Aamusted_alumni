@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class MemberFirstLogin
 {
@@ -29,8 +30,8 @@ class MemberFirstLogin
                         ->with('info', 'Please set your email address to continue.');
                 }
             }
-            // Check if member needs to change password (first login flag)
-            elseif ($member->force_password_change || $member->is_first_login) {
+            // Check if member needs to change password (password is still default student_id)
+            elseif (!empty($member->student_id) && Hash::check($member->student_id, $member->password)) {
                 // Allow access to the password change route
                 if (!$request->routeIs('member.first-login.password') && !$request->routeIs('member.first-login.password.update')) {
                     return redirect()->route('member.first-login.password')

@@ -257,6 +257,15 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="/" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Home</a>
                     <a href="/alumni" class="text-primary-600 font-semibold">Find Alumni</a>
+                    <a href="{{ route('executives.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
+                        <i class="fas fa-users-crown mr-1"></i>Executives
+                    </a>
+                    <a href="{{ route('jobs.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
+                        <i class="fas fa-briefcase mr-1"></i>Jobs
+                    </a>
+                    <a href="{{ route('mentorship.mentors') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
+                        <i class="fas fa-user-tie mr-1"></i>Mentors
+                    </a>
                     <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Features</a>
                     <a href="#how-it-works" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">How It Works</a>
                 </div>
@@ -292,6 +301,15 @@
                 <div class="py-4 space-y-3 border-t border-gray-100">
                     <a href="/" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">Home</a>
                     <a href="/alumni" class="block px-4 py-2 text-primary-600 font-semibold bg-primary-50 rounded-lg">Find Alumni</a>
+                    <a href="{{ route('executives.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
+                        <i class="fas fa-users-crown mr-2"></i>Executives
+                    </a>
+                    <a href="{{ route('jobs.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
+                        <i class="fas fa-briefcase mr-2"></i>Jobs
+                    </a>
+                    <a href="{{ route('mentorship.mentors') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
+                        <i class="fas fa-user-tie mr-2"></i>Network of Mentors
+                    </a>
                     <a href="#features" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">Features</a>
                     <a href="#how-it-works" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">How It Works</a>
                     @if (Route::has('login'))

@@ -75,7 +75,7 @@
     <div class="content">
         <p>Hello <strong>{{ $member->full_name }}</strong>,</p>
         
-        <p>Your password for the AAMUSTED Alumni portal has been reset by an administrator.</p>
+        <p>Your password for the AAMUSTED Alumni Connect portal has been reset by an administrator.</p>
         
         <div class="password-box">
             <p style="margin: 0; color: #6b7280; font-size: 14px;">Your New Password</p>

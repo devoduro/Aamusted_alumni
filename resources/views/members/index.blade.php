@@ -100,7 +100,7 @@
                                         @endif
                                     </div>
                                     <div class="flex-1">
-                                        <h3 class="font-bold text-gray-900 text-lg">{{ $pending->first_name }} {{ $pending->last_name }}</h3>
+                                        <h3 class="font-bold text-gray-900 text-lg">{{ $pending->first_name }} {{ $pending->middle_name }} {{ $pending->last_name }}</h3>
                                         <p class="text-sm text-gray-600">{{ $pending->student_id }}</p>
                                     </div>
                                 </div>
@@ -359,7 +359,7 @@
                     <div class="p-6">
                         <div class="text-center mb-4">
                             <h3 class="text-xl font-bold text-gray-900 mb-2 transition-colors" style="color: #1F2937;" onmouseover="this.style.color='#9E1C60'" onmouseout="this.style.color='#1F2937'">
-                                {{ $member->first_name }} {{ $member->last_name }}
+                                {{ $member->first_name }} {{ $member->middle_name }} {{ $member->last_name }}
                             </h3>
                             @if($member->current_position)
                                 <p class="text-sm font-semibold mb-1" style="color: #9E1C60;">{{ $member->current_position }}</p>
@@ -488,7 +488,7 @@
                             <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                                 <div class="flex-1">
                                     <h3 class="text-2xl font-bold text-gray-900 mb-2" style="color: #9E1C60;">
-                                        {{ $member->first_name }} {{ $member->last_name }}
+                                        {{ $member->first_name }} {{ $member->middle_name }} {{ $member->last_name }}
                                     </h3>
                                     @if($member->current_position)
                                         <p class="text-lg font-semibold text-gray-700 mb-1">{{ $member->current_position }}</p>

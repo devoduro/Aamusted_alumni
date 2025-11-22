@@ -227,7 +227,6 @@
                             <div class="space-y-2 text-sm">
                                 <p class="flex items-center"><i class="fas fa-user mr-2 text-accent-500"></i>middle_name, email, phone</p>
                                 <p class="flex items-center"><i class="fas fa-university mr-2 text-accent-500"></i>faculty_id, department_id, academic_program_id</p>
-                                <p class="flex items-center"><i class="fas fa-building mr-2 text-accent-500"></i>faculty, department, program (legacy)</p>
                                 <p class="flex items-center"><i class="fas fa-home mr-2 text-accent-500"></i>hall_residence, cgpa, class_of_degree</p>
                                 <p class="flex items-center"><i class="fas fa-briefcase mr-2 text-accent-500"></i>current_position, employer, industry</p>
                                 <p class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-accent-500"></i>city, country</p>
@@ -242,19 +241,100 @@
                         <div class="flex items-start">
                             <i class="fas fa-info-circle text-blue-600 text-xl mr-3 mt-1"></i>
                             <div>
-                                <h3 class="text-blue-900 font-bold text-lg mb-2">How to Get Faculty, Department & Program IDs</h3>
+                                <h3 class="text-blue-900 font-bold text-lg mb-2">How to Use Faculty, Department & Program IDs</h3>
                                 <div class="text-blue-800 space-y-2 text-sm">
-                                    <p><strong>Option 1 (Recommended):</strong> Use the foreign key IDs for proper data linking:</p>
+                                    <p><strong>Required:</strong> Use the ID numbers for proper data linking:</p>
                                     <ul class="list-disc ml-5 space-y-1">
-                                        <li><strong>faculty_id:</strong> Get from Admin → Faculties page (ID column)</li>
-                                        <li><strong>department_id:</strong> Get from Admin → Departments page (ID column)</li>
-                                        <li><strong>academic_program_id:</strong> Get from Admin → Academic Programs page (ID column)</li>
+                                        <li><strong>faculty_id:</strong> Get from the ID Reference Guide below (blue section)</li>
+                                        <li><strong>department_id:</strong> Get from the ID Reference Guide below (green section)</li>
+                                        <li><strong>academic_program_id:</strong> Get from the ID Reference Guide below (purple section)</li>
                                     </ul>
-                                    <p class="mt-3"><strong>Option 2 (Legacy):</strong> Use text fields (faculty, department, program) - these will need manual migration later.</p>
-                                    <p class="mt-2 text-blue-700 italic">💡 Tip: Using IDs ensures accurate data relationships and prevents spelling errors!</p>
+                                    <p class="mt-2 text-blue-700 italic">💡 Tip: Scroll down to the "ID Reference Guide" section to see all available IDs!</p>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ID Reference Tables -->
+        <div class="mt-8 bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl p-8 border border-white/50">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                    <i class="fas fa-hashtag text-white text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">ID Reference Guide</h2>
+                    <p class="text-gray-600">Use these IDs in your Excel file for faculty_id, department_id, and academic_program_id columns</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Faculties -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4 flex items-center">
+                        <i class="fas fa-university mr-2"></i>Faculties
+                    </h3>
+                    <div class="space-y-2 max-h-96 overflow-y-auto">
+                        @foreach($faculties as $faculty)
+                            <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-semibold text-gray-700">{{ $faculty->name }}</span>
+                                    <span class="px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-full">ID: {{ $faculty->id }}</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Departments -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200">
+                    <h3 class="text-lg font-bold text-green-900 mb-4 flex items-center">
+                        <i class="fas fa-building mr-2"></i>Departments
+                    </h3>
+                    <div class="space-y-2 max-h-96 overflow-y-auto">
+                        @foreach($departments as $department)
+                            <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-gray-700">{{ $department->name }}</span>
+                                    <span class="px-3 py-1 bg-green-600 text-white text-xs font-bold rounded-full">ID: {{ $department->id }}</span>
+                                </div>
+                                <span class="text-xs text-gray-500">{{ $department->faculty->name ?? 'N/A' }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Programs -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border-2 border-purple-200">
+                    <h3 class="text-lg font-bold text-purple-900 mb-4 flex items-center">
+                        <i class="fas fa-graduation-cap mr-2"></i>Academic Programs
+                    </h3>
+                    <div class="space-y-2 max-h-96 overflow-y-auto">
+                        @foreach($programs as $program)
+                            <div class="bg-white rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-gray-700">{{ $program->name }}</span>
+                                    <span class="px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full">ID: {{ $program->id }}</span>
+                                </div>
+                                <span class="text-xs text-gray-500">{{ $program->department->name ?? 'N/A' }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-2xl">
+                <div class="flex items-start">
+                    <i class="fas fa-lightbulb text-yellow-600 text-lg mr-3 mt-1"></i>
+                    <div class="text-sm text-yellow-800">
+                        <p class="font-semibold mb-1">💡 How to Use These IDs:</p>
+                        <ul class="list-disc ml-5 space-y-1">
+                            <li>Copy the ID number from the badge next to each item</li>
+                            <li>Paste it into the corresponding column in your Excel file (faculty_id, department_id, or academic_program_id)</li>
+                            <li>Make sure the IDs match correctly (e.g., department_id should belong to the selected faculty_id)</li>
+                        </ul>
                     </div>
                 </div>
             </div>

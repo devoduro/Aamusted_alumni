@@ -288,4 +288,105 @@ class MentorshipController extends Controller
 
         return view('mentorship.statistics', compact('stats', 'departmentStats', 'monthlyTrends'));
     }
+
+    /**
+     * Find available mentors (for members)
+     */
+    public function find(Request $request)
+    {
+        $query = Member::where('willing_to_mentor', true)
+            ->where('is_active', true)
+            ->where('is_verified', true)
+            ->where('id', '!=', auth()->guard('member')->id()); // Exclude self
+
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                  ->orWhere('last_name', 'like', "%{$search}%")
+                  ->orWhere('current_position', 'like', "%{$search}%")
+                  ->orWhere('employer', 'like', "%{$search}%");
+            });
+        }
+
+        // Apply industry filter
+        if ($request->filled('industry')) {
+            $query->where('industry', $request->industry);
+        }
+
+        // Apply graduation year filter
+        if ($request->filled('year')) {
+            $query->where('graduation_year', $request->year);
+        }
+
+        $mentors = $query->with('academicProgram')->paginate(12);
+
+        return view('mentorship.find', compact('mentors'));
+    }
+
+    /**
+     * Request mentorship from a mentor (simplified - one click)
+     */
+    public function request(Request $request, Member $mentor)
+    {
+        $mentee = auth()->guard('member')->user();
+
+        // Check if already has a pending or active mentorship with this mentor
+        $existing = Mentorship::where('mentor_id', $mentor->id)
+            ->where('mentee_id', $mentee->id)
+            ->whereIn('status', ['pending', 'active'])
+            ->first();
+
+        if ($existing) {
+            return back()->with('error', 'You already have a ' . $existing->status . ' mentorship request with this mentor.');
+        }
+
+        // Create mentorship request
+        Mentorship::create([
+            'mentor_id' => $mentor->id,
+            'mentee_id' => $mentee->id,
+            'status' => 'pending',
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Mentorship request sent to ' . $mentor->first_name . ' ' . $mentor->last_name . '. You will be notified when they respond.');
+    }
+
+    /**
+     * Respond to a mentorship request (accept or decline)
+     */
+    public function respond(Request $request, Mentorship $mentorship)
+    {
+        $member = auth()->guard('member')->user();
+
+        // Verify that the current user is the mentor
+        if ($mentorship->mentor_id !== $member->id) {
+            return back()->with('error', 'You are not authorized to respond to this request.');
+        }
+
+        // Verify the mentorship is pending
+        if ($mentorship->status !== 'pending') {
+            return back()->with('error', 'This mentorship request has already been ' . $mentorship->status . '.');
+        }
+
+        $action = $request->input('action');
+
+        if ($action === 'accept') {
+            $mentorship->update([
+                'status' => 'active',
+                'start_date' => now(),
+            ]);
+
+            return redirect()->route('dashboard')
+                ->with('success', 'Mentorship accepted! You are now mentoring ' . $mentorship->mentee->first_name . ' ' . $mentorship->mentee->last_name . '.');
+        } elseif ($action === 'decline') {
+            $mentorship->delete();
+
+            return redirect()->route('dashboard')
+                ->with('success', 'Mentorship request declined.');
+        }
+
+        return back()->with('error', 'Invalid action.');
+    }
 }

@@ -18,13 +18,15 @@ class RedirectIfAuthenticated
      */
     public function handle(Request $request, Closure $next, ...$guards)
     {
-        // Check if user is authenticated on web guard
+        // Check if user is authenticated on web guard (admin/staff)
         if (Auth::guard('web')->check()) {
+            // Always redirect to main dashboard, never to user dashboard
             return redirect('/dashboard');
         }
         
-        // Check if user is authenticated on member guard
+        // Check if user is authenticated on member guard (alumni)
         if (Auth::guard('member')->check()) {
+            // Always redirect to main dashboard
             return redirect('/dashboard');
         }
 

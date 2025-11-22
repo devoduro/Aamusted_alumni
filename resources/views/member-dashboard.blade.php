@@ -52,7 +52,7 @@
                             <div class="h-full bg-white rounded-full transition-all" style="width: {{ $memberStats['profile_completion'] }}%"></div>
                         </div>
                         @if($memberStats['profile_completion'] < 100)
-                            <a href="{{ route('members.edit', $member->id) }}" class="text-sm text-white hover:text-yellow-200 underline mt-3 inline-block">
+                            <a href="{{ route('profile') }}" class="text-sm text-white hover:text-yellow-200 underline mt-3 inline-block">
                                 Complete Profile →
                             </a>
                         @endif
@@ -145,6 +145,44 @@
             </div>
         </div>
 
+        <!-- Find Mentors Section -->
+        <div class="mb-8">
+            <div class="aamusted-gradient rounded-2xl shadow-2xl p-8 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <h2 class="text-3xl font-bold mb-3">
+                            <i class="fas fa-search mr-3"></i>Looking for a Mentor?
+                        </h2>
+                        <p class="text-white text-opacity-90 text-lg mb-4">
+                            Connect with experienced alumni who can guide you in your career journey
+                        </p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: #F5AD18;"></i>
+                                <span>Get career advice from industry experts</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: #F5AD18;"></i>
+                                <span>Expand your professional network</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: #F5AD18;"></i>
+                                <span>Learn from real-world experiences</span>
+                            </li>
+                        </ul>
+                        <a href="{{ route('member.find-mentors') }}" class="inline-flex items-center px-8 py-4 bg-white rounded-xl hover:shadow-xl transition-all transform hover:scale-105 font-bold text-lg shadow-lg" style="color: #9E1C60;">
+                            <i class="fas fa-users mr-3"></i>Browse Available Mentors
+                        </a>
+                    </div>
+                    <div class="hidden lg:block ml-8">
+                        <div class="text-9xl opacity-20">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- My Mentorship Connections -->
         <div class="mb-8">
             <div class="bg-white rounded-2xl shadow-lg p-6">
@@ -181,14 +219,14 @@
                                                 </div>
                                             </div>
                                             <div class="flex flex-col gap-2">
-                                                <form action="{{ route('mentorship.respond', $request) }}" method="POST" class="inline">
+                                                <form action="{{ route('member.mentorship.respond', $request) }}" method="POST" class="inline">
                                                     @csrf
                                                     <input type="hidden" name="action" value="accept">
                                                     <button type="submit" class="px-3 py-1 bg-green-600 text-white text-xs rounded-lg hover:bg-green-700 w-full">
                                                         <i class="fas fa-check mr-1"></i>Accept
                                                     </button>
                                                 </form>
-                                                <form action="{{ route('mentorship.respond', $request) }}" method="POST" class="inline">
+                                                <form action="{{ route('member.mentorship.respond', $request) }}" method="POST" class="inline">
                                                     @csrf
                                                     <input type="hidden" name="action" value="decline">
                                                     <button type="submit" class="px-3 py-1 bg-red-600 text-white text-xs rounded-lg hover:bg-red-700 w-full">
@@ -293,9 +331,20 @@
                                 @endforeach
                             </div>
                         @else
-                            <div class="text-center py-8 bg-gray-50 rounded-xl">
-                                <i class="fas fa-users text-gray-300 text-4xl mb-3"></i>
-                                <p class="text-gray-500 text-sm">No active mentees yet</p>
+                            <div class="text-center py-8 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border-2 border-purple-200">
+                                <i class="fas fa-user-tie text-purple-400 text-5xl mb-4"></i>
+                                <p class="text-gray-900 font-semibold text-lg mb-1">No mentees yet</p>
+                                @if(!$member->willing_to_mentor)
+                                    <p class="text-gray-600 text-sm mb-4">Enable mentoring in your profile to help others</p>
+                                    <form action="{{ route('member.enable-mentoring') }}" method="POST" class="inline">
+                                        @csrf
+                                        <button type="submit" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-105 font-semibold">
+                                            <i class="fas fa-user-tie mr-2"></i>Become a Mentor
+                                        </button>
+                                    </form>
+                                @else
+                                    <p class="text-gray-600 text-sm">You're available as a mentor! Mentees can request your guidance.</p>
+                                @endif
                             </div>
                         @endif
                     </div>

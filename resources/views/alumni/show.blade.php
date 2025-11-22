@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $alumni->first_name }} {{ $alumni->last_name }} - AAMUSTED Alumni Profile</title>
+    <title>{{ $alumni->first_name }} {{ $alumni->middle_name }} {{ $alumni->last_name }} - AAMUSTED Alumni Profile</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -109,7 +109,7 @@
                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
                         <div class="mb-6 lg:mb-0">
                             <h1 class="text-4xl font-bold text-gray-900 mb-2">
-                                {{ $alumni->first_name }} {{ $alumni->last_name }}
+                                {{ $alumni->first_name }} {{ $alumni->middle_name }} {{ $alumni->last_name }}
                             </h1>
                             @if($alumni->current_position)
                                 <p class="text-xl font-semibold mb-2" style="color: #9E1C60;">{{ $alumni->current_position }}</p>
@@ -319,7 +319,7 @@
                                             @endif
                                         </div>
                                         <div>
-                                            <p class="font-semibold text-gray-900">{{ $batchMate->first_name }} {{ $batchMate->last_name }}</p>
+                                            <p class="font-semibold text-gray-900">{{ $batchMate->first_name }} {{ $batchMate->middle_name }} {{ $batchMate->last_name }}</p>
                                             @if($batchMate->current_position)
                                                 <p class="text-sm text-gray-600">{{ $batchMate->current_position }}</p>
                                             @endif

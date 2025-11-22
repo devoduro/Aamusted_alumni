@@ -65,6 +65,11 @@
             <form method="POST" action="{{ route('alumni.store') }}" enctype="multipart/form-data" class="space-y-8">
                 @csrf
                 
+                <!-- Hidden ID fields for faculty, department, and program -->
+                <input type="hidden" name="faculty_id" id="faculty-id-input" value="{{ old('faculty_id') }}">
+                <input type="hidden" name="department_id" id="department-id-input" value="{{ old('department_id') }}">
+                <input type="hidden" name="academic_program_id" id="program-id-input" value="{{ old('academic_program_id') }}">
+                
                 <!-- Personal Information -->
                 <div class="space-y-6">
                     <div class="border-b border-gray-200 pb-4">
@@ -74,12 +79,22 @@
                         </h3>
                     </div>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">First Name *</label>
                             <input type="text" name="first_name" value="{{ old('first_name') }}" required
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
                             @error('first_name')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Middle Name</label>
+                            <input type="text" name="middle_name" value="{{ old('middle_name') }}"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200"
+                                   placeholder="Optional">
+                            @error('middle_name')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                             @enderror
                         </div>
@@ -233,7 +248,7 @@
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Student ID / Index Number *</label>
                             <input type="text" name="student_id" value="{{ old('student_id') }}" required
-                                   placeholder="e.g. AMMU/2020/001"
+                                   placeholder="e.g. 5131040000"
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
                             @error('student_id')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -466,11 +481,18 @@
         const selectedOption = this.options[this.selectedIndex];
         const facultyId = selectedOption.getAttribute('data-faculty-id');
         
+        // Update hidden faculty ID field
+        document.getElementById('faculty-id-input').value = facultyId || '';
+        
         // Clear and disable department and program
         departmentSelect.innerHTML = '<option value="">Loading...</option>';
         departmentSelect.disabled = true;
         programSelect.innerHTML = '<option value="">Select Department First</option>';
         programSelect.disabled = true;
+        
+        // Clear hidden department and program IDs
+        document.getElementById('department-id-input').value = '';
+        document.getElementById('program-id-input').value = '';
         
         if (facultyId) {
             try {
@@ -500,9 +522,15 @@
         const selectedOption = this.options[this.selectedIndex];
         const departmentId = selectedOption.getAttribute('data-department-id');
         
+        // Update hidden department ID field
+        document.getElementById('department-id-input').value = departmentId || '';
+        
         // Clear and disable program
         programSelect.innerHTML = '<option value="">Loading...</option>';
         programSelect.disabled = true;
+        
+        // Clear hidden program ID
+        document.getElementById('program-id-input').value = '';
         
         if (departmentId) {
             try {
@@ -513,6 +541,7 @@
                 programs.forEach(prog => {
                     const option = document.createElement('option');
                     option.value = prog.name;
+                    option.setAttribute('data-program-id', prog.id);
                     option.textContent = prog.name;
                     programSelect.appendChild(option);
                 });
@@ -524,6 +553,15 @@
         } else {
             programSelect.innerHTML = '<option value="">Select Department First</option>';
         }
+    });
+    
+    // Program change handler
+    programSelect.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const programId = selectedOption.getAttribute('data-program-id');
+        
+        // Update hidden program ID field
+        document.getElementById('program-id-input').value = programId || '';
     });
     
     // Trigger change event if faculty is pre-selected (for edit mode)

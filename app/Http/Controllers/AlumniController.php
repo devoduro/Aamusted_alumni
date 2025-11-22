@@ -460,7 +460,11 @@ class AlumniController extends Controller
      */
     public function showBulkImport()
     {
-        return view('alumni.bulk-import');
+        $faculties = \App\Models\Faculty::orderBy('name')->get();
+        $departments = \App\Models\Department::with('faculty')->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::with('department')->orderBy('name')->get();
+        
+        return view('alumni.bulk-import', compact('faculties', 'departments', 'programs'));
     }
 
     /**
@@ -471,6 +475,10 @@ class AlumniController extends Controller
         $request->validate([
             'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:10240', // 10MB max
         ]);
+
+        // Increase execution time and memory for large imports
+        set_time_limit(300); // 5 minutes
+        ini_set('memory_limit', '512M');
 
         try {
             $import = new AlumniImport();
@@ -490,6 +498,10 @@ class AlumniController extends Controller
                 ->with('error', 'Import failed with validation errors:')
                 ->with('errors', $errorMessages);
         } catch (\Exception $e) {
+            \Log::error('Bulk import failed: ' . $e->getMessage(), [
+                'trace' => $e->getTraceAsString()
+            ]);
+            
             return redirect()->route('alumni.bulk-import')
                 ->with('error', 'Import failed: ' . $e->getMessage());
         }
@@ -511,9 +523,6 @@ class AlumniController extends Controller
             'faculty_id',
             'department_id',
             'academic_program_id',
-            'faculty',
-            'department',
-            'program',
             'hall_residence',
             'cgpa',
             'class_of_degree',
@@ -544,14 +553,11 @@ class AlumniController extends Controller
                 'Doe',
                 'john.doe@example.com',
                 '+233 24 123 4567',
-                'AMMU/2020/001',
+                '5131040000',
                 '2020',
                 '1',
                 '5',
                 '12',
-                'Faculty of Education and Communication Sciences',
-                'Computer Science',
-                'BSc Computer Science',
                 'Unity Hall',
                 '3.45',
                 'second_class_upper',

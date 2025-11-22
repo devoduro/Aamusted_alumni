@@ -107,7 +107,8 @@ class LoginController extends Controller
      */
     protected function attemptLogin(Request $request)
     {
-        $loginField = $request->input('email');
+        // Trim whitespace from inputs to prevent login issues
+        $loginField = trim($request->input('email'));
         $password = $request->input('password');
         
         // First, try to authenticate as a User (admin/staff) with email

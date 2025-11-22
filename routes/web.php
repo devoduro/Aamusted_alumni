@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 // Authentication Routes
 Route::middleware('guest')->group(function () {
-    // Admin/Staff Login
+    // Unified Login (Admin, Staff, Members/Alumni)
     Route::get('login', [\App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
     Route::post('login', [\App\Http\Controllers\Auth\LoginController::class, 'login']);
     
@@ -42,6 +42,9 @@ Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logou
 Route::get('/', function () {
     return redirect()->route('alumni.index');
 });
+
+// Executives Routes
+Route::get('/executives', [App\Http\Controllers\ExecutiveController::class, 'index'])->name('executives.index');
 
 // Alumni System Routes
 Route::prefix('alumni')->name('alumni.')->group(function () {
@@ -359,6 +362,12 @@ Route::prefix('member')->name('member.')->group(function () {
         Route::get('/profile', [App\Http\Controllers\MemberAuthController::class, 'profile'])->name('profile');
         Route::put('/profile', [App\Http\Controllers\MemberAuthController::class, 'updateProfile'])->name('profile.update');
         Route::post('/password/change', [App\Http\Controllers\MemberAuthController::class, 'changePassword'])->name('password.change');
+        Route::post('/enable-mentoring', [App\Http\Controllers\MemberAuthController::class, 'enableMentoring'])->name('enable-mentoring');
+        
+        // Mentorship routes
+        Route::get('/find-mentors', [App\Http\Controllers\MentorshipController::class, 'find'])->name('find-mentors');
+        Route::post('/request-mentor/{mentor}', [App\Http\Controllers\MentorshipController::class, 'request'])->name('request-mentor');
+        Route::post('/mentorship/{mentorship}/respond', [App\Http\Controllers\MentorshipController::class, 'respond'])->name('mentorship.respond');
         
         // Member portal routes
         Route::get('/donations', function () { return view('member.donations.index'); })->name('donations.index');
@@ -675,6 +684,10 @@ Route::prefix('jobs')->name('jobs.')->group(function () {
 Route::middleware(['auth:web,member', 'member.first.login'])->group(function () {
     Route::get('/post-job', [App\Http\Controllers\JobController::class, 'create'])->name('jobs.create');
     Route::post('/post-job', [App\Http\Controllers\JobController::class, 'store'])->name('jobs.store');
+    Route::get('/jobs/{job}/edit', [App\Http\Controllers\JobController::class, 'edit'])->name('jobs.edit');
+    Route::put('/jobs/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('jobs.update');
+    Route::delete('/jobs/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('jobs.destroy');
+    Route::post('/jobs/{job}/toggle-status', [App\Http\Controllers\JobController::class, 'toggleStatus'])->name('jobs.toggle-status');
     Route::post('/jobs/{job}/apply', [App\Http\Controllers\JobController::class, 'apply'])->name('jobs.apply');
     Route::get('/my-job-applications', [App\Http\Controllers\JobController::class, 'myApplications'])->name('jobs.my-applications');
     Route::get('/my-posted-jobs', [App\Http\Controllers\JobController::class, 'myJobs'])->name('jobs.my-jobs');

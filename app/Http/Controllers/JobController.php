@@ -379,4 +379,171 @@ class JobController extends Controller
 
         return view('jobs.my-jobs', compact('jobs'));
     }
+
+    /**
+     * Show the form for editing a job
+     */
+    public function edit(Job $job)
+    {
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'Only administrators can edit jobs.');
+        }
+
+        // Check if user owns this job
+        $memberId = $this->getCurrentMemberId();
+        if ($job->posted_by != $memberId) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'You can only edit jobs you posted.');
+        }
+
+        return view('jobs.edit', compact('job'));
+    }
+
+    /**
+     * Update the specified job
+     */
+    public function update(Request $request, Job $job)
+    {
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'Only administrators can update jobs.');
+        }
+
+        // Check if user owns this job
+        $memberId = $this->getCurrentMemberId();
+        if ($job->posted_by != $memberId) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'You can only update jobs you posted.');
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|string|max:255',
+            'company' => 'required|string|max:255',
+            'job_flyer' => 'nullable|mimes:jpeg,png,jpg,gif,pdf|max:5120',
+            'location' => 'required|string|max:255',
+            'job_type' => 'required|string|max:50',
+            'experience_level' => 'required|string|max:50',
+            'industry' => 'required|string|max:255',
+            'description' => 'required|string|min:20',
+            'requirements' => 'nullable|string',
+            'application_deadline' => 'required|date',
+            'application_url' => 'nullable|url',
+            'contact_email' => 'required|email',
+            'is_remote' => 'boolean',
+            'is_featured' => 'boolean',
+            'is_active' => 'boolean'
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $jobData = $request->all();
+
+        // Store job_type and experience_level in salary_range field
+        if (isset($jobData['job_type']) && isset($jobData['experience_level'])) {
+            $jobData['salary_range'] = $jobData['job_type'] . ' | ' . $jobData['experience_level'];
+        }
+
+        // Clean description
+        if (!empty($jobData['description'])) {
+            $jobData['description'] = preg_replace('/[\x{1F300}-\x{1F9FF}]/u', '', $jobData['description']);
+            $jobData['description'] = preg_replace('/[\x{2600}-\x{26FF}]/u', '', $jobData['description']);
+            $jobData['description'] = preg_replace('/[\x{2700}-\x{27BF}]/u', '', $jobData['description']);
+            $jobData['description'] = trim($jobData['description']);
+        }
+
+        // Convert requirements to JSON array
+        if (!empty($jobData['requirements'])) {
+            $requirementsList = array_filter(
+                array_map('trim', explode("\n", $jobData['requirements'])),
+                function($item) { return !empty($item); }
+            );
+            $jobData['requirements'] = $requirementsList;
+        }
+
+        // Remove ENUM fields
+        unset($jobData['job_type']);
+        unset($jobData['experience_level']);
+
+        // Handle job flyer upload
+        if ($request->hasFile('job_flyer')) {
+            // Delete old flyer if exists
+            if ($job->job_flyer) {
+                Storage::disk('public')->delete($job->job_flyer);
+            }
+            $flyerPath = $request->file('job_flyer')->store('job-flyers', 'public');
+            $jobData['job_flyer'] = $flyerPath;
+        }
+
+        $job->update($jobData);
+
+        return redirect()->route('jobs.show', $job)
+            ->with('success', 'Job updated successfully!');
+    }
+
+    /**
+     * Remove the specified job
+     */
+    public function destroy(Job $job)
+    {
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'Only administrators can delete jobs.');
+        }
+
+        // Check if user owns this job
+        $memberId = $this->getCurrentMemberId();
+        if ($job->posted_by != $memberId) {
+            return redirect()->route('jobs.index')
+                ->with('error', 'You can only delete jobs you posted.');
+        }
+
+        // Delete job flyer if exists
+        if ($job->job_flyer) {
+            Storage::disk('public')->delete($job->job_flyer);
+        }
+
+        // Soft delete the job
+        $job->delete();
+
+        return redirect()->route('jobs.index')
+            ->with('success', 'Job deleted successfully!');
+    }
+
+    /**
+     * Toggle job active status
+     */
+    public function toggleStatus(Job $job)
+    {
+        // Check if user is admin
+        $user = Auth::guard('web')->user();
+        if (!$user || !$user->isAdmin()) {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        // Check if user owns this job
+        $memberId = $this->getCurrentMemberId();
+        if ($job->posted_by != $memberId) {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        $job->is_active = !$job->is_active;
+        $job->save();
+
+        return response()->json([
+            'success' => true,
+            'is_active' => $job->is_active,
+            'message' => $job->is_active ? 'Job activated successfully!' : 'Job deactivated successfully!'
+        ]);
+    }
 }

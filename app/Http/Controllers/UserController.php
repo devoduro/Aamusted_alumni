@@ -312,6 +312,16 @@ class UserController extends Controller
     {
         $user = Auth::user();
         
+        // Redirect admins to the main dashboard instead of user dashboard
+        if ($user && $user->isAdmin()) {
+            return redirect()->route('dashboard');
+        }
+        
+        // Redirect members to the main dashboard instead of user dashboard
+        if (Auth::guard('member')->check()) {
+            return redirect()->route('dashboard');
+        }
+        
         // Get user-specific statistics
         $userStats = [
             'total_prints' => 0,
