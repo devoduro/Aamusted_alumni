@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Printer System') }} - Reset Password</title>
+    <title>AAMUSTED Alumni - Reset Password</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -23,21 +23,52 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#9E1C60',
+                            600: '#8B1854',
+                            700: '#781448',
+                            800: '#65103C',
+                            900: '#520C30',
+                        },
+                        accent: {
+                            50: '#fef9e7',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#F5AD18',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
                         },
                     },
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
                 }
             }
         }
@@ -50,98 +81,195 @@
         [x-cloak] { display: none !important; }
         
         .gradient-bg {
-            background: linear-gradient(135deg, #0ea5e9 0%, #075985 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);
+        }
+        
+        .gradient-bg-alt {
+            background: linear-gradient(135deg, #F5AD18 0%, #FF9A00 100%);
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, #0ea5e9 0%, #075985 100%);
+            background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(158, 28, 96, 0.4);
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .floating-shapes::before,
+        .floating-shapes::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(158, 28, 96, 0.1), rgba(129, 24, 68, 0.1));
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-shapes::before {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -150px;
+            animation-delay: -2s;
+        }
+        
+        .floating-shapes::after {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -4s;
+        }
     </style>
 </head>
-<body class="font-sans antialiased bg-gray-50">
-    <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
-        <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-            <div class="flex justify-center mb-8">
-                <div class="text-center">
-                    <h1 class="text-3xl font-bold gradient-text mb-1">Reset Password</h1>
-                    <p class="text-gray-500 text-sm">Create a new password for your account</p>
+<body class="font-sans antialiased gradient-bg min-h-screen relative overflow-hidden">
+    <div class="floating-shapes"></div>
+    
+    <div class="min-h-screen flex items-center justify-center px-4 py-8 relative z-10">
+        <div class="w-full max-w-md animate-slide-up">
+            <!-- Logo and Header -->
+            <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 animate-float p-2">
+                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                    </div>
+                    <h1 class="text-4xl font-bold text-white mb-2">Reset Password</h1>
+                    <p class="text-white/80 text-lg">Create a new password for your account</p>
                 </div>
             </div>
             
+            <!-- Reset Card -->
+            <div class="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/20">
+            
             @if ($errors->any())
-                <div class="mb-4">
-                    <div class="font-medium text-red-600">
-                        {{ __('Whoops! Something went wrong.') }}
+                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl">
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-triangle text-red-500 mr-3 mt-0.5"></i>
+                        <div>
+                            <p class="text-red-800 font-medium mb-2">{{ __('Please fix the following errors:') }}</p>
+                            <ul class="text-red-700 space-y-1">
+                                @foreach ($errors->all() as $error)
+                                    <li class="flex items-center">
+                                        <i class="fas fa-dot-circle text-xs mr-2"></i>
+                                        {{ $error }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
-
-                    <ul class="mt-3 list-disc list-inside text-sm text-red-600">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
                 </div>
             @endif
             
-            <form method="POST" action="{{ route('password.update') }}" class="space-y-6">
+            <form method="POST" action="{{ url('password/reset') }}" class="space-y-6">
                 @csrf
                 
                 <input type="hidden" name="token" value="{{ $token }}">
                 
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div class="space-y-2">
+                    <label for="email" class="block text-sm font-semibold text-gray-700">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-envelope text-gray-400"></i>
                         </div>
                         <input id="email" name="email" type="email" value="{{ $email ?? old('email') }}" required autofocus 
-                               class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                               autocomplete="email"
+                               class="input-focus block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
+                               placeholder="Enter your email address">
                     </div>
                 </div>
                 
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div class="space-y-2" x-data="{ showPassword: false }">
+                    <label for="password" class="block text-sm font-semibold text-gray-700">New Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-lock text-gray-400"></i>
                         </div>
-                        <input id="password" name="password" type="password" required 
-                               class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                        <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required 
+                               autocomplete="new-password"
+                               class="input-focus block w-full pl-12 pr-12 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
+                               placeholder="Enter your new password">
+                        <button type="button" @click="showPassword = !showPassword" 
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors">
+                            <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                        </button>
                     </div>
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fas fa-info-circle mr-1"></i>Password must be at least 8 characters
+                    </p>
                 </div>
                 
-                <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm Password</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <div class="space-y-2" x-data="{ showPassword: false }">
+                    <label for="password_confirmation" class="block text-sm font-semibold text-gray-700">Confirm New Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-lock text-gray-400"></i>
                         </div>
-                        <input id="password_confirmation" name="password_confirmation" type="password" required 
-                               class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm">
+                        <input id="password_confirmation" name="password_confirmation" :type="showPassword ? 'text' : 'password'" required 
+                               autocomplete="new-password"
+                               class="input-focus block w-full pl-12 pr-12 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
+                               placeholder="Confirm your new password">
+                        <button type="button" @click="showPassword = !showPassword" 
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors">
+                            <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                        </button>
                     </div>
                 </div>
                 
                 <div>
-                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white gradient-bg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
-                        Reset Password
+                    <button type="submit" class="btn-hover w-full py-4 px-6 gradient-bg text-white font-semibold rounded-2xl focus:outline-none focus:ring-4 focus:ring-primary-500/20 transition-all duration-300">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-key mr-3"></i>
+                            Reset Password
+                        </span>
                     </button>
                 </div>
             </form>
             
-            <div class="mt-6 flex items-center justify-center">
-                <div class="text-sm">
-                    <a href="{{ route('login') }}" class="font-medium text-primary-600 hover:text-primary-500">
-                        <i class="fas fa-arrow-left mr-1"></i> Back to login
-                    </a>
-                </div>
+            <div class="mt-8 text-center">
+                <a href="{{ route('login') }}" class="inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to login
+                </a>
             </div>
         </div>
         
-        <div class="mt-8 text-center text-sm text-gray-500">
-            &copy; {{ date('Y') }} Ammusted Alumni Management System. All rights reserved.
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <p class="text-white/80 text-sm">
+                &copy; {{ date('Y') }} AAMUSTED Old Students Association. All rights reserved.
+            </p>
         </div>
+    </div>
     </div>
 </body>
 </html>
