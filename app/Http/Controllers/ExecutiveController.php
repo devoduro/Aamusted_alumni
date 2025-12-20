@@ -16,6 +16,15 @@ class ExecutiveController extends Controller
     }
 
     /**
+     * Display leadership/executives in dashboard
+     */
+    public function leadership()
+    {
+        $executives = Executive::active()->ordered()->get();
+        return view('dashboard.leadership', compact('executives'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()

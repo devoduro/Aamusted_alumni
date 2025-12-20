@@ -159,6 +159,7 @@ Route::middleware(['auth:member'])->group(function () {
 // Check both web and member guards for authentication
 Route::middleware(['auth:web,member', 'member.first.login'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/leadership', [\App\Http\Controllers\ExecutiveController::class, 'leadership'])->name('dashboard.leadership');
     
     // Debug route to check user role (remove this after debugging)
     Route::get('/debug-user', function() {
