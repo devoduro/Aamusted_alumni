@@ -19,7 +19,7 @@
                 <!-- Profile Photo -->
                 <div class="absolute -bottom-16 left-8">
                     <div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">
-                        <x-member-photo :member="$member" class="w-full h-full object-cover" />
+                        <x-member-photo :member="$member" class="w-full h-full object-cover object-top" />
                     </div>
                 </div>
 
@@ -60,7 +60,7 @@
                         <div class="flex items-center gap-4 text-gray-500">
                             @if($member->student_id)
                                 <span class="flex items-center">
-                                    <i class="fas fa-id-card mr-2"></i>{{ $member->student_id }}
+                                    <i class="fas fa-id-card mr-2"></i>{{ $member->display_student_id }}
                                 </span>
                             @endif
                             @if($member->graduation_year)

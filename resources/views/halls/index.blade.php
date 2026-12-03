@@ -301,7 +301,7 @@
                     <!-- Enhanced Hall Image -->
                     <div class="h-48 bg-gradient-to-br from-{{ $hall->type == 'hall' ? 'primary' : 'secondary' }}-400 via-{{ $hall->type == 'hall' ? 'primary' : 'secondary' }}-500 to-{{ $hall->type == 'hall' ? 'primary' : 'secondary' }}-600 relative">
                         @if($hall->photo_path)
-                            <img src="{{ Storage::url($hall->photo_path) }}" alt="{{ $hall->name }}" class="w-full h-full object-cover">
+                            <img src="{{ Storage::url($hall->photo_path) }}" alt="{{ $hall->name }}" class="w-full h-full object-cover object-top">
                         @endif
                         <div class="absolute top-4 left-4">
                             <span class="px-3 py-1 bg-white/90 text-{{ $hall->type == 'hall' ? 'primary' : 'secondary' }}-600 rounded-full text-sm font-semibold backdrop-blur-sm">

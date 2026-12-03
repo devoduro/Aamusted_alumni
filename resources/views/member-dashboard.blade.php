@@ -61,6 +61,8 @@
             </div>
         </div>
 
+        @include('partials.member-dues', ['member' => $member])
+
         <!-- Quick Actions & Stats -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
             <!-- Make a Contribution Card -->
@@ -121,7 +123,13 @@
                     </a>
                 </div>
                 
-                @if($availableJobs->count() > 0)
+                @if(! $member->hasPaidDues())
+                    <div class="py-8 text-center">
+                        <i class="fas fa-lock mb-3 text-4xl" style="color:#9E1C60"></i>
+                        <p class="font-semibold text-gray-800">Jobs are for members who are up to date with dues</p>
+                        <a href="#donate-section" class="mt-3 inline-block rounded-lg px-5 py-2 text-sm font-semibold text-white" style="background:#9E1C60">Pay dues</a>
+                    </div>
+                @elseif($availableJobs->count() > 0)
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         @foreach($availableJobs as $job)
                             <div class="border border-gray-200 rounded-xl p-4 hover:border-primary-500 hover:shadow-md transition-all">
@@ -206,7 +214,7 @@
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center space-x-3">
                                                 @if($request->mentee->photo_path)
-                                                    <img src="{{ asset('storage/' . $request->mentee->photo_path) }}" class="w-12 h-12 rounded-full object-cover">
+                                                    <img src="{{ asset('storage/' . $request->mentee->photo_path) }}" class="w-12 h-12 rounded-full object-cover object-top">
                                                 @else
                                                     <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-bold">
                                                         {{ substr($request->mentee->first_name, 0, 1) }}{{ substr($request->mentee->last_name, 0, 1) }}
@@ -240,7 +248,7 @@
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center space-x-3">
                                                 @if($request->mentor->photo_path)
-                                                    <img src="{{ asset('storage/' . $request->mentor->photo_path) }}" class="w-12 h-12 rounded-full object-cover">
+                                                    <img src="{{ asset('storage/' . $request->mentor->photo_path) }}" class="w-12 h-12 rounded-full object-cover object-top">
                                                 @else
                                                     <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-bold">
                                                         {{ substr($request->mentor->first_name, 0, 1) }}{{ substr($request->mentor->last_name, 0, 1) }}
@@ -274,7 +282,7 @@
                                 @foreach($myMentors as $mentorship)
                                     <a href="{{ route('members.show', $mentorship->mentor) }}" class="flex items-center p-4 border-2 border-primary-200 bg-primary-50 rounded-xl hover:shadow-md transition-all">
                                         @if($mentorship->mentor->photo_path)
-                                            <img src="{{ asset('storage/' . $mentorship->mentor->photo_path) }}" class="w-14 h-14 rounded-full object-cover mr-4">
+                                            <img src="{{ asset('storage/' . $mentorship->mentor->photo_path) }}" class="w-14 h-14 rounded-full object-cover object-top mr-4">
                                         @else
                                             <div class="w-14 h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white text-lg font-bold mr-4">
                                                 {{ substr($mentorship->mentor->first_name, 0, 1) }}{{ substr($mentorship->mentor->last_name, 0, 1) }}
@@ -311,7 +319,7 @@
                                 @foreach($myMentees as $mentorship)
                                     <a href="{{ route('members.show', $mentorship->mentee) }}" class="flex items-center p-4 border-2 border-secondary-200 bg-secondary-50 rounded-xl hover:shadow-md transition-all">
                                         @if($mentorship->mentee->photo_path)
-                                            <img src="{{ asset('storage/' . $mentorship->mentee->photo_path) }}" class="w-14 h-14 rounded-full object-cover mr-4">
+                                            <img src="{{ asset('storage/' . $mentorship->mentee->photo_path) }}" class="w-14 h-14 rounded-full object-cover object-top mr-4">
                                         @else
                                             <div class="w-14 h-14 bg-gradient-to-br from-secondary-400 to-secondary-600 rounded-full flex items-center justify-center text-white text-lg font-bold mr-4">
                                                 {{ substr($mentorship->mentee->first_name, 0, 1) }}{{ substr($mentorship->mentee->last_name, 0, 1) }}
@@ -432,12 +440,24 @@
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-2">Purpose (Optional)</label>
                                     <select name="purpose" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2" style="focus:ring-color: #9E1C60;">
+                                        <option value="dues">Alumni Dues (pay now or in advance)</option>
                                         <option value="general">General Contribution</option>
                                         <option value="scholarship">Scholarship Fund</option>
                                         <option value="infrastructure">Infrastructure Development</option>
                                         <option value="events">Alumni Events</option>
                                         <option value="welfare">Welfare Support</option>
                                     </select>
+                                </div>
+
+                                <!-- Dues credit info (shown when Purpose = Alumni Dues) -->
+                                @php $myOutstanding = $member->outstandingDues()->get(); @endphp
+                                <div id="duesBox" class="hidden rounded-lg p-4 text-sm" style="background-color: rgba(158, 28, 96, 0.06); border: 1px solid rgba(158, 28, 96, 0.25);">
+                                    <p class="font-semibold" style="color:#9E1C60"><i class="fas fa-wallet mr-1"></i>Your dues credit: GH₵<span id="duesCreditAmt">{{ number_format((float) $member->dues_credit, 2) }}</span></p>
+                                    <p class="mt-1 text-gray-600">Pay any amount towards your dues. It is applied to your dues when they are billed, and anything left over carries forward to the next billing.</p>
+                                    @foreach($myOutstanding as $inv)
+                                        <p class="mt-2 text-gray-700">Billed: {{ $inv->period_label }} &middot; GH₵{{ number_format($inv->payable, 2) }} due
+                                            <a href="{{ $inv->payUrl() }}" class="ml-1 font-semibold underline" style="color:#9E1C60">Pay this invoice</a></p>
+                                    @endforeach
                                 </div>
 
                                 <!-- Submit Button -->
@@ -545,6 +565,37 @@
                 
                 try {
                     const formData = new FormData(this);
+                    if (formData.get('purpose') === 'dues') {
+                        const networks = { mtn: 'MTN', vodafone: 'VOD', airteltigo: 'ATL' };
+                        const r = await fetch('{{ route("member.dues.topup") }}', {
+                            method: 'POST',
+                            headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ amount: formData.get('amount'), network: networks[formData.get('provider')], momo_number: formData.get('donor_phone') })
+                        });
+                        const d = await r.json();
+                        if (!r.ok) {
+                            alert(d.message || (d.errors ? Object.values(d.errors)[0][0] : 'Could not start the payment.'));
+                            submitBtn.disabled = false; submitBtn.innerHTML = originalBtnText; return;
+                        }
+                        submitBtn.innerHTML = '<i class="fas fa-mobile-alt mr-2"></i>Approve the prompt on your phone...';
+                        let tries = 0;
+                        const poll = setInterval(async () => {
+                            tries++;
+                            const sr = await fetch('{{ url("member/dues/topup") }}/' + d.reference, { headers: { 'Accept': 'application/json' } });
+                            const sd = await sr.json();
+                            if (sd.state === 'completed') {
+                                clearInterval(poll);
+                                document.getElementById('duesCreditAmt').textContent = sd.credit;
+                                alert('Payment received. Thank you!');
+                                location.reload();
+                            } else if (sd.state === 'failed' || tries > 40) {
+                                clearInterval(poll);
+                                alert(sd.state === 'failed' ? 'The payment was not completed.' : 'We have not received the payment yet. If you approved it, it will be credited shortly.');
+                                submitBtn.disabled = false; submitBtn.innerHTML = originalBtnText;
+                            }
+                        }, 4000);
+                        return;
+                    }
                     const payload = {
                         amount: formData.get('amount'),
                         donation_type: formData.get('donation_type'),
@@ -597,6 +648,16 @@
                 }
             });
         </script>
+        <script>
+            (function () {
+                const sel = document.querySelector('#donationForm select[name="purpose"]');
+                const box = document.getElementById('duesBox');
+                if (!sel || !box) return;
+                const toggle = () => box.classList.toggle('hidden', sel.value !== 'dues');
+                sel.addEventListener('change', toggle);
+                toggle();
+            })();
+        </script>
 
         <!-- Batch Mates & Mentors -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -622,7 +683,7 @@
                         @foreach($batchMates as $mate)
                             <a href="{{ route('members.show', $mate) }}" class="border-2 border-gray-100 rounded-xl p-3 text-center hover:shadow-md transition-all block hover:border-secondary-400">
                                 @if($mate->photo_path)
-                                    <img src="{{ asset('storage/' . $mate->photo_path) }}" alt="{{ $mate->first_name }}" class="w-14 h-14 rounded-full mx-auto mb-2 object-cover">
+                                    <img src="{{ asset('storage/' . $mate->photo_path) }}" alt="{{ $mate->first_name }}" class="w-14 h-14 rounded-full mx-auto mb-2 object-cover object-top">
                                 @else
                                     <div class="w-14 h-14 USTED-gradient rounded-full mx-auto mb-2 flex items-center justify-center text-white text-lg font-bold shadow-lg">
                                         {{ substr($mate->first_name, 0, 1) }}{{ substr($mate->last_name, 0, 1) }}
@@ -666,7 +727,7 @@
                             <div class="border border-gray-200 rounded-xl p-4 text-center hover:border-primary-500 hover:shadow-md transition-all">
                                 <a href="{{ route('members.show', $mentor) }}" class="block">
                                     @if($mentor->photo_path)
-                                        <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->first_name }}" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover">
+                                        <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->first_name }}" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover object-top">
                                     @else
                                         <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-3 flex items-center justify-center text-white text-xl font-bold">
                                             {{ substr($mentor->first_name, 0, 1) }}{{ substr($mentor->last_name, 0, 1) }}

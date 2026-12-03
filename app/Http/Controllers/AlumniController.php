@@ -29,8 +29,7 @@ class AlumniController extends Controller
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('first_name', 'like', "%{$search}%")
-                  ->orWhere('last_name', 'like', "%{$search}%")
-                  ->orWhere('student_id', 'like', "%{$search}%");
+                  ->orWhere('last_name', 'like', "%{$search}%");
             });
         }
 
@@ -118,10 +117,11 @@ class AlumniController extends Controller
     public function create()
     {
         // Get available options for form dropdowns from academic structure
-        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        // Only faculties that have at least one active department: Department is required on the form.
+        $faculties = \App\Models\Faculty::active()->whereHas('departments', fn ($q) => $q->active())->orderBy('name')->get();
         $departments = \App\Models\Department::active()->orderBy('name')->get();
         $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
-        $halls = Member::whereNotNull('hall_residence')->distinct()->pluck('hall_residence')->sort();
+        $halls = \App\Models\Hall::options();
         
         return view('alumni.register', compact('faculties', 'departments', 'programs', 'halls'));
     }
@@ -162,6 +162,7 @@ class AlumniController extends Controller
             'department' => 'required|string',
             'faculty' => 'required|string',
             'campus' => 'nullable|in:Kumasi,Mampong',
+            'hall_residence' => ['nullable', 'string', 'max:255', \Illuminate\Validation\Rule::in(\App\Models\Hall::options())],
             'password' => ['required', 'string', 'confirmed', \Illuminate\Validation\Rules\Password::min(8)->letters()->numbers()],
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:male,female',
@@ -200,20 +201,31 @@ class AlumniController extends Controller
         $this->generateDigitalIdCard($alumni);
 
         // Send registration success email (immediate, not queued)
+        $emailSent = false;
         try {
             \Illuminate\Support\Facades\Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
                 $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
                         ->subject('Registration Successful - USTED Alumni Association');
             });
             
+            $emailSent = true;
             \Log::info('Registration email sent successfully to: ' . $alumni->email);
         } catch (\Exception $e) {
             \Log::error('Failed to send registration email to ' . $alumni->email . ': ' . $e->getMessage());
             // Continue even if email fails - don't block registration
         }
 
+        // Welcome SMS (SpesoClient never throws; a failure is logged and must not block registration).
+        $sms = \App\Services\SpesoClient::make()->sendSms(
+            $alumni->phone,
+            "Hello {$alumni->first_name}, welcome to the USTED Alumni Association! Your registration was received and is pending verification by our admin. We will notify you once your account is approved. You can sign in with your index number."
+        );
+        if (! $sms['success']) {
+            \Log::warning('Registration SMS not sent to member ' . $alumni->id . ': ' . $sms['message']);
+        }
+
         return redirect()->route('alumni.show', $alumni)
-            ->with('success', 'Registration successful! Please check your email for confirmation. Your index number was not found on the alumni register, so an administrator will confirm it before your account is approved.');
+            ->with('success', 'Registration successful!' . (($sms['success'] || $emailSent) ? ' We have sent you a confirmation by ' . implode(' and ', array_filter([$sms['success'] ? 'SMS' : null, $emailSent ? 'email' : null])) . '.' : '') . ' Your index number was not found on the alumni register, so an administrator will confirm it before your account is approved.');
     }
 
     /**
@@ -368,6 +380,7 @@ class AlumniController extends Controller
         $this->generateDigitalIdCard($alumni);
 
         // Send approval email (immediate, not queued)
+        $emailSent = false;
         try {
             $totalAlumni = Member::where('is_verified', true)->count();
             
@@ -379,13 +392,21 @@ class AlumniController extends Controller
                         ->subject('Account Approved - Welcome to USTED Alumni!');
             });
             
+            $emailSent = true;
             \Log::info('Approval email sent successfully to: ' . $alumni->email);
         } catch (\Exception $e) {
             \Log::error('Failed to send approval email to ' . $alumni->email . ': ' . $e->getMessage());
             // Continue even if email fails
         }
 
-        return back()->with('success', 'Alumni account verified successfully and notification email sent!');
+        $sms = \App\Services\SpesoClient::make()->sendSms($alumni->phone, "Hello {$alumni->first_name}, your USTED Alumni Association membership has been verified. You can now sign in with your index number. Welcome aboard!");
+        if (! $sms['success']) {
+            \Log::warning('Approval SMS not sent to member ' . $alumni->id . ': ' . $sms['message']);
+        }
+
+        $sent = array_filter([$sms['success'] ? 'SMS' : null, $emailSent ? 'email' : null]);
+
+        return back()->with('success', 'Member verified.' . ($sent ? ' They have been notified by ' . implode(' and ', $sent) . '.' : ' No notification could be sent (check the email and SMS settings).'));
     }
 
     /**
@@ -486,11 +507,13 @@ class AlumniController extends Controller
      */
     public function showBulkImport()
     {
-        $faculties = \App\Models\Faculty::orderBy('name')->get();
-        $departments = \App\Models\Department::with('faculty')->orderBy('name')->get();
-        $programs = \App\Models\AcademicProgram::with('department')->orderBy('name')->get();
-        
-        return view('alumni.bulk-import', compact('faculties', 'departments', 'programs'));
+        // Only what the importer accepts: active records. Inactive ones are rejected, so listing them would mislead.
+        $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
+        $departments = \App\Models\Department::active()->with('faculty')->orderBy('name')->get();
+        $programs = \App\Models\AcademicProgram::active()->with('department')->orderBy('name')->get();
+        $halls = \App\Models\Hall::options();
+
+        return view('alumni.bulk-import', compact('faculties', 'departments', 'programs', 'halls'));
     }
 
     /**
@@ -571,6 +594,11 @@ class AlumniController extends Controller
             'receive_event_invites'
         ];
 
+        // Sample row built from live data so the example IDs and hall name really exist.
+        $dept = \App\Models\Department::active()->with('faculty')->orderBy('id')->first();
+        $prog = $dept ? \App\Models\AcademicProgram::active()->where('department_id', $dept->id)->orderBy('id')->first() : null;
+        $sampleHall = \App\Models\Hall::options()->first() ?? '';
+
         // Create sample data
         $sampleData = [
             [
@@ -581,10 +609,10 @@ class AlumniController extends Controller
                 '+233 24 123 4567',
                 '5131040000',
                 '2020',
-                '1',
-                '5',
-                '12',
-                'Unity Hall',
+                (string) ($dept->faculty_id ?? ''),
+                (string) ($dept->id ?? ''),
+                (string) ($prog->id ?? ''),
+                $sampleHall,
                 '3.45',
                 'second_class_upper',
                 'Software Engineer',

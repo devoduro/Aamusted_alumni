@@ -210,7 +210,11 @@ class DashboardController extends Controller
             ->pluck('total', 'graduation_year')
             ->toArray();
         
+        $alumniStats['pending_verification'] = Member::where('is_verified', false)->count();
+        $pendingVerifications = Member::where('is_verified', false)->latest()->limit(5)->get();
+
         return view('dashboard', compact(
+            'pendingVerifications',
             'alumniStats',
             'duesStats',
             'recentDues',

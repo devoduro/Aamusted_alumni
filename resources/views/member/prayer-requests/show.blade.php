@@ -96,7 +96,7 @@
                     <div class="flex items-center space-x-4">
                         <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
                             @if($prayerRequest->member->photo_path)
-                                <img src="{{ asset('storage/' . $prayerRequest->member->photo_path) }}" alt="{{ $prayerRequest->member->full_name }}" class="w-full h-full object-cover rounded-2xl">
+                                <img src="{{ asset('storage/' . $prayerRequest->member->photo_path) }}" alt="{{ $prayerRequest->member->full_name }}" class="w-full h-full object-cover object-top rounded-2xl">
                             @else
                                 <i class="fas fa-user text-white text-xl"></i>
                             @endif

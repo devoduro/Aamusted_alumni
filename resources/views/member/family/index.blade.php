@@ -199,7 +199,7 @@
                                         <div class="relative">
                                             <div class="w-20 h-20 bg-gradient-to-br {{ $colors['icon-bg'] }} rounded-3xl flex items-center justify-center mr-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
                                                 @if($member->photo_path)
-                                                    <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full rounded-3xl object-cover">
+                                                    <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full rounded-3xl object-cover object-top">
                                                 @else
                                                     <i class="fas fa-user text-white text-2xl"></i>
                                                 @endif

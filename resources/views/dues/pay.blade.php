@@ -22,7 +22,7 @@
         <div class="space-y-5 p-6">
             <div>
                 <p class="text-sm text-gray-500">For {{ $invoice->member->first_name }} {{ $invoice->member->last_name }} · {{ $invoice->period_label }}</p>
-                <p class="mt-1 text-4xl font-bold" style="color:#9E1C60">GH₵ {{ number_format((float) $invoice->amount, 2) }}</p>
+                <p class="mt-1 text-4xl font-bold" style="color:#9E1C60">GH₵ {{ number_format($invoice->payable, 2) }}</p>
             </div>
 
             @if(session('pay_error'))
@@ -76,7 +76,7 @@
                         @error('momo_number')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
                     <button type="submit" class="w-full rounded-xl px-4 py-3.5 text-base font-semibold text-white shadow active:scale-[.99]" style="background:#9E1C60">
-                        Pay GH₵ {{ number_format((float) $invoice->amount, 2) }}
+                        Pay GH₵ {{ number_format($invoice->payable, 2) }}
                     </button>
                     <p class="text-center text-xs text-gray-500">You will get a prompt on your phone to approve. Payments are processed securely by Speso.</p>
                 </form>

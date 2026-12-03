@@ -24,17 +24,10 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
      */
     public function __construct()
     {
-        // Get the last member number once at the start
-        $memberIdPrefix = 'ALM' . date('Y');
-        $lastMember = Member::where('member_id', 'like', $memberIdPrefix . '%')
-                          ->orderBy('member_id', 'desc')
-                          ->first();
-        
-        if ($lastMember) {
-            $this->currentMemberNumber = (int) substr($lastMember->member_id, -4);
-        } else {
-            $this->currentMemberNumber = 0;
-        }
+        // Start after the highest number already used by either id format, so new ids never collide with existing members.
+        $year = date('Y');
+        $last = fn ($col, $prefix) => (int) substr((string) Member::withTrashed()->where($col, 'like', $prefix . '%')->orderBy($col, 'desc')->value($col), -4);
+        $this->currentMemberNumber = max($last('member_id', 'ALM' . $year), $last('digital_id_number', 'USTED' . $year));
     }
 
     /**
@@ -87,18 +80,27 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
     */
     public function model(array $row)
     {
-        // Increment the member number for each row
-        $this->currentMemberNumber++;
-        $newNumber = str_pad($this->currentMemberNumber, 4, '0', STR_PAD_LEFT);
-        
-        $memberIdPrefix = 'ALM' . date('Y');
-        $memberId = $memberIdPrefix . $newNumber;
-        $digitalId = 'USTED' . date('Y') . $newNumber;
+        // Next free number; skip any that already exist (member ids and digital ids are both unique).
+        do {
+            $this->currentMemberNumber++;
+            $newNumber = str_pad($this->currentMemberNumber, 4, '0', STR_PAD_LEFT);
+            $memberId = 'ALM' . date('Y') . $newNumber;
+            $digitalId = 'USTED' . date('Y') . $newNumber;
+        } while (Member::withTrashed()->where('member_id', $memberId)->orWhere('digital_id_number', $digitalId)->exists());
         
         // Generate default password: student_id or random if not provided
         $defaultPassword = !empty($row['student_id']) 
             ? (string)$row['student_id'] 
             : 'USTED' . rand(1000, 9999);
+
+        // Keep the id columns and the readable names in step: the rest of the app shows the names.
+        $faculty = isset($row['faculty_id']) ? \App\Models\Faculty::find($row['faculty_id']) : null;
+        $dept = isset($row['department_id']) ? \App\Models\Department::find($row['department_id']) : null;
+        $program = isset($row['academic_program_id']) ? \App\Models\AcademicProgram::find($row['academic_program_id']) : null;
+        $faculty ??= $dept?->faculty;
+        $hall = ! empty($row['hall_residence'])
+            ? (\App\Models\Hall::options()->first(fn ($h) => strcasecmp($h, trim($row['hall_residence'])) === 0) ?? trim($row['hall_residence']))
+            : null;
 
         return new Member([
             'first_name' => $row['first_name'] ?? '',
@@ -111,10 +113,11 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
             'faculty_id' => $row['faculty_id'] ?? null,
             'department_id' => $row['department_id'] ?? null,
             'academic_program_id' => $row['academic_program_id'] ?? null,
-            'faculty' => $row['faculty'] ?? null,
-            'department' => $row['department'] ?? null,
-            'program' => $row['program'] ?? null,
-            'hall_residence' => $row['hall_residence'] ?? null,
+            'faculty' => $faculty?->name ?? ($row['faculty'] ?? null),
+            'department' => $dept?->name ?? ($row['department'] ?? null),
+            'program' => $program?->name ?? ($row['program'] ?? null),
+            'campus' => $faculty?->campus,
+            'hall_residence' => $hall,
             'cgpa' => $row['cgpa'] ?? null,
             'class_of_degree' => $row['class_of_degree'] ?? 'second_class_lower',
             'current_position' => $row['current_position'] ?? '',
@@ -141,6 +144,9 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
             'alumni_registration_date' => now(),
             'alumni_status' => 'active',
             'password' => bcrypt($defaultPassword), // Use bcrypt for faster hashing
+            // The starting password is the index number, so make the member choose their own at first login.
+            'is_first_login' => true,
+            'force_password_change' => true,
         ]);
     }
 
@@ -157,13 +163,35 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
             'phone' => 'nullable',
             'student_id' => 'required|unique:members,student_id',
             'graduation_year' => 'required|integer|min:1950|max:' . (date('Y') + 1),
-            'faculty_id' => 'nullable|exists:faculties,id',
-            'department_id' => 'nullable|exists:departments,id',
-            'academic_program_id' => 'nullable|exists:academic_programs,id',
+            // Active records only, and the three must belong together (program -> department -> faculty).
+            'faculty_id' => ['nullable', \Illuminate\Validation\Rule::exists('faculties', 'id')->where('is_active', true)->whereNull('deleted_at')],
+            'department_id' => ['nullable', \Illuminate\Validation\Rule::exists('departments', 'id')->where('is_active', true)->whereNull('deleted_at')],
+            'academic_program_id' => ['nullable', \Illuminate\Validation\Rule::exists('academic_programs', 'id')->where('is_active', true)->whereNull('deleted_at')],
             'faculty' => 'nullable|string',
             'department' => 'nullable|string',
             'program' => 'nullable|string',
         ];
+    }
+
+    /**
+     * Cross-field check: the program must belong to the department, and the department to the faculty.
+     */
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($v) {
+            // Laravel Excel validates all rows at once, keyed by row index.
+            foreach ($v->getData() as $i => $d) {
+                $dept = ! empty($d['department_id']) ? \App\Models\Department::find($d['department_id']) : null;
+                $prog = ! empty($d['academic_program_id']) ? \App\Models\AcademicProgram::find($d['academic_program_id']) : null;
+
+                if ($dept && ! empty($d['faculty_id']) && (int) $dept->faculty_id !== (int) $d['faculty_id']) {
+                    $v->errors()->add("$i.department_id", "Department {$dept->id} does not belong to faculty {$d['faculty_id']}.");
+                }
+                if ($prog && $dept && (int) $prog->department_id !== (int) $dept->id) {
+                    $v->errors()->add("$i.academic_program_id", "Program {$prog->id} does not belong to department {$dept->id}.");
+                }
+            }
+        });
     }
 
     /**

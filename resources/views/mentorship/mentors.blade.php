@@ -175,7 +175,7 @@
             </div>
 
             <!-- Mentors Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($mentors as $mentor)
                     <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl border border-white/50 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
                         <!-- Mentor Header -->
@@ -186,7 +186,7 @@
                             <!-- Profile Photo -->
                             <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2">
                                 @if($mentor->photo_path)
-                                    <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->full_name }}" class="w-16 h-16 rounded-2xl object-cover shadow-xl border-4 border-white">
+                                    <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->full_name }}" class="w-16 h-16 rounded-2xl object-cover object-top shadow-xl border-4 border-white">
                                 @else
                                     <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl border-4 border-white" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
                                         <i class="fas fa-user-tie text-white text-xl"></i>

@@ -19,6 +19,11 @@ class SmsCreditTransaction extends Model
         'description',
         'paystack_reference',
         'paystack_transaction_id',
+        'payment_order_id',
+        'speso_reference',
+        'payment_network',
+        'payment_mobile',
+        'payment_requested_at',
         'status',
         'metadata'
     ];
@@ -26,6 +31,7 @@ class SmsCreditTransaction extends Model
     protected $casts = [
         'credits' => 'integer',
         'amount' => 'decimal:2',
+        'payment_requested_at' => 'datetime',
         'metadata' => 'array'
     ];
 

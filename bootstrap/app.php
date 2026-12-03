@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'member.first.login' => \App\Http\Middleware\MemberFirstLogin::class,
+            'dues.paid' => \App\Http\Middleware\EnsureDuesPaid::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         ]);
         $middleware->validateCsrfTokens(except: ['webhooks/*']); // Speso posts server-to-server; the request is signed instead

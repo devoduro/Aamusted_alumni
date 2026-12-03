@@ -153,6 +153,13 @@
                         <span class="font-medium">Home</span>
                     </a>
                     
+                    <a href="{{ route('member.profile') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-yellow-50 rounded-xl group {{ request()->routeIs('member.profile') ? 'shadow-md' : '' }}">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);">
+                            <i class="fas fa-user-edit text-white"></i>
+                        </div>
+                        <span class="font-medium">My Profile</span>
+                    </a>
+                    
                     <a href="{{ route('members.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-purple-50 hover:to-blue-50 rounded-xl group {{ request()->routeIs('members.index') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('members.index') ? 'background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);' : '' }}">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);">
                             <i class="fas fa-users text-white"></i>
@@ -329,6 +336,15 @@
                             <i class="fas fa-chart-pie text-white text-sm"></i>
                         </div>
                         <span>Yearly Report &amp; KPIs</span>
+                    </a>
+                    @endif
+
+                    @if(auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin')
+                    <a href="{{ route('admin.stories.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-teal-50 hover:text-teal-600 rounded-xl {{ request()->routeIs('admin.stories.*') || request()->routeIs('admin.tiles.*') ? 'bg-teal-50 text-teal-600' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+                            <i class="fas fa-newspaper text-white text-sm"></i>
+                        </div>
+                        <span>Website Content</span>
                     </a>
                     @endif
 

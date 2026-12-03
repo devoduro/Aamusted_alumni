@@ -29,8 +29,9 @@ class MemberController extends Controller
                   ->orWhere('last_name', 'like', "%{$search}%")
                   ->orWhere('email', 'like', "%{$search}%")
                   ->orWhere('phone', 'like', "%{$search}%")
-                  ->orWhere('student_id', 'like', "%{$search}%")
-                  ->orWhere('member_id', 'like', "%{$search}%");
+                  ->orWhere('member_id', 'like', "%{$search}%")
+                  // Full index numbers are not discoverable by search unless the viewer may see them.
+                  ->when(auth()->guard('web')->user()?->hasRole(['admin', 'super-admin']), fn ($w) => $w->orWhere('student_id', 'like', "%{$search}%"));
             });
         }
         
@@ -297,7 +298,7 @@ class MemberController extends Controller
         $faculties = \App\Models\Faculty::active()->orderBy('name')->get();
         $departments = \App\Models\Department::active()->orderBy('name')->get();
         $programs = \App\Models\AcademicProgram::active()->orderBy('name')->get();
-        $halls = Member::whereNotNull('hall_residence')->distinct()->pluck('hall_residence')->sort();
+        $halls = \App\Models\Hall::options($member->hall_residence);
         
         // Get member's current faculty and department IDs for pre-selection
         $memberFaculty = null;
@@ -321,7 +322,7 @@ class MemberController extends Controller
             // Personal Information
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => ['required', 'email', Rule::unique('members')->ignore($member->id)],
+            'email' => ['nullable', 'email', Rule::unique('members')->ignore($member->id)],
             'phone' => 'nullable|string|max:20',
             'whatsapp_phone' => 'nullable|string|max:20',
             'date_of_birth' => 'nullable|date|before:today',
@@ -431,8 +432,9 @@ class MemberController extends Controller
                   ->orWhere('last_name', 'like', "%{$search}%")
                   ->orWhere('email', 'like', "%{$search}%")
                   ->orWhere('phone', 'like', "%{$search}%")
-                  ->orWhere('student_id', 'like', "%{$search}%")
-                  ->orWhere('member_id', 'like', "%{$search}%");
+                  ->orWhere('member_id', 'like', "%{$search}%")
+                  // Full index numbers are not discoverable by search unless the viewer may see them.
+                  ->when(auth()->guard('web')->user()?->hasRole(['admin', 'super-admin']), fn ($w) => $w->orWhere('student_id', 'like', "%{$search}%"));
             });
         }
         

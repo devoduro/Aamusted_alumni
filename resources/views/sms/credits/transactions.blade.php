@@ -191,7 +191,7 @@
                                         </div>
                                         <h3 class="text-lg font-medium text-gray-900 mb-2">No transactions found</h3>
                                         <p class="text-gray-500">Your transaction history will appear here</p>
-                                        <a href="{{ route('sms.credits.purchase') }}" 
+                                        <a href="{{ route('message.credits.index') . '#packages' }}" 
                                            class="mt-4 inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors">
                                             <i class="fas fa-plus mr-2"></i>
                                             Purchase Credits

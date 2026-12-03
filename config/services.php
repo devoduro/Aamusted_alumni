@@ -67,6 +67,7 @@ return [
         'webhook_secret' => env('SPESO_WEBHOOK_SECRET'),
         'callback_url'   => env('SPESO_CALLBACK_URL'),
         // Minutes an unanswered MoMo prompt is kept before the invoice goes back to "pending".
+        'credits_per_ghs' => (float) env('SMS_CREDITS_PER_GHS', 10),
         'prompt_timeout' => (int) env('SPESO_PROMPT_TIMEOUT', 30),
     ],
 

@@ -15,18 +15,27 @@ use Tests\DuesTestCase;
 class MonthlyDuesLinkTest extends DuesTestCase
 {
     private array $sms = [];
+    private $smsResponse;
+    private array $collection = ['status' => 'processing'];
 
     protected function setUp(): void
     {
         parent::setUp();
         Mail::fake();
         $this->sms = [];
+        $this->smsResponse = Http::response(['success' => true, 'message' => 'ok']);
+        // One fake for every Speso call; tests change $smsResponse / $collection instead of re-faking.
         Http::fake(function ($request) {
             if (str_contains($request->url(), '/messages/send')) {
                 $this->sms[] = $request->data();
+
+                return $this->smsResponse;
+            }
+            if ($request->method() === 'GET' && str_contains($request->url(), '/collections/')) {
+                return Http::response($this->collection);   // status lookup
             }
 
-            return Http::response(['success' => true, 'message' => 'ok']);
+            return Http::response(['success' => true]);      // MoMo prompt request
         });
     }
 
@@ -184,7 +193,7 @@ class MonthlyDuesLinkTest extends DuesTestCase
         $ama = $this->member();
 
         $this->artisan('dues:send');
-        $plan->update(['next_send_on' => today()]);            // admin presses "Send now" again
+        DuesPlan::whereKey($plan->id)->update(['next_send_on' => today()]);   // the next scheduled run falls due again
         $this->artisan('dues:send');
 
         $this->assertSame(1, DuesInvoice::where('member_id', $ama->id)->count());
@@ -193,7 +202,7 @@ class MonthlyDuesLinkTest extends DuesTestCase
 
     public function test_a_failed_sms_is_recorded_and_the_email_still_goes_out(): void
     {
-        Http::fake(['*/messages/send' => Http::response(['success' => false, 'message' => 'Insufficient balance'], 402)]);
+        $this->smsResponse = Http::response(['success' => false, 'message' => 'Insufficient balance'], 402);
         $this->plan();
         $ama = $this->member();
 
@@ -231,16 +240,15 @@ class MonthlyDuesLinkTest extends DuesTestCase
         $ama = $this->member();
         $this->artisan('dues:send');
         $invoice = DuesInvoice::where('member_id', $ama->id)->firstOrFail();
-        Http::fake([
-            '*/collections/*' => Http::response(['status' => 'completed', 'amount' => '20.00', 'speso_reference' => 'SP-1', 'network' => 'MTN']),
-            '*/collections' => Http::response(['success' => true]),
-            '*/messages/send' => Http::response(['success' => true]),
-        ]);
+        $this->collection = ['status' => 'completed', 'amount' => '20.00', 'speso_reference' => 'SP-1', 'network' => 'MTN'];
 
         $this->post(\Illuminate\Support\Facades\URL::signedRoute('dues.pay.submit', ['invoice' => $invoice->reference]), ['momo_number' => '0241234567', 'network' => 'MTN'])->assertRedirect();
-        $this->assertSame('paid', $invoice->fresh()->status);   // verify-before-prompt found it completed
+        $this->assertSame('awaiting', $invoice->fresh()->status);   // prompt sent to the member's phone
+        $this->assertSame('0241234567', $invoice->fresh()->payment_mobile);
 
-        app(\App\Services\DuesService::class)->verify($invoice->fresh());   // a second look must not double-record
+        $svc = app(\App\Services\DuesService::class);
+        $this->assertSame('paid', $svc->verify($invoice->fresh()));   // member approved: Speso says completed
+        $svc->verify($invoice->fresh());                               // a second look must not double-record
         $this->assertSame(1, MemberPayment::where('member_id', $ama->id)->where('payment_type', 'alumni_dues')->count());
         $this->assertEquals(20, $ama->fresh()->total_dues_paid);
     }

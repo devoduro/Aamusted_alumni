@@ -174,7 +174,7 @@
                             </h2>
                             <div class="flex items-center space-x-4">
                                 @if($job->postedBy->photo_path)
-                                    <img src="{{ asset('storage/' . $job->postedBy->photo_path) }}" alt="{{ $job->postedBy->full_name }}" class="w-16 h-16 rounded-2xl object-cover shadow-lg">
+                                    <img src="{{ asset('storage/' . $job->postedBy->photo_path) }}" alt="{{ $job->postedBy->full_name }}" class="w-16 h-16 rounded-2xl object-cover object-top shadow-lg">
                                 @else
                                     <div class="w-16 h-16 bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl flex items-center justify-center shadow-lg">
                                         <i class="fas fa-user-graduate text-white text-xl"></i>

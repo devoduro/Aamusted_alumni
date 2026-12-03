@@ -60,6 +60,7 @@ class Member extends Authenticatable
         'alumni_status',
         'membership_type',
         'total_dues_paid',
+        'dues_credit',
         'last_dues_payment',
         'chapter',
         'family_id',
@@ -111,6 +112,7 @@ class Member extends Authenticatable
         'graduation_year' => 'integer',
         'cgpa' => 'decimal:2',
         'total_dues_paid' => 'decimal:2',
+        'dues_credit' => 'decimal:2',
         'skills_talents' => 'array',
         'skills' => 'array',
         'interests' => 'array',
@@ -496,5 +498,53 @@ class Member extends Authenticatable
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new ResetPasswordNotification($token));
+    }
+
+    /** Dues are up to date: nothing outstanding, and they have paid (or prepaid) at least once. */
+    public function hasPaidDues(): bool
+    {
+        return ! $this->outstandingDues()->exists()
+            && ((float) $this->total_dues_paid > 0 || (float) $this->dues_credit > 0);
+    }
+
+    /** Whether whoever is looking at the site right now may see paid-members-only areas (jobs): staff, or a member with dues paid. */
+    public static function viewerHasPaidDues(): bool
+    {
+        $web = auth()->guard('web')->user();
+        if ($web && ($web->isAdmin() || (method_exists($web, 'hasRole') && $web->hasRole(['admin', 'super-admin'])))) {
+            return true;
+        }
+        $member = auth()->guard('member')->user() ?? ($web ? static::where('email', $web->email)->first() : null);
+
+        return (bool) $member?->hasPaidDues();
+    }
+
+    public function outstandingDues()
+    {
+        return $this->hasMany(DuesInvoice::class)->outstanding();
+    }
+
+    /** The index number as the current viewer may see it: in full for admins and for the member themselves, otherwise last 4 hidden. */
+    public function getDisplayStudentIdAttribute(): ?string
+    {
+        $web = auth()->guard('web')->user();
+        if (($web && method_exists($web, 'hasRole') && $web->hasRole(['admin', 'super-admin'])) || auth()->guard('member')->id() === $this->id) {
+            return $this->student_id;
+        }
+
+        return $this->masked_student_id;
+    }
+
+    /** Index number with the last 4 characters hidden, for anywhere other members or the public can see it. */
+    public function getMaskedStudentIdAttribute(): ?string
+    {
+        $id = (string) $this->student_id;
+        if ($id === '') {
+            return null;
+        }
+        $n = mb_strlen($id);
+        $keep = max($n - 4, 0);
+
+        return mb_substr($id, 0, $keep) . str_repeat('*', $n - $keep);
     }
 }

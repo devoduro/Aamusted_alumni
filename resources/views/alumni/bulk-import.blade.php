@@ -178,7 +178,7 @@
                         </div>
                         <div class="flex items-start p-4 bg-secondary-50 rounded-2xl border border-secondary-200">
                             <div class="w-8 h-8 bg-secondary-500 text-white text-sm font-bold rounded-xl flex items-center justify-center mr-4 mt-0.5">2</div>
-                            <p class="text-gray-700 font-medium">Ensure all required fields are filled: first_name, last_name, student_id, graduation_year. Use faculty_id, department_id, academic_program_id for proper linking.</p>
+                            <p class="text-gray-700 font-medium">Ensure all required fields are filled: first_name, last_name, student_id, graduation_year. Use faculty_id, department_id, academic_program_id for proper linking: the department must belong to the faculty and the program to the department. Imported members must set a new password at first login.</p>
                         </div>
                         <div class="flex items-start p-4 bg-accent-50 rounded-2xl border border-accent-200">
                             <div class="w-8 h-8 bg-accent-500 text-white text-sm font-bold rounded-xl flex items-center justify-center mr-4 mt-0.5">3</div>
@@ -266,7 +266,7 @@
                 </div>
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900">ID Reference Guide</h2>
-                    <p class="text-gray-600">Use these IDs in your Excel file for faculty_id, department_id, and academic_program_id columns</p>
+                    <p class="text-gray-600">Active records only. Use these IDs for faculty_id, department_id and academic_program_id, and these exact names for hall_residence.</p>
                 </div>
             </div>
 
@@ -322,6 +322,13 @@
                             </div>
                         @endforeach
                     </div>
+                </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-6">
+                <h3 class="mb-3 flex items-center text-lg font-bold text-amber-900"><i class="fas fa-home mr-2"></i>Halls of Residence <span class="ml-2 text-sm font-normal text-amber-700">(hall_residence column, optional)</span></h3>
+                <div class="flex flex-wrap gap-2">
+                    @forelse($halls as $hall)<span class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-gray-700 shadow-sm">{{ $hall }}</span>@empty<span class="text-sm text-gray-500">No halls set up yet.</span>@endforelse
                 </div>
             </div>
 

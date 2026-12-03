@@ -296,7 +296,7 @@
                             <div class="flex items-center space-x-3">
                                 <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center overflow-hidden">
                                     @if($family->head->photo_path)
-                                        <img src="{{ asset('storage/' . $family->head->photo_path) }}" alt="{{ $family->head->full_name }}" class="w-full h-full object-cover">
+                                        <img src="{{ asset('storage/' . $family->head->photo_path) }}" alt="{{ $family->head->full_name }}" class="w-full h-full object-cover object-top">
                                     @else
                                         <i class="fas fa-user text-white"></i>
                                     @endif
@@ -343,7 +343,7 @@
                                     @foreach($family->members->take(6) as $member)
                                         <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full border-2 border-white flex items-center justify-center overflow-hidden" title="{{ $member->full_name }}">
                                             @if($member->photo_path)
-                                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover">
+                                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover object-top">
                                             @else
                                                 <i class="fas fa-user text-white text-xs"></i>
                                             @endif

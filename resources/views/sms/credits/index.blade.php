@@ -24,7 +24,7 @@
                     <p class="text-green-100">SMS Credits Available</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('message.credits.purchase') }}" 
+                    <a href="#packages" 
                        class="inline-flex items-center px-6 py-3 bg-white text-green-600 font-semibold rounded-2xl hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl">
                         <i class="fas fa-plus mr-2"></i>
                         Buy Credits
@@ -38,55 +38,58 @@
             </div>
         </div>
 
+        @if(auth()->user()->role === 'admin')
+        <!-- Speso sender ID + SMS wallet (admin) -->
+        <div id="senderPanel" class="mb-8 rounded-3xl border border-white/30 bg-white/80 p-6 shadow-xl backdrop-blur-xl">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-xl font-bold text-gray-900"><i class="fas fa-id-badge mr-2 text-green-600"></i>Sender ID &amp; Speso SMS wallet</h2>
+                <div class="rounded-xl bg-green-50 px-4 py-2 text-sm text-green-800">SMS wallet: <strong id="smsWallet">…</strong></div>
+            </div>
+            <p id="senderNote" class="mb-3 text-sm text-gray-600">Texts show this name as the sender. A sender ID must be <strong>approved</strong> by Speso before it works.</p>
+            <div id="senderList" class="mb-4 flex flex-wrap gap-2 text-sm"></div>
+            <form id="senderForm" class="flex flex-col gap-3 sm:flex-row">
+                <input name="sender_id" maxlength="11" required placeholder="e.g. USTEDALUMNI (max 11)" class="flex-1 rounded-xl border-2 border-gray-200 px-4 py-2.5 focus:border-green-500 focus:outline-none">
+                <button class="rounded-xl bg-green-600 px-5 py-2.5 font-semibold text-white hover:bg-green-700">Register sender ID</button>
+            </form>
+            <p id="senderMsg" class="mt-3 hidden text-sm"></p>
+        </div>
+        @endif
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Pricing Plans -->
-            <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-white/30 p-8">
+            <!-- Purchase link -->
+            <div id="packages" class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-white/30 p-8 scroll-mt-6">
                 <div class="flex items-center mb-6">
                     <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center shadow-lg mr-4">
-                        <i class="fas fa-tags text-white text-lg"></i>
+                        <i class="fas fa-link text-white text-lg"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-gray-900">Available Packages</h2>
-                        <p class="text-gray-500 text-sm">Choose the best plan for your needs</p>
+                        <h2 class="text-xl font-bold text-gray-900">Buy SMS Credits</h2>
+                        <p class="text-gray-500 text-sm">Pay any amount through a secure Speso link</p>
                     </div>
                 </div>
 
-                <div class="space-y-4">
-                    @foreach($pricingPlans as $plan)
-                        <div class="border-2 border-gray-200 rounded-2xl p-4 hover:border-green-500 transition-all duration-300 cursor-pointer" 
-                             onclick="selectPlan({{ $plan->id }})">
-                            <div class="flex justify-between items-center">
-                                <div>
-                                    <h3 class="font-bold text-gray-900">{{ $plan->name }}</h3>
-                                    <p class="text-sm text-gray-600">{{ $plan->description }}</p>
-                                    <div class="flex items-center mt-2 space-x-4">
-                                        <span class="text-lg font-bold text-green-600">{{ $plan->credits }} credits</span>
-                                        @if($plan->bonus_credits > 0)
-                                            <span class="text-sm bg-orange-100 text-orange-800 px-2 py-1 rounded-full">
-                                                +{{ $plan->bonus_credits }}% bonus
-                                            </span>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <div class="text-2xl font-bold text-gray-900">{{ $plan->formatted_price }}</div>
-                                    @if($plan->total_credits > $plan->credits)
-                                        <div class="text-sm text-green-600">{{ $plan->total_credits }} total credits</div>
-                                    @endif
-                                    <div class="text-xs text-gray-500">{{ number_format($plan->value, 1) }} credits/GHS</div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+                <p class="text-gray-700">You get <strong>{{ rtrim(rtrim(number_format(config('services.speso.credits_per_ghs', 10), 2), '0'), '.') }} credits for every GHS 1</strong>. Open the link, choose your amount and pay with mobile money. Credits are added to your balance automatically once the payment completes.</p>
+
+                <div class="mt-6">
+                    <button type="button" id="getLinkBtn" class="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-3.5 font-semibold text-white shadow-lg transition hover:from-green-700 hover:to-emerald-700 disabled:opacity-60 sm:w-auto">
+                        <i class="fas fa-link mr-2"></i><span>Get purchase link</span>
+                    </button>
                 </div>
+
+                <div id="linkBox" class="mt-5 hidden rounded-2xl border border-green-200 bg-green-50 p-4">
+                    <p class="mb-2 text-sm font-semibold text-green-900">Your purchase link</p>
+                    <input id="linkUrl" readonly class="w-full rounded-xl border border-green-200 bg-white px-3 py-2 font-mono text-sm text-gray-800">
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <a id="linkOpen" href="#" target="_blank" rel="noopener" class="inline-flex items-center rounded-xl bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700"><i class="fas fa-external-link-alt mr-2"></i>Open &amp; pay</a>
+                        <button type="button" id="linkCopy" class="inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-gray-700 ring-1 ring-gray-300 hover:bg-gray-50"><i class="fas fa-copy mr-2"></i>Copy link</button>
+                    </div>
+                </div>
+                <p id="linkMsg" class="mt-4 hidden rounded-xl bg-red-50 p-3 text-sm text-red-800"></p>
 
                 <div class="mt-6 p-4 bg-blue-50 rounded-2xl border border-blue-200">
                     <div class="flex items-start">
                         <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
-                        <div>
-                            <h4 class="font-semibold text-blue-900">Payment Methods</h4>
-                            <p class="text-sm text-blue-700 mt-1">We accept Mobile Money (MOMO), Bank Transfer, and Card payments via Paystack.</p>
-                        </div>
+                        <p class="text-sm text-blue-700">Works with MTN MoMo, Telecel Cash and AirtelTigo Money. Refresh this page after paying to see your new balance.</p>
                     </div>
                 </div>
             </div>
@@ -183,98 +186,57 @@
     </div>
 </div>
 
-<!-- Purchase Modal -->
-<div id="purchaseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-    <div class="bg-white rounded-3xl p-8 max-w-md mx-4 w-full">
-        <h3 class="text-xl font-bold text-gray-900 mb-4">Purchase SMS Credits</h3>
-        <div id="selectedPlanDetails" class="mb-6"></div>
-        
-        <form id="purchaseForm">
-            <div class="mb-4">
-                <label class="block text-sm font-semibold text-gray-800 mb-2">Payment Method</label>
-                <select name="payment_method" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500">
-                    <option value="">Select Payment Method</option>
-                    <option value="mobile_money">Mobile Money (MOMO)</option>
-                    <option value="bank">Bank Transfer</option>
-                    <option value="card">Card Payment</option>
-                </select>
-            </div>
-            
-            <div class="flex gap-4">
-                <button type="button" onclick="closePurchaseModal()" 
-                        class="flex-1 px-4 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors">
-                    Cancel
-                </button>
-                <button type="submit" 
-                        class="flex-1 px-4 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-xl hover:from-green-700 hover:to-emerald-700 transition-all">
-                    Purchase Now
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-
 <script>
-let selectedPlanId = null;
-
-function selectPlan(planId) {
-    selectedPlanId = planId;
-    const plan = @json($pricingPlans->keyBy('id'));
-    const selectedPlan = plan[planId];
-    
-    document.getElementById('selectedPlanDetails').innerHTML = `
-        <div class="bg-green-50 rounded-2xl p-4 border border-green-200">
-            <h4 class="font-bold text-green-900">${selectedPlan.name}</h4>
-            <p class="text-sm text-green-700">${selectedPlan.description}</p>
-            <div class="flex justify-between items-center mt-2">
-                <span class="text-lg font-bold text-green-600">${selectedPlan.credits} credits</span>
-                <span class="text-xl font-bold text-gray-900">${selectedPlan.formatted_price}</span>
-            </div>
-            ${selectedPlan.bonus_credits > 0 ? `<p class="text-sm text-orange-600 mt-1">+${selectedPlan.bonus_credits}% bonus (${selectedPlan.total_credits} total credits)</p>` : ''}
-        </div>
-    `;
-    
-    document.getElementById('purchaseModal').classList.remove('hidden');
-    document.getElementById('purchaseModal').classList.add('flex');
-}
-
-function closePurchaseModal() {
-    document.getElementById('purchaseModal').classList.add('hidden');
-    document.getElementById('purchaseModal').classList.remove('flex');
-    selectedPlanId = null;
-}
-
-document.getElementById('purchaseForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    if (!selectedPlanId) {
-        alert('Please select a plan');
-        return;
-    }
-    
-    const formData = new FormData(this);
-    formData.append('pricing_id', selectedPlanId);
-    
-    fetch('{{ route("message.credits.initialize") }}', {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-        },
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status) {
-            // Redirect to Paystack payment page
-            window.location.href = data.data.authorization_url;
-        } else {
-            alert('Payment initialization failed: ' + data.message);
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('An error occurred. Please try again.');
+(function () {
+    const btn = document.getElementById('getLinkBtn');
+    const msg = document.getElementById('linkMsg');
+    const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    btn.addEventListener('click', async () => {
+        btn.disabled = true; msg.classList.add('hidden');
+        try {
+            const r = await fetch('{{ route("message.credits.link") }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' } });
+            const d = await r.json();
+            if (!d.status) { msg.textContent = d.message || 'Could not get the link.'; msg.classList.remove('hidden'); return; }
+            document.getElementById('linkUrl').value = d.url;
+            document.getElementById('linkOpen').href = d.url;
+            document.getElementById('linkBox').classList.remove('hidden');
+        } catch (e) {
+            msg.textContent = 'A network error occurred. Please try again.'; msg.classList.remove('hidden');
+        } finally { btn.disabled = false; }
     });
-});
+    document.getElementById('linkCopy').addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('linkUrl').value).then(() => {
+            this.innerHTML = '<i class="fas fa-check mr-2"></i>Copied'; setTimeout(() => this.innerHTML = '<i class="fas fa-copy mr-2"></i>Copy link', 2000);
+        });
+    });
+})();
+
+@if(auth()->user()->role === 'admin')
+(function () {
+    const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const colors = { approved: 'bg-green-100 text-green-800', pending: 'bg-yellow-100 text-yellow-800', rejected: 'bg-red-100 text-red-800' };
+    async function load() {
+        const d = await (await fetch('{{ route("message.credits.sender-ids") }}', { headers: { Accept: 'application/json' } })).json();
+        const note = document.getElementById('senderNote');
+        if (!d.configured) { note.textContent = 'Speso is not configured. Set SPESO_API_KEY in .env.'; return; }
+        if (d.error) note.textContent = 'Could not reach Speso: ' + d.error;
+        document.getElementById('smsWallet').textContent = d.wallet ? d.wallet.currency + ' ' + Number(d.wallet.balance).toFixed(2) : 'unavailable';
+        document.getElementById('senderList').innerHTML = d.sender_ids.length
+            ? d.sender_ids.map(s => `<span class="rounded-full px-3 py-1 ${colors[s.status] || 'bg-gray-100'}">${esc(s.sender_id)}: ${esc(s.status)}${s.sender_id === d.current ? ' (in use)' : ''}</span>`).join('')
+            : '<span class="text-gray-500">No sender IDs registered yet.</span>';
+    }
+    document.getElementById('senderForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const m = document.getElementById('senderMsg');
+        const r = await fetch('{{ route("message.credits.sender-ids.store") }}', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf, Accept: 'application/json' }, body: new FormData(e.target) });
+        const d = await r.json();
+        m.className = 'mt-3 text-sm ' + (d.status ? 'text-green-700' : 'text-red-700');
+        m.textContent = d.status ? (d.message + ' Set SPESO_SMS_SENDER_ID=' + d.sender_id + ' in .env once it is approved.') : (d.message || Object.values(d.errors || {}).flat()[0] || 'Failed.');
+        if (d.status) { e.target.reset(); load(); }
+    });
+    load();
+})();
+@endif
 </script>
 @endsection

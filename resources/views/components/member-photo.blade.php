@@ -8,4 +8,4 @@
 @endphp
 
 <img src="{{ $src }}" alt="{{ $member->first_name }} {{ $member->last_name }}" loading="lazy"
-    {{ $attributes->merge(['class' => 'object-cover']) }}>
+    {{ $attributes->merge(['class' => 'object-cover object-top']) }}>

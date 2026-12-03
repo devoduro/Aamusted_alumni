@@ -292,7 +292,7 @@
                                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200>
                                 <option value="">Select Faculty</option>
                                 @foreach($faculties as $faculty)
-                                    <option value="{{ $faculty->name }}" data-faculty-id="{{ $faculty->id }}" {{ old('faculty') == $faculty->name ? 'selected' : '' }}>
+                                    <option value="{{ $faculty->name }}" data-faculty-id="{{ $faculty->id }}" data-campus="{{ $faculty->campus }}" {{ old('faculty') == $faculty->name ? 'selected' : '' }}>
                                         {{ $faculty->name }}
                                     </option>
                                 @endforeach
@@ -334,6 +334,20 @@
                             <option value="Mampong" {{ old('campus') == 'Mampong' ? 'selected' : '' }}>Mampong Campus</option>
                         </select>
                         @error('campus')
+                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Hall of Residence <span class="font-normal text-gray-400">(optional)</span></label>
+                        <select name="hall_residence" id="hall-select"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;">
+                            <option value="">Not applicable / not sure</option>
+                            @foreach($halls as $hall)
+                                <option value="{{ $hall }}" {{ old('hall_residence') == $hall ? 'selected' : '' }}>{{ $hall }}</option>
+                            @endforeach
+                        </select>
+                        @error('hall_residence')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
@@ -580,6 +594,10 @@
         
         // Update hidden faculty ID field
         document.getElementById('faculty-id-input').value = facultyId || '';
+        // The faculty decides the campus (Kumasi or Mampong); the member can still change it.
+        const campus = selectedOption.getAttribute('data-campus');
+        const campusSelect = document.querySelector('select[name="campus"]');
+        if (campus && campusSelect) campusSelect.value = campus;
         
         // Clear and disable department and program
         departmentSelect.innerHTML = '<option value="">Loading...</option>';

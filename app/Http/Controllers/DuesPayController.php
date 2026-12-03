@@ -46,7 +46,11 @@ class DuesPayController extends Controller
         try {
             $this->dues->request($invoice->refresh(), $data['momo_number'], $data['network']);
         } catch (Throwable $e) {
-            return redirect($invoice->payUrl())->with('pay_error', 'We could not send the payment prompt. Check the number and network, then try again.');
+            report($e);
+
+            return redirect($invoice->payUrl())->with('pay_error', str_contains($e->getMessage(), 'connect to payment provider')
+                ? 'The mobile money service is not responding right now. Nothing was charged. Please try again in a few minutes.'
+                : 'We could not send the payment prompt. Check the number and network, then try again.');
         }
 
         return redirect($invoice->payUrl());

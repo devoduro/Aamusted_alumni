@@ -76,6 +76,48 @@ class SpesoClient
         return $this->handle($this->client()->get($this->baseUrl . '/collections/' . rawurlencode($reference)));
     }
 
+    /** Find our payment link by the order_id we gave it, or create it (open amount: the payer chooses). Returns the link data incl. pay_url. */
+    public function ensurePaymentLink(string $orderId, string $title, string $description, ?string $redirectUrl = null): array
+    {
+        $found = $this->handle($this->client()->get($this->baseUrl . '/payment-links', ['search' => $orderId, 'per_page' => 100]))['data'] ?? [];
+        foreach ($found as $link) {
+            if (($link['order_id'] ?? null) === $orderId && ($link['status'] ?? 'active') === 'active') {
+                return $link;
+            }
+        }
+
+        $body = array_filter([
+            'title' => $title, 'description' => $description, 'order_id' => $orderId,
+            'redirect_url' => $redirectUrl && str_starts_with($redirectUrl, 'https://') ? $redirectUrl : null,
+        ]);
+
+        return $this->handle($this->client()->post($this->baseUrl . '/payment-links', $body))['data'] ?? [];
+    }
+
+    /** Register a sender name (max 11 chars). Live mode: starts "pending" until Speso approves it. */
+    public function registerSenderId(string $senderId): array
+    {
+        return $this->handle($this->client()->post($this->baseUrl . '/sender-ids', ['sender_id' => $senderId]));
+    }
+
+    /** pending | approved | rejected for one sender ID. */
+    public function senderIdStatus(string $senderId): array
+    {
+        return $this->handle($this->client()->get($this->baseUrl . '/sender-ids/' . rawurlencode($senderId)));
+    }
+
+    /** All sender IDs on the account, optionally filtered by status. */
+    public function senderIds(?string $status = null): array
+    {
+        return $this->handle($this->client()->get($this->baseUrl . '/sender-ids', array_filter(['status' => $status])));
+    }
+
+    /** Main payment wallet and SMS wallet balances (GHS). */
+    public function wallet(): array
+    {
+        return $this->handle($this->client()->get($this->baseUrl . '/wallet'));
+    }
+
     private function client()
     {
         if (! $this->apiKey) {

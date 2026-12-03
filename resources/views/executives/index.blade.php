@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Executives')
-@section('subtitle', 'Meet the USTED Alumni Association Leadership 2025-2027')
+@section('subtitle', 'Meet the USTED Alumni Association leadership')
 
 @section('content')
 <div class="relative min-h-screen" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.03) 0%, rgba(245, 173, 24, 0.03) 100%);">
@@ -12,176 +12,62 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Header -->
-            <div class="text-center mb-16">
-                <div class="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
-                    <i class="fas fa-users-crown text-white text-4xl"></i>
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-2xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
+                    <i class="fas fa-users text-white text-3xl"></i>
                 </div>
-                <h1 class="text-5xl font-bold mb-4" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                    Alumni Executives
-                </h1>
-                <p class="text-gray-600 text-2xl font-semibold mb-2">2025-2027</p>
-                <p class="text-gray-500 text-lg max-w-3xl mx-auto">
-                    Leadership committed to strengthening our alumni network and fostering excellence
-                </p>
+                <h1 class="text-4xl sm:text-5xl font-bold mb-3" style="color: #9E1C60;">Alumni Executives</h1>
+                <p class="text-xl font-semibold mb-2 text-gray-700">{{ $term }} Administration</p>
+                <p class="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">Leadership committed to strengthening our alumni network and fostering excellence.</p>
+                <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-medium text-gray-600 shadow">
+                    <i class="fas fa-user-tie" style="color:#9E1C60"></i>{{ $total }} leaders serving you
+                </div>
             </div>
 
-            <!-- Executives Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                
-                <!-- President -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #9E1C60;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #9E1C60;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">ENGR. PROF. HUMPHREY DANSO</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">PRESIDENT</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #9E1C60;"></i>
-                            <span>+233 24 459 2831</span>
+            @php
+                $avatar = function ($e, $size = 'w-28 h-28', $text = 'text-3xl') {
+                    return $e['photo_url']
+                        ? '<img src="'.e($e['photo_url']).'" alt="'.e($e['name']).'" class="'.$size.' rounded-full object-cover" loading="lazy">'
+                        : '<img src="'.e(asset('images/logos/avatar.png')).'" alt="'.e($e['name']).'" class="'.$size.' rounded-full object-cover" loading="lazy">';
+                };
+            @endphp
+
+            <!-- President (featured) -->
+            @if($president)
+            <div class="mb-10 overflow-hidden rounded-3xl bg-white/95 shadow-2xl ring-1 ring-black/5">
+                <div class="flex flex-col items-center gap-6 p-8 text-center sm:flex-row sm:text-left lg:p-10" style="background: linear-gradient(135deg, rgba(158,28,96,.08), rgba(245,173,24,.12));">
+                    <div class="shrink-0 rounded-full p-1 shadow-xl" style="background: linear-gradient(135deg, #9E1C60, #F5AD18);">
+                        <div class="rounded-full bg-white p-1">{!! $avatar($president, 'w-36 h-36') !!}</div>
+                    </div>
+                    <div class="flex-1">
+                        <span class="inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider text-white" style="background:#9E1C60">{{ $president['position'] }}</span>
+                        <h2 class="mt-3 text-2xl sm:text-3xl font-bold" style="color:#9E1C60">{{ $president['name'] }}</h2>
+                        <div class="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
+                            <a href="tel:{{ $president['tel'] }}" class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-white shadow hover:opacity-90" style="background:#9E1C60"><i class="fas fa-phone"></i>{{ $president['display'] }}</a>
+                            <a href="https://wa.me/{{ $president['wa'] }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-green-500 px-5 py-2.5 font-semibold text-white shadow hover:bg-green-600"><i class="fab fa-whatsapp"></i>WhatsApp</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Vice President -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #F5AD18;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #F5AD18 0%, #9E1C60 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #F5AD18;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">DR. GEORGE ASANTE</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">VICE PRESIDENT</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #F5AD18;"></i>
-                            <span>+233 24 292 7029</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- General Secretary -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #9E1C60;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #9E1C60;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. IMMANUEL-BEST DARKO KYEREMEH</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">GENERAL SECRETARY</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #9E1C60;"></i>
-                            <span>+233 54 918 1874</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Financial Secretary -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #F5AD18;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #F5AD18 0%, #9E1C60 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #F5AD18;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. DERRICK KOFI SARPONG</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">FINANCIAL SECRETARY</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #F5AD18;"></i>
-                            <span>+233 54 610 8160</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Organizing Secretary -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #9E1C60;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #9E1C60;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. EBENEZER KOFI DEBRAH</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">ORGANIZING SECRETARY</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #9E1C60;"></i>
-                            <span>+233 24 581 0804</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Public Relations Officer -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #F5AD18;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #F5AD18 0%, #9E1C60 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #F5AD18;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. DONALD YEBOAH</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">PUBLIC RELATIONS OFFICER</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #F5AD18;"></i>
-                            <span>+233 24 263 7542</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Legal Advisor -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #9E1C60;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #9E1C60;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. AKWASI BOAKYE</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">LEGAL ADVISOR</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #9E1C60;"></i>
-                            <span>+233 24 613 4930</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Co-opted Executive Member (Male) -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #F5AD18;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #F5AD18 0%, #9E1C60 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #F5AD18;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MR. BENJAMIN YEBOAH</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">CO-OPTED EXECUTIVE MEMBER</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #F5AD18;"></i>
-                            <span>+233 54 357 3918</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Co-opted Executive Member (Female) -->
-                <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 border-2 hover:shadow-3xl transition-all duration-300 transform hover:scale-105" style="border-color: #9E1C60;">
-                    <div class="text-center">
-                        <div class="w-32 h-32 rounded-full mx-auto mb-6 shadow-xl" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); padding: 4px;">
-                            <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
-                                <i class="fas fa-user text-6xl" style="color: #9E1C60;"></i>
-                            </div>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2" style="color: #9E1C60;">MISS GLORIA ACHIAA</h3>
-                        <p class="text-lg font-semibold mb-4" style="color: #F5AD18;">CO-OPTED EXECUTIVE MEMBER</p>
-                        <div class="flex items-center justify-center text-gray-600 mb-2">
-                            <i class="fas fa-phone mr-2" style="color: #9E1C60;"></i>
-                            <span>+233 20 590 3002</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
+            @endif
+
+            <!-- Executive officers -->
+            <h2 class="mb-5 flex items-center gap-3 text-xl font-bold text-gray-800"><span class="h-6 w-1.5 rounded" style="background:#F5AD18"></span>Executive Officers</h2>
+            <div class="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($officers as $e)
+                    @include('executives._card', ['e' => $e, 'avatar' => $avatar, 'accent' => $loop->odd ? '#9E1C60' : '#F5AD18'])
+                @endforeach
+            </div>
+
+            <!-- Co-opted -->
+            @if($coopted->isNotEmpty())
+            <h2 class="mb-5 flex items-center gap-3 text-xl font-bold text-gray-800"><span class="h-6 w-1.5 rounded" style="background:#9E1C60"></span>Co-opted Members</h2>
+            <div class="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($coopted as $e)
+                    @include('executives._card', ['e' => $e, 'avatar' => $avatar, 'accent' => $loop->odd ? '#9E1C60' : '#F5AD18'])
+                @endforeach
+            </div>
+            @endif
 
             <!-- Social Media Section -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-12 border border-white/50 text-center">

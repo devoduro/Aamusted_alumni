@@ -38,6 +38,7 @@ abstract class DuesTestCase extends TestCase
             $t->boolean('is_verified')->default(false);
             $t->boolean('receive_sms')->default(true);
             $t->decimal('total_dues_paid', 10, 2)->default(0);
+            $t->decimal('dues_credit', 10, 2)->default(0);
             $t->date('last_dues_payment')->nullable();
             $t->timestamps();
             $t->softDeletes();
@@ -67,6 +68,34 @@ abstract class DuesTestCase extends TestCase
 
         // The real dues migration, so the tests cover the real schema.
         (include base_path('database/migrations/2026_11_30_000001_create_dues_tables.php'))->up();
+        // members.dues_credit is created above (SQLite cannot add columns the same way); the rest comes from the real migration.
+        Schema::table('dues_invoices', fn ($t) => $t->decimal('credit_applied', 10, 2)->default(0));
+        Schema::create('dues_credit_topups', function ($t) {
+            $t->id();
+            $t->unsignedBigInteger('member_id');
+            $t->string('reference', 32)->unique();
+            $t->decimal('amount', 10, 2);
+            $t->string('status')->default('awaiting');
+            $t->string('payment_order_id')->nullable()->unique();
+            $t->string('payment_network', 4)->nullable();
+            $t->string('payment_mobile', 20)->nullable();
+            $t->string('payment_reference')->nullable();
+            $t->timestamp('payment_requested_at')->nullable();
+            $t->timestamp('completed_at')->nullable();
+            $t->unsignedBigInteger('member_payment_id')->nullable();
+            $t->timestamps();
+        });
+        Schema::create('dues_credit_entries', function ($t) {
+            $t->id();
+            $t->unsignedBigInteger('member_id');
+            $t->string('type');
+            $t->decimal('amount', 10, 2);
+            $t->decimal('balance_after', 10, 2);
+            $t->unsignedBigInteger('dues_credit_topup_id')->nullable();
+            $t->unsignedBigInteger('dues_invoice_id')->nullable();
+            $t->string('note')->nullable();
+            $t->timestamps();
+        });
     }
 
     protected function member(array $attrs = []): Member

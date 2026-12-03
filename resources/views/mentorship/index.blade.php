@@ -78,7 +78,7 @@
                                 <div class="flex items-start justify-between">
                                     <div class="flex items-center space-x-4">
                                         @if($mentorship->mentor->photo_path)
-                                            <img src="{{ asset('storage/' . $mentorship->mentor->photo_path) }}" alt="{{ $mentorship->mentor->full_name }}" class="w-12 h-12 rounded-xl object-cover shadow-lg">
+                                            <img src="{{ asset('storage/' . $mentorship->mentor->photo_path) }}" alt="{{ $mentorship->mentor->full_name }}" class="w-12 h-12 rounded-xl object-cover object-top shadow-lg">
                                         @else
                                             <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
                                                 <i class="fas fa-user-tie text-white"></i>
@@ -170,7 +170,7 @@
                                 <div class="flex items-start justify-between">
                                     <div class="flex items-center space-x-4">
                                         @if($mentorship->mentee->photo_path)
-                                            <img src="{{ asset('storage/' . $mentorship->mentee->photo_path) }}" alt="{{ $mentorship->mentee->full_name }}" class="w-12 h-12 rounded-xl object-cover shadow-lg">
+                                            <img src="{{ asset('storage/' . $mentorship->mentee->photo_path) }}" alt="{{ $mentorship->mentee->full_name }}" class="w-12 h-12 rounded-xl object-cover object-top shadow-lg">
                                         @else
                                             <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
                                                 <i class="fas fa-user-graduate text-white"></i>
@@ -267,7 +267,7 @@
                             <div class="p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl border border-yellow-200 hover:shadow-lg transition-all duration-300">
                                 <div class="text-center">
                                     @if($mentor->photo_path)
-                                        <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->full_name }}" class="w-16 h-16 rounded-2xl object-cover shadow-lg mx-auto mb-4">
+                                        <img src="{{ asset('storage/' . $mentor->photo_path) }}" alt="{{ $mentor->full_name }}" class="w-16 h-16 rounded-2xl object-cover object-top shadow-lg mx-auto mb-4">
                                     @else
                                         <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg mx-auto mb-4">
                                             <i class="fas fa-user-tie text-white text-xl"></i>
@@ -304,7 +304,7 @@
                             <div class="p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border border-green-200 hover:shadow-lg transition-all duration-300">
                                 <div class="text-center">
                                     @if($mentee->photo_path)
-                                        <img src="{{ asset('storage/' . $mentee->photo_path) }}" alt="{{ $mentee->full_name }}" class="w-16 h-16 rounded-2xl object-cover shadow-lg mx-auto mb-4">
+                                        <img src="{{ asset('storage/' . $mentee->photo_path) }}" alt="{{ $mentee->full_name }}" class="w-16 h-16 rounded-2xl object-cover object-top shadow-lg mx-auto mb-4">
                                     @else
                                         <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg mx-auto mb-4">
                                             <i class="fas fa-user-graduate text-white text-xl"></i>

@@ -19,6 +19,14 @@
             </a>
         </div>
 
+        @if(!empty($duesLocked))
+            <div class="rounded-2xl bg-white p-12 text-center shadow-lg">
+                <i class="fas fa-lock mb-4 text-6xl" style="color:#9E1C60"></i>
+                <h3 class="mb-2 text-2xl font-bold text-gray-900">Mentors are for members who are up to date with dues</h3>
+                <p class="mx-auto mb-6 max-w-xl text-gray-600">Pay your alumni dues to unlock the mentor directory. You can also pay in advance, and it will be used for your next dues.</p>
+                <a href="{{ route('member.dashboard') }}#donationForm" class="inline-flex items-center rounded-lg px-6 py-3 font-semibold text-white shadow-lg" style="background:#9E1C60"><i class="fas fa-credit-card mr-2"></i>Pay dues</a>
+            </div>
+        @else
         <!-- Search and Filter -->
         <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
             <form method="GET" action="{{ route('member.find-mentors') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -63,7 +71,7 @@
                     <div class="USTED-gradient p-6 text-white">
                         <div class="flex items-center space-x-4">
                             @if($mentor->photo_path)
-                                <img src="{{ asset('storage/' . $mentor->photo_path) }}" class="w-20 h-20 rounded-full border-4 border-white object-cover">
+                                <img src="{{ asset('storage/' . $mentor->photo_path) }}" class="w-20 h-20 rounded-full border-4 border-white object-cover object-top">
                             @else
                                 <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-2xl font-bold border-4 border-white" style="color: #9E1C60;">
                                     {{ substr($mentor->first_name, 0, 1) }}{{ substr($mentor->last_name, 0, 1) }}
@@ -155,6 +163,8 @@
                 </div>
             @endforelse
         </div>
+
+        @endif
 
         <!-- Pagination -->
         @if($mentors->hasPages())

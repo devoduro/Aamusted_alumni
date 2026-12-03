@@ -25,7 +25,7 @@ class DuesService
     /** Issue (or re-use) this period's invoice for every targeted member and send the link. */
     public function sendPlan(DuesPlan $plan): array
     {
-        $stats = ['members' => 0, 'emailed' => 0, 'texted' => 0, 'skipped_paid' => 0, 'no_contact' => 0];
+        $stats = ['members' => 0, 'emailed' => 0, 'texted' => 0, 'skipped_paid' => 0, 'no_contact' => 0, 'paid_from_credit' => 0];
         $label = $plan->periodLabel();
 
         $query = Member::active()->when($plan->audience === 'verified', fn ($q) => $q->verified());
@@ -41,6 +41,12 @@ class DuesService
                     continue;
                 }
                 if ($invoice->status === 'cancelled') {
+                    continue;
+                }
+                // Dues paid in advance are used up first; a fully covered invoice needs no payment link.
+                if ($this->applyCredit($invoice->setRelation('member', $member)->setRelation('plan', $plan))) {
+                    $stats['paid_from_credit']++;
+
                     continue;
                 }
                 $stats['members']++;
@@ -77,7 +83,7 @@ class DuesService
 
         if ($plan->send_sms && filled($member->phone) && $member->receive_sms !== false) {
             $text = "Dear {$member->first_name}, your USTED Alumni {$plan->name} ({$invoice->period_label}) of GHS "
-                . number_format((float) $invoice->amount, 2) . " is due. Pay securely with Mobile Money: " . $invoice->payUrl();
+                . number_format($invoice->payable, 2) . " is due. Pay securely with Mobile Money: " . $invoice->payUrl();
             $r = $this->sms->sendSMS($member->phone, $text);
             $out['sms'] = (bool) ($r['success'] ?? false);
             if (! $out['sms']) {
@@ -100,7 +106,7 @@ class DuesService
         $attempt = $invoice->payment_attempts + 1;
         $orderId = 'DUES-' . $invoice->reference . '-' . $attempt;
 
-        SpesoClient::make()->requestCollection($orderId, $mobile, $network, (float) $invoice->amount, "USTED Alumni dues {$invoice->period_label}");
+        SpesoClient::make()->requestCollection($orderId, $mobile, $network, $invoice->payable, "USTED Alumni dues {$invoice->period_label}");
 
         $invoice->update([
             'status' => 'awaiting', 'payment_order_id' => $orderId, 'payment_attempts' => $attempt,
@@ -139,8 +145,8 @@ class DuesService
         $invoice->refresh();
 
         if ($status === 'completed') {
-            if ($invoice->status !== 'paid' && $amount !== null && bccomp((string) $amount, number_format((float) $invoice->amount, 2, '.', ''), 2) !== 0) {
-                Log::warning('Speso dues amount mismatch; left for manual review', ['invoice' => $invoice->reference, 'expected' => $invoice->amount, 'received' => $amount]);
+            if ($invoice->status !== 'paid' && $amount !== null && bccomp((string) $amount, number_format($invoice->payable, 2, '.', ''), 2) !== 0) {
+                Log::warning('Speso dues amount mismatch; left for manual review', ['invoice' => $invoice->reference, 'expected' => $invoice->payable, 'received' => $amount]);
 
                 return 'mismatch';
             }
@@ -178,7 +184,7 @@ class DuesService
                 'recorded_by' => null,
                 'payment_reference' => 'DUES-' . $row->reference,
                 'payment_type' => 'alumni_dues',
-                'amount' => $row->amount,
+                'amount' => $row->payable,
                 'payment_date' => today(),
                 'payment_method' => 'mobile_money',
                 'receipt_number' => MemberPayment::generateReceiptNumber(),
@@ -202,7 +208,7 @@ class DuesService
                 $m = $invoice->member()->first();
                 if ($m && filled($m->phone)) {
                     $this->sms->sendSMS($m->phone, "Dear {$m->first_name}, we received your alumni dues ({$invoice->period_label}) of GHS "
-                        . number_format((float) $invoice->amount, 2) . ". Receipt {$payment->receipt_number}. Thank you! - USTED Alumni");
+                        . number_format($invoice->payable, 2) . ". Receipt {$payment->receipt_number}. Thank you! - USTED Alumni");
                     $payment->update(['sms_sent' => true, 'sms_sent_at' => now()]);
                 }
             } catch (Throwable $e) {
@@ -211,5 +217,67 @@ class DuesService
         }
 
         return $first;
+    }
+
+    /**
+     * Use the member's dues credit on an invoice. Returns true when the invoice ended up fully paid by credit.
+     * Only invoices still `pending` are touched: one with a prompt in flight already has its cash amount fixed.
+     */
+    public function applyCredit(DuesInvoice $invoice): bool
+    {
+        $result = DB::transaction(function () use ($invoice) {
+            $row = DuesInvoice::lockForUpdate()->find($invoice->id);
+            $member = Member::lockForUpdate()->find($row->member_id);
+            if ($row->status !== 'pending' || (float) $member->dues_credit <= 0 || $row->payable <= 0) {
+                return null;
+            }
+
+            $use = min((float) $member->dues_credit, $row->payable);
+            $balance = round((float) $member->dues_credit - $use, 2);
+            $member->update(['dues_credit' => $balance]);
+            $row->credit_applied = round((float) $row->credit_applied + $use, 2);
+            $full = $row->payable <= 0;
+            if ($full) {
+                $row->status = 'paid';
+                $row->paid_at = now();
+                $row->payment_reference = 'DUES-CREDIT';
+            }
+            $row->save();
+            \App\Models\DuesCreditEntry::create([
+                'member_id' => $member->id, 'type' => 'applied', 'amount' => -$use, 'balance_after' => $balance,
+                'dues_invoice_id' => $row->id, 'note' => "Applied to {$row->period_label}",
+            ]);
+            if ($full) {
+                Member::whereKey($member->id)->update(['total_dues_paid' => DB::raw('COALESCE(total_dues_paid,0) + ' . (float) $row->amount), 'last_dues_payment' => today()]);
+            }
+
+            return ['used' => $use, 'balance' => $balance, 'full' => $full];
+        });
+
+        if (! $result) {
+            return false;
+        }
+        $invoice->refresh();
+
+        try {
+            $m = $invoice->member()->first();
+            if ($m && filled($m->phone) && $m->receive_sms !== false) {
+                $msg = $result['full']
+                    ? "Dear {$m->first_name}, your alumni dues ({$invoice->period_label}) of GHS " . number_format((float) $invoice->amount, 2) . " were paid from your advance dues credit. Remaining credit: GHS " . number_format($result['balance'], 2) . ". Thank you! - USTED Alumni"
+                    : "Dear {$m->first_name}, GHS " . number_format($result['used'], 2) . " of your advance dues credit was applied to your alumni dues ({$invoice->period_label}). Balance to pay: GHS " . number_format($invoice->payable, 2) . ".";
+                $this->sms->sendSMS($m->phone, $msg);
+            }
+        } catch (Throwable $e) {
+            report($e);
+        }
+
+        return $result['full'];
+    }
+
+    /** After a top-up, put the new credit toward the member's open invoices, oldest first. */
+    public function applyCreditToOutstanding(Member $member): void
+    {
+        DuesInvoice::where('member_id', $member->id)->where('status', 'pending')->orderBy('id')->get()
+            ->each(fn (DuesInvoice $i) => $this->applyCredit($i));
     }
 }

@@ -229,7 +229,7 @@
                                             <div class="flex items-center space-x-2">
                                                 <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center overflow-hidden">
                                                     @if($member->photo_path)
-                                                        <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover">
+                                                        <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover object-top">
                                                     @else
                                                         <i class="fas fa-user text-white text-xs"></i>
                                                     @endif
@@ -297,7 +297,7 @@
                                     @foreach($family->members->take(6) as $member)
                                         <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full border-2 border-white flex items-center justify-center overflow-hidden" title="{{ $member->full_name }}">
                                             @if($member->photo_path)
-                                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover">
+                                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover object-top">
                                             @else
                                                 <i class="fas fa-user text-white text-xs"></i>
                                             @endif
@@ -543,7 +543,7 @@ async function loadFamilyMembers(familyId) {
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center overflow-hidden">
                         ${member.photo_path ? 
-                            `<img src="/storage/${member.photo_path}" alt="${member.full_name}" class="w-full h-full object-cover">` :
+                            `<img src="/storage/${member.photo_path}" alt="${member.full_name}" class="w-full h-full object-cover object-top">` :
                             '<i class="fas fa-user text-white text-sm"></i>'
                         }
                     </div>
@@ -595,7 +595,7 @@ function displayAvailableMembers(members) {
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center overflow-hidden">
                     ${member.photo_path ? 
-                        `<img src="/storage/${member.photo_path}" alt="${member.full_name}" class="w-full h-full object-cover">` :
+                        `<img src="/storage/${member.photo_path}" alt="${member.full_name}" class="w-full h-full object-cover object-top">` :
                         '<i class="fas fa-user text-white text-sm"></i>'
                     }
                 </div>

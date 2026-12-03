@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>USTED Alumni Directory - Connect with Fellow Graduates</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Find Alumni | USTED Alumni Association</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -255,14 +256,17 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="/" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Home</a>
-                    <a href="/alumni" class="text-primary-600 font-semibold">Find Alumni</a>
+                    <a href="{{ route('home') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Home</a>
+                    <a href="{{ route('alumni.index') }}" class="text-primary-600 font-semibold">Find Alumni</a>
+                    <a href="{{ route('stories.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Stories</a>
                     <a href="{{ route('executives.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
                         <i class="fas fa-users-crown mr-1"></i>Executives
                     </a>
+@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
                         <i class="fas fa-briefcase mr-1"></i>Jobs
                     </a>
+@endif
                     <a href="{{ route('mentorship.mentors') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
                         <i class="fas fa-user-tie mr-1"></i>Mentors
                     </a>
@@ -274,7 +278,7 @@
                 <div class="flex items-center space-x-4">
                     @if (Route::has('login'))
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="hidden md:flex px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-xl font-semibold hover:from-primary-700 hover:to-primary-800 transition-all duration-200 shadow-lg hover:shadow-xl items-center">
+                            <a href="{{ url('/dashboard') }}" class="hidden md:flex px-6 py-3 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl items-center" style="background-color:#9E1C60" onmouseover="this.style.backgroundColor='#8B1854'" onmouseout="this.style.backgroundColor='#9E1C60'">
                                 <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
                             </a>
                         @else
@@ -304,9 +308,11 @@
                     <a href="{{ route('executives.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
                         <i class="fas fa-users-crown mr-2"></i>Executives
                     </a>
+@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
                         <i class="fas fa-briefcase mr-2"></i>Jobs
                     </a>
+@endif
                     <a href="{{ route('mentorship.mentors') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
                         <i class="fas fa-user-tie mr-2"></i>Network of Mentors
                     </a>
@@ -345,203 +351,6 @@
         });
     </script>
 
-    <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-primary-50 via-white to-secondary-50 py-20 lg:py-32 overflow-hidden" style="box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);">
-        <!-- Background Image with Gradient Overlay -->
-        <div class="absolute inset-0 overflow-hidden">
-            <!-- Graduate Background Image -->
-            <div class="absolute inset-0" style="
-                background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                opacity: 0.25;
-            "></div>
-            
-            <!-- University Campus/Pattern Overlay -->
-            <div class="absolute inset-0" style="
-                background-image: url('{{ asset('images/pgrc-1.jpg') }}');
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                opacity: 0.90;
-                mix-blend-mode: multiply;
-            "></div>
-            
-            <!-- Color Tint Overlay -->
-            <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.75) 0%, rgba(113, 37, 72, 0.82) 50%, rgba(158, 28, 96, 0.75) 100%);"></div>
-            
-            <!-- Decorative Background Elements -->
-            <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-accent-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <div class="inline-flex items-center justify-center mb-6 animate-fade-in">
-                    <span class="px-4 py-2 text-white rounded-full text-sm font-semibold" style="background-color: #9E1C60;">
-                        🎓 The Exclusive Digital Home for USTED Alumni
-                    </span>
-                </div>
-                
-                <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up delay-100" style="color: #febd0aff;">
-                    Welcome to <span class="inline-block px-6 py-2 rounded-2xl text-white animate-gradient" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); background-size: 200% 200%; box-shadow: 0 0 40px rgba(158, 28, 96, 0.6);">USTED Connect</span>
-                </h1>
-                
-                <p class="text-xl lg:text-2xl text-white max-w-4xl mx-auto mb-12 leading-relaxed animate-fade-in-up delay-200">
-                    The exclusive digital home for USTED alumni worldwide. Connect with {{ number_format($stats['public_profiles']) }} verified graduates, grow your career, and make a difference together.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-fade-in-up delay-300">
-                    <a href="/alumni/register" class="group px-8 py-4 text-white rounded-xl font-bold text-lg transition-all duration-200 shadow-xl hover:shadow-2xl transform hover:scale-105" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);" onmouseover="this.style.backgroundColor='#8B1854'" onmouseout="this.style.backgroundColor='#9E1C60'">
-                        Join Our Community
-                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
-                    </a>
-                    <a href="#alumni-directory" class="px-8 py-4 bg-white text-primary-600 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl border-2 border-primary-200">
-                        <i class="fas fa-search mr-2"></i>Explore Connections
-                    </a>
-                </div>
-                
-                <!-- Quick Stats -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-scale-in delay-300">
-                        <div class="text-4xl font-bold text-primary-600 mb-2">{{ number_format($stats['total_alumni']) }}+</div>
-                        <div class="text-sm font-medium text-gray-600">Alumni Members</div>
-                    </div>
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-scale-in delay-400">
-                        <div class="text-4xl font-bold text-accent-600 mb-2">{{ number_format($stats['mentors_available']) }}+</div>
-                        <div class="text-sm font-medium text-gray-600">Active Mentors</div>
-                    </div>
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-scale-in delay-500">
-                        <div class="text-4xl font-bold text-secondary-600 mb-2">{{ number_format($stats['countries_represented']) }}+</div>
-                        <div class="text-sm font-medium text-gray-600">Countries</div>
-                    </div>
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-scale-in delay-600">
-                        <div class="text-4xl font-bold text-primary-600 mb-2">{{ number_format($stats['recent_graduates']) }}+</div>
-                        <div class="text-sm font-medium text-gray-600">Recent Grads</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Why Join Section -->
-    <div id="features" class="py-20 bg-gradient-to-br from-primary-50 via-white to-secondary-50" style="box-shadow: inset 0 0 50px rgba(158, 28, 96, 0.1);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Why Join USTED Connect?</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover the exclusive features that make our alumni network the most valuable professional community</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-users text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Exclusive Network</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Connect with verified USTED alumni across the globe. Build meaningful relationships with fellow graduates who share your values and experiences.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-                
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-briefcase text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Career Growth</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Access exclusive job opportunities, mentorship programs, and professional development resources tailored for USTED alumni.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-                
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-hands-helping text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Give Back</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Mentor current students, support university initiatives, and contribute to the growth of future generations of USTED graduates.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
- 
-    <!-- Testimonials Section -->
-    <div class="py-20 bg-gradient-to-br from-secondary-50 via-white to-primary-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">What Our Alumni Say</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from fellow graduates about their experience with USTED Connect</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                    <div class="flex items-center mb-6">
-                        <div class="w-14 h-14 bg-gradient-to-br from-primary-600 to-primary-700 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                            AK
-                        </div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-gray-900">Akosua Mensah</h4>
-                            <p class="text-sm text-gray-600">Class of 2018</p>
-                        </div>
-                    </div>
-                    <div class="flex mb-4">
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                    </div>
-                    <p class="text-gray-600 italic leading-relaxed">"USTED Connect helped me find a mentor who guided my career transition. The network is invaluable for professional growth."</p>
-                </div>
-                
-                <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                    <div class="flex items-center mb-6">
-                        <div class="w-14 h-14 bg-gradient-to-br from-accent-600 to-accent-700 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                            KO
-                        </div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-gray-900">Kwame Osei</h4>
-                            <p class="text-sm text-gray-600">Class of 2015</p>
-                        </div>
-                    </div>
-                    <div class="flex mb-4">
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                    </div>
-                    <p class="text-gray-600 italic leading-relaxed">"I've reconnected with classmates from 10 years ago and found amazing business opportunities through the platform."</p>
-                </div>
-                
-                <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                    <div class="flex items-center mb-6">
-                        <div class="w-14 h-14 bg-gradient-to-br from-secondary-600 to-secondary-700 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                            EA
-                        </div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-gray-900">Esi Agyeman</h4>
-                            <p class="text-sm text-gray-600">Class of 2020</p>
-                        </div>
-                    </div>
-                    <div class="flex mb-4">
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                        <i class="fas fa-star text-secondary-500"></i>
-                    </div>
-                    <p class="text-gray-600 italic leading-relaxed">"The job board connected me with my dream role. Being part of this community has been transformative for my career."</p>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Alumni Directory Section -->
     <div id="alumni-directory" class="py-20 bg-gradient-to-br from-primary-50 via-gray-50 to-secondary-50">
@@ -570,7 +379,7 @@
                                 <input type="text" 
                                        name="search" 
                                        value="{{ request('search') }}"
-                                       placeholder="Search by name or Student ID..."
+                                       placeholder="Search by name..."
                                        class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500 transition-all duration-200 bg-white text-gray-900 placeholder-gray-400">
                                 <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                             </div>
@@ -644,7 +453,7 @@
                     <div class="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-rotate-1 border border-gray-100 overflow-hidden">
                         <!-- Alumni Photo -->
                         <div class="h-56 relative overflow-hidden bg-gradient-to-br from-primary-400 via-primary-600 to-primary-400">
-                            <x-member-photo :member="$alumnus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                            <x-member-photo :member="$alumnus" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
                             
                             <!-- Graduation Year Badge -->
                             @if($alumnus->graduation_year)
@@ -901,5 +710,6 @@
             observer.observe(el);
         });
     </script>
+
 </body>
 </html>

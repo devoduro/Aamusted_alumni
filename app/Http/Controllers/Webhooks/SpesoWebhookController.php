@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Webhooks;
 
 use App\Http\Controllers\Controller;
 use App\Models\DuesInvoice;
+use App\Services\SmsCreditService;
 use App\Services\DuesService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 /** Speso calls this when a mobile money payment completes or fails. Signed, not session-authenticated. */
 class SpesoWebhookController extends Controller
 {
-    public function __invoke(Request $request, DuesService $dues)
+    public function __invoke(Request $request, DuesService $dues, SmsCreditService $credits, \App\Services\DuesCreditService $duesCredits)
     {
         if (! $this->hasValidSignature($request)) {
             Log::warning('Speso webhook received with an invalid or missing signature');
@@ -25,6 +26,23 @@ class SpesoWebhookController extends Controller
             'status' => ['required', 'string', 'in:processing,completed,failed'],
             'amount' => ['required', 'numeric'],
         ]);
+
+        if (SmsCreditService::isTopupOrder($v['order_id'] ?? null)) {
+            $credits->recordPayment($v['order_id'], $v['speso_reference'], $v['status'], (float) $v['amount']);
+
+            return response()->json(['success' => true]);
+        }
+
+        if (\App\Services\DuesCreditService::isTopupOrder($v['order_id'] ?? null)) {
+            $topup = \App\Models\DuesCreditTopup::where('payment_order_id', $v['order_id'])->first();
+            if (! $topup) {
+                return response()->json(['success' => false, 'message' => 'Order not found'], 404);
+            }
+
+            return $duesCredits->apply($topup, $v['status'], $v['amount'], $v['speso_reference'], $request->input('network')) === 'mismatch'
+                ? response()->json(['success' => false, 'message' => 'Amount mismatch'], 422)
+                : response()->json(['success' => true]);
+        }
 
         $invoice = $v['order_id'] ? DuesInvoice::where('payment_order_id', $v['order_id'])->first() : null;
         if (! $invoice) {

@@ -26,7 +26,7 @@
                         <div class="w-32 h-32 rounded-full overflow-hidden mb-4 shadow-2xl" style="border: 4px solid #F5AD18;">
                             @if(auth()->guard('member')->check())
                                 @if(auth()->guard('member')->user()->photo_path)
-                                    <img src="{{ asset('storage/' . auth()->guard('member')->user()->photo_path) }}" alt="Profile Photo" class="w-full h-full object-cover">
+                                    <img src="{{ asset('storage/' . auth()->guard('member')->user()->photo_path) }}" alt="Profile Photo" class="w-full h-full object-cover object-top">
                                 @else
                                     <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
                                         <i class="fas fa-user text-white text-4xl"></i>

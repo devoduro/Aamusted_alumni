@@ -294,6 +294,11 @@ class MentorshipController extends Controller
      */
     public function find(Request $request)
     {
+        // Mentors are a benefit of paid-up membership: hide them until dues are paid.
+        if (! auth()->guard('member')->user()->hasPaidDues()) {
+            return view('mentorship.find', ['mentors' => new \Illuminate\Pagination\LengthAwarePaginator([], 0, 12), 'duesLocked' => true]);
+        }
+
         $query = Member::where('willing_to_mentor', true)
             ->where('is_active', true)
             ->where('is_verified', true)
@@ -331,6 +336,10 @@ class MentorshipController extends Controller
     public function request(Request $request, Member $mentor)
     {
         $mentee = auth()->guard('member')->user();
+
+        if (! $mentee->hasPaidDues()) {
+            return back()->with('error', 'Please pay your alumni dues to request a mentor.');
+        }
 
         // Check if already has a pending or active mentorship with this mentor
         $existing = Mentorship::where('mentor_id', $mentor->id)

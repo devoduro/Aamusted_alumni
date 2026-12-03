@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Member Portal') - Beulah Family</title>
+    <title>@yield('title', 'Member Portal') - USTED Alumni Association</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // USTED brand: maroon #9E1C60 and gold #F5AD18. The portal's old indigo/purple/pink utilities now resolve to the brand palette.
+        const maroon = {50:'#fdf2f8',100:'#fbe6f1',200:'#f6c9de',300:'#ee9ec1',400:'#d9609a',500:'#b92f78',600:'#9E1C60',700:'#8B1854',800:'#721546',900:'#5c1239'};
+        const gold = {50:'#fffaeb',100:'#fef0c7',200:'#fde08a',300:'#fbcc57',400:'#f8bc34',500:'#F5AD18',600:'#db9410',700:'#b8760c',800:'#945d0f',900:'#7a4c10'};
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'] }, colors: { indigo: maroon, purple: maroon, violet: maroon, pink: gold, primary: maroon } } } };
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
-        .sidebar-transition {
-            transition: all 0.3s ease-in-out;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
+        .sidebar-transition { transition: all 0.3s ease-in-out; }
+        .gradient-bg { background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); }
     </style>
 </head>
-<body class="bg-gray-50">
+<body class="bg-gray-50 font-sans">
     <!-- Mobile menu overlay -->
     <div id="mobile-menu-overlay" class="fixed inset-0 z-40 bg-black bg-opacity-50 hidden lg:hidden"></div>
 
@@ -25,10 +28,8 @@
         <!-- Sidebar Header -->
         <div class="flex items-center justify-between h-16 px-6 gradient-bg">
             <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                    <i class="fas fa-church text-indigo-600"></i>
-                </div>
-                <h1 class="text-white font-bold text-lg">Beulah Family</h1>
+                <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center overflow-hidden"><img src="{{ asset('images/logos/logo.png') }}" alt="USTED" class="w-7 h-7 object-contain"></div>
+                <h1 class="text-white font-bold text-base leading-tight">USTED Alumni</h1>
             </div>
             <button id="close-sidebar" class="text-white lg:hidden">
                 <i class="fas fa-times"></i>
@@ -40,14 +41,14 @@
             <div class="flex items-center space-x-3">
                 <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
                     @if(auth('member')->user()->photo_path)
-                        <img src="{{ asset('storage/' . auth('member')->user()->photo_path) }}" alt="{{ auth('member')->user()->full_name }}" class="w-10 h-10 rounded-full object-cover">
+                        <img src="{{ asset('storage/' . auth('member')->user()->photo_path) }}" alt="{{ auth('member')->user()->full_name }}" class="w-10 h-10 rounded-full object-cover object-top">
                     @else
                         <i class="fas fa-user text-gray-500"></i>
                     @endif
                 </div>
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-medium text-gray-900 truncate">{{ auth('member')->user()->full_name }}</p>
-                    <p class="text-xs text-gray-500 truncate">{{ auth('member')->user()->member_id }}</p>
+                    <p class="text-xs text-gray-500 truncate">{{ auth('member')->user()->student_id ?: auth('member')->user()->member_id }}</p>
                 </div>
             </div>
         </div>
@@ -55,81 +56,40 @@
         <!-- Navigation -->
         <nav class="mt-6 px-3">
             <div class="space-y-1">
-                <!-- Dashboard -->
-                <a href="{{ route('member.dashboard') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.dashboard') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-home mr-3"></i>
-                    Dashboard
+                <a href="{{ route('member.dashboard') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.dashboard') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.dashboard') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-home mr-3 w-5 text-center"></i>Dashboard
+                </a>
+                <a href="{{ route('member.profile') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.profile*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.profile*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-user mr-3 w-5 text-center"></i>My Profile
+                </a>
+                <a href="{{ route('member.find-mentors') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.find-mentors') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.find-mentors') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-user-friends mr-3 w-5 text-center"></i>Find Mentors
+                </a>
+                @if(\App\Models\Member::viewerHasPaidDues())
+                <a href="{{ route('jobs.index') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('jobs.*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('jobs.*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-briefcase mr-3 w-5 text-center"></i>Job Opportunities
+                </a>
+                @endif
+                <a href="{{ route('member.events.index') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.events*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.events*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-calendar-alt mr-3 w-5 text-center"></i>Events
+                </a>
+                <a href="{{ route('member.dashboard') }}#donate-section" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-credit-card mr-3 w-5 text-center"></i>Pay Dues
                 </a>
 
-                <!-- Profile -->
-                <a href="{{ route('member.profile') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.profile*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-user mr-3"></i>
-                    My Profile
-                </a>
-
-                <!-- Donations -->
-                <a href="{{ route('member.donations.create') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.donations*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-hand-holding-heart mr-3"></i>
-                    My Donations
-                </a>
-
-                <!-- Events -->
-                <a href="{{ route('member.events.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.events*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-calendar-alt mr-3"></i>
-                    Events
-                </a>
-
-                <!-- Programs -->
-                <a href="{{ route('programs.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('programs*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-graduation-cap mr-3"></i>
-                    Programs
-                </a>
-
-                <!-- Ministries -->
-                <a href="{{ route('member.ministries.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.ministries*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-users mr-3"></i>
-                    My Ministries
-                </a>
-
-                <!-- Family -->
-                <a href="{{ route('member.family.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.family*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-home mr-3"></i>
-                    My Family
-                </a>
-
-                <!-- Testimonies -->
-                <a href="{{ route('member.testimonies.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.testimonies*') ? 'bg-amber-100 text-amber-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-heart mr-3"></i>
-                    Testimonies
-                </a>
-
-                <!-- Prayer Requests -->
-                <a href="{{ route('member.prayer-requests.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.prayer-requests*') ? 'bg-purple-100 text-purple-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-praying-hands mr-3"></i>
-                    Prayer Line
-                </a>
-
-                <!-- Divider -->
                 <div class="border-t border-gray-200 my-4"></div>
 
-                <!-- Settings -->
-                <a href="{{ route('member.settings.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.settings*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-cog mr-3"></i>
-                    Settings
+                <a href="{{ route('member.settings.index') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.settings*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.settings*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-cog mr-3 w-5 text-center"></i>Settings
+                </a>
+                <a href="{{ route('member.help.index') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.help*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.help*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-question-circle mr-3 w-5 text-center"></i>Help & Support
                 </a>
 
-                <!-- Help -->
-                <a href="{{ route('member.help.index') }}" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg {{ request()->routeIs('member.help*') ? 'bg-indigo-100 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }} transition-colors">
-                    <i class="fas fa-question-circle mr-3"></i>
-                    Help & Support
-                </a>
-
-                <!-- Logout -->
                 <form method="POST" action="{{ route('member.logout') }}" class="mt-4">
                     @csrf
-                    <button type="submit" class="flex items-center w-full px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                        <i class="fas fa-sign-out-alt mr-3"></i>
-                        Logout
+                    <button type="submit" class="flex items-center w-full px-3 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-xl transition-colors">
+                        <i class="fas fa-sign-out-alt mr-3 w-5 text-center"></i>Logout
                     </button>
                 </form>
             </div>
@@ -166,7 +126,7 @@
                         <button id="profile-dropdown-button" class="flex items-center space-x-2 text-gray-700 hover:text-gray-900 p-2 rounded-lg hover:bg-gray-100 transition-colors">
                             <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
                                 @if(auth('member')->user()->photo_path)
-                                    <img src="{{ asset('storage/' . auth('member')->user()->photo_path) }}" alt="{{ auth('member')->user()->full_name }}" class="w-6 h-6 rounded-full object-cover">
+                                    <img src="{{ asset('storage/' . auth('member')->user()->photo_path) }}" alt="{{ auth('member')->user()->full_name }}" class="w-6 h-6 rounded-full object-cover object-top">
                                 @else
                                     <i class="fas fa-user text-gray-500 text-sm"></i>
                                 @endif

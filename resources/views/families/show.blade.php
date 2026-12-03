@@ -55,7 +55,7 @@
                             <span class="text-sm font-medium text-gray-500 w-24">Head:</span>
                             <div class="flex items-center space-x-3">
                                 @if($family->head->photo_path)
-                                    <img src="{{ asset('storage/' . $family->head->photo_path) }}" alt="{{ $family->head->full_name }}" class="w-8 h-8 rounded-full object-cover">
+                                    <img src="{{ asset('storage/' . $family->head->photo_path) }}" alt="{{ $family->head->full_name }}" class="w-8 h-8 rounded-full object-cover object-top">
                                 @else
                                     <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
                                         <i class="fas fa-user text-gray-600 text-xs"></i>
@@ -139,7 +139,7 @@
                             <div class="flex items-center space-x-4 mb-4">
                                 <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center">
                                     @if($member->photo_path)
-                                        <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover">
+                                        <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-full h-full object-cover object-top">
                                     @else
                                         <i class="fas fa-user text-gray-500"></i>
                                     @endif

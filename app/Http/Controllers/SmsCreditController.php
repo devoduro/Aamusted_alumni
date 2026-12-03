@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\SmsCredit;
 use App\Models\SmsCreditTransaction;
-use App\Models\SmsPricing;
-use App\Services\PaystackService;
+use App\Services\SmsCreditService;
+use App\Services\SpesoClient;
+use App\Support\Phone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -14,201 +15,91 @@ use Illuminate\Support\Facades\Log;
 
 class SmsCreditController extends Controller
 {
-    protected $paystackService;
-
-    public function __construct(PaystackService $paystackService)
-    {
-        $this->paystackService = $paystackService;
-    }
-
     /**
      * Display SMS credit dashboard.
      */
     public function index()
     {
         $userCredit = SmsCredit::getOrCreateForUser(Auth::id());
-        $pricingPlans = SmsPricing::active()->ordered()->get();
         $recentTransactions = SmsCreditTransaction::where('user_id', Auth::id())
             ->latest()
             ->limit(10)
             ->get();
 
-        return view('sms.credits.index', compact('userCredit', 'pricingPlans', 'recentTransactions'));
+        return view('sms.credits.index', compact('userCredit', 'recentTransactions'));
     }
 
     /**
-     * Show credit purchase form.
+     * Buying happens from the plans on the index page.
      */
     public function purchase()
     {
-        $pricingPlans = SmsPricing::active()->ordered()->get();
-        return view('sms.credits.purchase', compact('pricingPlans'));
+        return redirect()->route('message.credits.index');
     }
 
     /**
-     * Initialize credit purchase with Paystack.
+     * Get (or create) this user's Speso payment link for buying SMS credits.
      */
-    public function initializePurchase(Request $request)
+    public function link(SmsCreditService $credits)
     {
-        $validator = Validator::make($request->all(), [
-            'pricing_id' => 'required|exists:sms_pricing,id',
-            'payment_method' => 'required|in:card,bank,mobile_money'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Invalid request data.',
-                'errors' => $validator->errors()
-            ], 422);
+        if (! SpesoClient::configured()) {
+            return response()->json(['status' => false, 'message' => 'Online payment is not set up yet (SPESO_API_KEY).'], 503);
         }
-
         try {
-            DB::beginTransaction();
+            $link = $credits->link(Auth::id(), route('message.credits.index'));
+        } catch (\Throwable $e) {
+            Log::error('SMS credit payment link failed: ' . $e->getMessage());
 
-            $pricing = SmsPricing::findOrFail($request->pricing_id);
-            $user = Auth::user();
-            $reference = 'SMS_' . time() . '_' . $user->id;
-
-            // Create pending transaction
-            $transaction = SmsCreditTransaction::create([
-                'user_id' => $user->id,
-                'type' => 'purchase',
-                'credits' => $pricing->total_credits,
-                'amount' => $pricing->price,
-                'description' => "Purchase of {$pricing->credits} SMS credits ({$pricing->name})",
-                'paystack_reference' => $reference,
-                'status' => 'pending',
-                'metadata' => [
-                    'pricing_plan' => $pricing->toArray(),
-                    'payment_method' => $request->payment_method
-                ]
-            ]);
-
-            // Initialize Paystack payment
-            $paymentData = [
-                'email' => $user->email,
-                'amount' => $pricing->price,
-                'reference' => $reference,
-                'callback_url' => route('sms.credits.verify'),
-                'metadata' => [
-                    'user_id' => $user->id,
-                    'transaction_id' => $transaction->id,
-                    'credits' => $pricing->total_credits,
-                    'pricing_plan' => $pricing->name
-                ]
-            ];
-
-            $response = $this->paystackService->initializeTransaction($paymentData);
-
-            if ($response['status']) {
-                DB::commit();
-                return response()->json([
-                    'status' => true,
-                    'message' => 'Payment initialized successfully',
-                    'data' => [
-                        'authorization_url' => $response['data']['authorization_url'],
-                        'access_code' => $response['data']['access_code'],
-                        'reference' => $reference
-                    ]
-                ]);
-            } else {
-                DB::rollBack();
-                return response()->json([
-                    'status' => false,
-                    'message' => 'Failed to initialize payment: ' . $response['message']
-                ], 400);
-            }
-
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('SMS Credit purchase initialization failed: ' . $e->getMessage());
-            
-            return response()->json([
-                'status' => false,
-                'message' => 'An error occurred while processing your request. Please try again.'
-            ], 500);
+            return response()->json(['status' => false, 'message' => 'Could not get the purchase link: ' . $e->getMessage()], 502);
         }
+        if (empty($link['pay_url'])) {
+            return response()->json(['status' => false, 'message' => 'Speso did not return a payment link.'], 502);
+        }
+
+        return response()->json(['status' => true, 'url' => $link['pay_url'], 'rate' => (float) config('services.speso.credits_per_ghs', 10)]);
     }
 
     /**
-     * Verify Paystack payment and credit account.
+     * Old links.
      */
-    public function verifyPurchase(Request $request)
+    public function verify(Request $request)
     {
-        $reference = $request->query('reference');
-        
-        if (!$reference) {
-            return redirect()->route('sms.credits.index')->with('error', 'Invalid payment reference.');
-        }
+        return redirect()->route('message.credits.index');
+    }
 
+    /**
+     * Admin: Speso sender IDs and SMS wallet balance (JSON for the panel on the credits page).
+     */
+    public function senderIds()
+    {
+        $out = ['configured' => SpesoClient::configured(), 'current' => config('services.speso_sms.sender_id'), 'sender_ids' => [], 'wallet' => null, 'error' => null];
+        if (! $out['configured']) {
+            return response()->json($out);
+        }
         try {
-            // Find transaction by reference
-            $transaction = SmsCreditTransaction::where('paystack_reference', $reference)->first();
-            
-            if (!$transaction) {
-                return redirect()->route('sms.credits.index')->with('error', 'Transaction not found.');
-            }
-
-            // Verify transaction with Paystack
-            $verification = $this->paystackService->verifyTransaction($reference);
-
-            if ($verification['status'] && $verification['data']['status'] === 'success') {
-                DB::beginTransaction();
-
-                // Update transaction
-                $transaction->update([
-                    'status' => 'completed',
-                    'paystack_transaction_id' => $verification['data']['id'],
-                    'metadata' => array_merge($transaction->metadata ?? [], [
-                        'paystack_response' => $verification['data']
-                    ])
-                ]);
-
-                // Credit user account
-                $userCredit = SmsCredit::getOrCreateForUser($transaction->user_id);
-                $userCredit->addCredits(
-                    $transaction->credits,
-                    "SMS credits purchased - {$transaction->description}"
-                );
-
-                DB::commit();
-
-                return redirect()->route('sms.credits.success', $transaction)
-                               ->with('success', 'Payment successful! Your SMS credits have been added.');
-
-            } else {
-                // Payment failed
-                $transaction->update([
-                    'status' => 'failed',
-                    'metadata' => array_merge($transaction->metadata ?? [], [
-                        'paystack_response' => $verification
-                    ])
-                ]);
-
-                return redirect()->route('sms.credits.index')
-                               ->with('error', 'Payment verification failed. Please try again.');
-            }
-
-        } catch (\Exception $e) {
-            Log::error('SMS Credit payment verification failed: ' . $e->getMessage());
-            
-            return redirect()->route('sms.credits.index')
-                           ->with('error', 'An error occurred while verifying your payment.');
+            $client = SpesoClient::make();
+            $out['sender_ids'] = $client->senderIds()['data'] ?? [];
+            $out['wallet'] = $client->wallet()['data']['sms_wallet'] ?? null;
+        } catch (\Throwable $e) {
+            $out['error'] = $e->getMessage();
         }
+
+        return response()->json($out);
     }
 
     /**
-     * Show purchase success page.
+     * Admin: submit a new sender ID to Speso for approval.
      */
-    public function success(SmsCreditTransaction $transaction)
+    public function registerSenderId(Request $request)
     {
-        if ($transaction->user_id !== Auth::id() || $transaction->status !== 'completed') {
-            return redirect()->route('sms.credits.index')->with('error', 'Invalid transaction.');
+        $data = $request->validate(['sender_id' => ['required', 'string', 'max:11', 'regex:/^[A-Za-z0-9 ._-]+$/']]);
+        try {
+            $r = SpesoClient::make()->registerSenderId(trim($data['sender_id']));
+        } catch (\Throwable $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 422);
         }
 
-        $userCredit = SmsCredit::getOrCreateForUser(Auth::id());
-        return view('sms.credits.success', compact('transaction', 'userCredit'));
+        return response()->json(['status' => true, 'message' => $r['message'] ?? 'Submitted.', 'sender_id' => $r['sender_id'] ?? $data['sender_id'], 'state' => $r['status'] ?? 'pending']);
     }
 
     /**

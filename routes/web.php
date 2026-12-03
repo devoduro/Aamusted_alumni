@@ -40,9 +40,10 @@ Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logou
 
 
 // Public Routes (accessible to everyone)
-Route::get('/', function () {
-    return redirect()->route('alumni.index');
-});
+Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::post('/membership-status', [\App\Http\Controllers\HomeController::class, 'membershipStatus'])->middleware('throttle:10,1')->name('membership.status');
+Route::get('/stories', [\App\Http\Controllers\HomeController::class, 'stories'])->name('stories.index');
+Route::get('/stories/{story}', [\App\Http\Controllers\HomeController::class, 'story'])->name('stories.show');
 
 // Executives Routes
 Route::get('/executives', [App\Http\Controllers\ExecutiveController::class, 'index'])->name('executives.index');
@@ -111,8 +112,8 @@ Route::prefix('halls')->name('halls.')->middleware(['auth', 'admin'])->group(fun
 // Job Board Routes
 Route::prefix('jobs')->name('jobs.')->group(function () {
     // Public job listings
-    Route::get('/', [App\Http\Controllers\JobBoardController::class, 'index'])->name('index');
-    Route::get('/{job}', [App\Http\Controllers\JobBoardController::class, 'show'])->name('show');
+    Route::get('/', [App\Http\Controllers\JobBoardController::class, 'index'])->middleware('dues.paid:jobs')->name('index');
+    Route::get('/{job}', [App\Http\Controllers\JobBoardController::class, 'show'])->middleware('dues.paid:jobs')->name('show');
     
     // Authenticated user routes
     Route::middleware(['auth'])->group(function () {
@@ -123,7 +124,7 @@ Route::prefix('jobs')->name('jobs.')->group(function () {
         Route::delete('/{job}', [App\Http\Controllers\JobBoardController::class, 'destroy'])->name('destroy');
         
         // Job applications
-        Route::post('/{job}/apply', [App\Http\Controllers\JobBoardController::class, 'apply'])->name('apply');
+        Route::post('/{job}/apply', [App\Http\Controllers\JobBoardController::class, 'apply'])->middleware('dues.paid:jobs')->name('apply');
         Route::get('/my/applications', [App\Http\Controllers\JobBoardController::class, 'myApplications'])->name('my-applications');
         Route::get('/my/postings', [App\Http\Controllers\JobBoardController::class, 'myPostings'])->name('my-postings');
         
@@ -230,10 +231,12 @@ Route::prefix('sms/templates')->middleware(['auth'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('/message-credits', [App\Http\Controllers\SmsCreditController::class, 'index'])->name('message.credits.index');
     Route::get('/message-credits/purchase', [App\Http\Controllers\SmsCreditController::class, 'purchase'])->name('message.credits.purchase');
-    Route::post('/message-credits/initialize', [App\Http\Controllers\SmsCreditController::class, 'initialize'])->name('message.credits.initialize');
+    Route::post('/message-credits/link', [App\Http\Controllers\SmsCreditController::class, 'link'])->middleware('throttle:10,1')->name('message.credits.link');
     Route::get('/message-credits/verify', [App\Http\Controllers\SmsCreditController::class, 'verify'])->name('message.credits.verify');
     Route::get('/message-credits/transactions', [App\Http\Controllers\SmsCreditController::class, 'transactions'])->name('message.credits.transactions');
     Route::get('/message-credits/balance', [App\Http\Controllers\SmsCreditController::class, 'balance'])->name('message.credits.balance');
+    Route::get('/message-credits/sender-ids', [App\Http\Controllers\SmsCreditController::class, 'senderIds'])->middleware(['admin'])->name('message.credits.sender-ids');
+    Route::post('/message-credits/sender-ids', [App\Http\Controllers\SmsCreditController::class, 'registerSenderId'])->middleware(['admin', 'throttle:10,1'])->name('message.credits.sender-ids.store');
     Route::post('/message-credits/add-credits', [App\Http\Controllers\SmsCreditController::class, 'addCredits'])->middleware(['admin'])->name('message.credits.add');
 });
 
@@ -349,6 +352,8 @@ Route::prefix('member')->name('member.')->group(function () {
         Route::get('/profile', [App\Http\Controllers\MemberAuthController::class, 'profile'])->name('profile');
         Route::put('/profile', [App\Http\Controllers\MemberAuthController::class, 'updateProfile'])->name('profile.update');
         Route::post('/password/change', [App\Http\Controllers\MemberAuthController::class, 'changePassword'])->name('password.change');
+        Route::post('/dues/topup', [App\Http\Controllers\MemberDuesController::class, 'topup'])->middleware('throttle:6,1')->name('dues.topup');
+        Route::get('/dues/topup/{reference}', [App\Http\Controllers\MemberDuesController::class, 'status'])->middleware('throttle:60,1')->name('dues.topup.status');
         Route::post('/enable-mentoring', [App\Http\Controllers\MemberAuthController::class, 'enableMentoring'])->name('enable-mentoring');
         
         // Mentorship routes
@@ -663,8 +668,8 @@ Route::middleware(['auth:web,member', 'member.first.login'])->group(function () 
 // Job Board Routes
 Route::prefix('jobs')->name('jobs.')->group(function () {
     // Public job listings
-    Route::get('/', [App\Http\Controllers\JobController::class, 'index'])->name('index');
-    Route::get('/{job}', [App\Http\Controllers\JobController::class, 'show'])->name('show');
+    Route::get('/', [App\Http\Controllers\JobController::class, 'index'])->middleware('dues.paid:jobs')->name('index');
+    Route::get('/{job}', [App\Http\Controllers\JobController::class, 'show'])->middleware('dues.paid:jobs')->name('show');
 });
 
 // Job Management Routes (Authenticated)
@@ -675,7 +680,7 @@ Route::middleware(['auth:web,member', 'member.first.login'])->group(function () 
     Route::put('/jobs/{job}', [App\Http\Controllers\JobController::class, 'update'])->name('jobs.update');
     Route::delete('/jobs/{job}', [App\Http\Controllers\JobController::class, 'destroy'])->name('jobs.destroy');
     Route::post('/jobs/{job}/toggle-status', [App\Http\Controllers\JobController::class, 'toggleStatus'])->name('jobs.toggle-status');
-    Route::post('/jobs/{job}/apply', [App\Http\Controllers\JobController::class, 'apply'])->name('jobs.apply');
+    Route::post('/jobs/{job}/apply', [App\Http\Controllers\JobController::class, 'apply'])->middleware('dues.paid:jobs')->name('jobs.apply');
     Route::get('/my-job-applications', [App\Http\Controllers\JobController::class, 'myApplications'])->name('jobs.my-applications');
     Route::get('/my-posted-jobs', [App\Http\Controllers\JobController::class, 'myJobs'])->name('jobs.my-jobs');
 });
@@ -765,3 +770,10 @@ Route::middleware(['auth', 'admin', 'throttle:6,1'])->group(function () {
 
 // Yearly report + performance indicators (admin only)
 Route::get('/admin/reports/yearly', [\App\Http\Controllers\Admin\YearlyReportController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.reports.yearly');
+
+// Website content (home page tiles and stories), admin only
+Route::middleware(['auth', 'admin'])->prefix('admin/website')->name('admin.')->group(function () {
+    Route::resource('stories', \App\Http\Controllers\Admin\StoryController::class)->except('show');
+    Route::resource('slides', \App\Http\Controllers\Admin\HomeSlideController::class)->except('show');
+    Route::resource('tiles', \App\Http\Controllers\Admin\HomeTileController::class)->except('show');
+});

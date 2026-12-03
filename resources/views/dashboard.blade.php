@@ -406,7 +406,7 @@
                 <div class="p-6">
                     @if(isset($pendingVerifications) && $pendingVerifications->count() > 0)
                         <div class="space-y-4">
-                            @foreach($pendingVerifications->take(3) as $alumni)
+                            @foreach($pendingVerifications as $alumni)
                                 <div class="flex items-start space-x-4 p-4 rounded-xl hover:bg-secondary-50 transition-colors border border-transparent hover:border-secondary-200">
                                     <div class="flex-shrink-0">
                                         <div class="w-12 h-12 bg-gradient-to-br from-secondary-500 to-secondary-700 rounded-xl flex items-center justify-center">
@@ -423,16 +423,19 @@
                                         </div>
                                     </div>
                                     <div class="flex space-x-2">
-                                        <button class="px-3 py-1 bg-accent-100 text-accent-700 text-xs font-medium rounded-lg hover:bg-accent-200 transition-colors">
-                                            Verify
-                                        </button>
-                                        <button class="px-3 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-lg hover:bg-red-200 transition-colors">
-                                            Reject
-                                        </button>
+                                        <a href="{{ route('members.show', $alumni) }}" class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-medium rounded-lg hover:bg-gray-200 transition-colors">Review</a>
+                                        <form action="{{ route('alumni.verify', $alumni) }}" method="POST" onsubmit="return confirm('Verify {{ addslashes($alumni->first_name) }} {{ addslashes($alumni->last_name) }} as a member?');">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="px-3 py-1 bg-green-600 text-white text-xs font-semibold rounded-lg hover:bg-green-700 transition-colors"><i class="fas fa-check mr-1"></i>Verify</button>
+                                        </form>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+                        @if(($alumniStats['pending_verification'] ?? 0) > $pendingVerifications->count())
+                            <a href="{{ route('members.index', ['verification' => 'pending']) }}" class="mt-4 block text-center text-sm font-semibold hover:underline" style="color:#9E1C60">View all {{ $alumniStats['pending_verification'] }} pending &rarr;</a>
+                        @endif
                     @else
                         <div class="text-center py-8">
                             <div class="w-16 h-16 bg-gradient-to-br from-accent-100 to-accent-200 rounded-full flex items-center justify-center mx-auto mb-4">

@@ -5,6 +5,27 @@
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        @php
+            $missing = collect([
+                'phone number' => blank(\App\Support\Phone::clean((string) $member->phone)),
+                'email address' => blank($member->email),
+            ])->filter()->keys();
+        @endphp
+        @if($missing->isNotEmpty())
+            <div class="mb-6 flex flex-col gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between" role="alert">
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-exclamation-triangle mt-1 text-amber-500"></i>
+                    <div>
+                        <p class="font-semibold text-gray-900">Add your {{ $missing->join(' and ') }}</p>
+                        <p class="text-sm text-gray-700">Without it we can't send you dues payment links, receipts or password-reset messages.</p>
+                    </div>
+                </div>
+                <a href="{{ route('member.profile') }}" class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 font-semibold text-white shadow hover:bg-amber-600">
+                    <i class="fas fa-user-edit mr-2"></i>Update now
+                </a>
+            </div>
+        @endif
+
         <!-- Enhanced Welcome Header with Glassmorphism -->
         <div class="relative bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700 rounded-2xl shadow-2xl mb-8 overflow-hidden">
             <!-- Animated Background Elements -->
@@ -20,7 +41,7 @@
                         <div class="relative">
                             <div class="w-20 h-20 bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-6 shadow-lg border border-white border-opacity-20">
                                 @if($member->photo_path)
-                                    <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->first_name }}" class="w-16 h-16 rounded-xl object-cover">
+                                    <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->first_name }}" class="w-16 h-16 rounded-xl object-cover object-top">
                                 @else
                                     <i class="fas fa-user text-white text-2xl"></i>
                                 @endif
@@ -49,6 +70,8 @@
                 </div>
             </div>
         </div>
+
+        @include('partials.member-dues', ['member' => $member])
 
         <!-- Enhanced Quick Stats with Modern Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -563,7 +586,7 @@
                                     <div class="flex items-start space-x-3">
                                         <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
                                             @if($testimony->member->photo_path)
-                                                <img src="{{ asset('storage/' . $testimony->member->photo_path) }}" alt="{{ $testimony->member->full_name }}" class="w-full h-full object-cover rounded-full">
+                                                <img src="{{ asset('storage/' . $testimony->member->photo_path) }}" alt="{{ $testimony->member->full_name }}" class="w-full h-full object-cover object-top rounded-full">
                                             @else
                                                 <i class="fas fa-user text-white text-sm"></i>
                                             @endif

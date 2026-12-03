@@ -143,13 +143,21 @@ class MemberAuthController extends Controller
     {
         $member = Auth::guard('member')->user();
 
+        // Phone numbers are stored the way Speso wants them (0241234567) so SMS, pay links and SMS password reset all work.
+        foreach (['phone', 'whatsapp_phone', 'emergency_contact_phone'] as $f) {
+            if ($request->filled($f)) {
+                $request->merge([$f => \App\Support\Phone::clean($request->input($f))]);
+            }
+        }
+        $mobile = ['nullable', 'regex:/^0\d{9}$/'];
+
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'middle_name' => 'nullable|string|max:255',
-            'email' => 'required|email|unique:members,email,' . $member->id,
-            'phone' => 'nullable|string|max:20',
-            'whatsapp_phone' => 'nullable|string|max:20',
+            'email' => 'required|email|max:255|unique:members,email,' . $member->id,
+            'phone' => $mobile,
+            'whatsapp_phone' => $mobile,
             'address' => 'nullable|string',
             'city' => 'nullable|string|max:255',
             'state' => 'nullable|string|max:255',
@@ -157,10 +165,37 @@ class MemberAuthController extends Controller
             'occupation' => 'nullable|string|max:255',
             'employer' => 'nullable|string|max:255',
             'emergency_contact_name' => 'nullable|string|max:255',
-            'emergency_contact_phone' => 'nullable|string|max:20',
-            'receive_newsletter' => 'boolean',
-            'receive_sms' => 'boolean',
+            'emergency_contact_phone' => $mobile,
+            'current_password' => 'nullable|string',
+        ], [
+            'phone.regex' => 'Enter a 10-digit mobile number, e.g. 0241234567.',
+            'whatsapp_phone.regex' => 'Enter a 10-digit mobile number, e.g. 0241234567.',
+            'emergency_contact_phone.regex' => 'Enter a 10-digit mobile number, e.g. 0241234567.',
         ]);
+
+        // One number, one member: SMS password reset refuses numbers shared by two accounts.
+        if (! empty($validated['phone'])) {
+            $p = $validated['phone'];
+            $taken = Member::where('id', '!=', $member->id)
+                ->whereRaw("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone,' ',''),'+',''),'-',''),'(',''),')','') IN (?,?,?)", [$p, '233' . substr($p, 1), substr($p, 1)])
+                ->exists();
+            if ($taken) {
+                return back()->withInput()->withErrors(['phone' => 'This phone number is already registered to another member. Contact the alumni office if it is yours.']);
+            }
+        }
+
+        // Email and phone receive password-reset links and pay links, so changing them needs the current password.
+        $cleanPhone = fn ($v) => \App\Support\Phone::clean((string) $v);
+        $contactChanged = strcasecmp((string) $member->email, $validated['email']) !== 0
+            || $cleanPhone($member->phone) !== $cleanPhone($validated['phone'] ?? null);
+        if ($contactChanged && ! \Illuminate\Support\Facades\Hash::check((string) ($validated['current_password'] ?? ''), (string) $member->password)) {
+            return back()->withInput()->withErrors(['current_password' => 'Enter your current password to change your email or phone number.']);
+        }
+        unset($validated['current_password']);
+
+        // Unticked checkboxes are not sent at all, so read them explicitly or a member could never opt out.
+        $validated['receive_newsletter'] = $request->boolean('receive_newsletter');
+        $validated['receive_sms'] = $request->boolean('receive_sms');
 
         $member->update($validated);
 

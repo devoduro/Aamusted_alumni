@@ -85,7 +85,7 @@
                     <div class="absolute -bottom-16 left-8">
                         <div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);">
                             @if($alumni->photo_path)
-                                <img src="{{ asset('storage/' . $alumni->photo_path) }}" alt="{{ $alumni->first_name }}" class="w-full h-full object-cover">
+                                <img src="{{ asset('storage/' . $alumni->photo_path) }}" alt="{{ $alumni->first_name }}" class="w-full h-full object-cover object-top">
                             @else
                                 <div class="w-full h-full flex items-center justify-center">
                                     <span class="text-white text-4xl font-bold">{{ substr($alumni->first_name, 0, 1) }}{{ substr($alumni->last_name, 0, 1) }}</span>
@@ -215,7 +215,7 @@
                                     </div>
                                     <div>
                                         <p class="text-sm text-gray-600">Student ID</p>
-                                        <p class="text-lg font-semibold text-gray-900">{{ $alumni->student_id }}</p>
+                                        <p class="text-lg font-semibold text-gray-900">{{ (auth()->guard('member')->id() === $alumni->id || auth()->guard('web')->check()) ? $alumni->student_id : $alumni->masked_student_id }}</p>
                                     </div>
                                 </div>
                             @endif
@@ -313,7 +313,7 @@
                                     <div class="flex items-center p-4 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors">
                                         <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4" style="background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);">
                                             @if($batchMate->photo_path)
-                                                <img src="{{ asset('storage/' . $batchMate->photo_path) }}" alt="{{ $batchMate->first_name }}" class="w-12 h-12 rounded-full object-cover">
+                                                <img src="{{ asset('storage/' . $batchMate->photo_path) }}" alt="{{ $batchMate->first_name }}" class="w-12 h-12 rounded-full object-cover object-top">
                                             @else
                                                 <span class="text-white font-semibold text-sm">{{ substr($batchMate->first_name, 0, 1) }}{{ substr($batchMate->last_name, 0, 1) }}</span>
                                             @endif

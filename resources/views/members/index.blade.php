@@ -91,11 +91,11 @@
                                 <!-- Header with Photo -->
                                 <div class="flex items-center p-4 bg-gradient-to-r from-yellow-50 to-orange-50">
                                     <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-yellow-300" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
-                                        <x-member-photo :member="$pending" class="w-full h-full object-cover" />
+                                        <x-member-photo :member="$pending" class="w-full h-full object-cover object-top" />
                                     </div>
                                     <div class="flex-1">
                                         <h3 class="font-bold text-gray-900 text-lg">{{ $pending->first_name }} {{ $pending->middle_name }} {{ $pending->last_name }}</h3>
-                                        <p class="text-sm text-gray-600">{{ $pending->student_id }}</p>
+                                        <p class="text-sm text-gray-600">{{ $pending->display_student_id }}</p>
                                         @if($pending->index_on_register === false)<span class="mt-1 inline-block rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700" title="Self-registered with an index number that was not on the register">Index not on register</span>@endif
                                     </div>
                                 </div>
@@ -309,7 +309,7 @@
                 <div class="group bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-rotate-1 border border-white/50 overflow-hidden">
                     <!-- Alumni Photo -->
                     <div class="h-56 relative overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);">
-                        <x-member-photo :member="$member" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                        <x-member-photo :member="$member" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
                         
                         <!-- Graduation Year Badge -->
                         @if($member->graduation_year)
@@ -451,7 +451,7 @@
                     <div class="flex flex-col md:flex-row">
                         <!-- Photo Section -->
                         <div class="md:w-48 h-48 md:h-auto relative overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);">
-                            <x-member-photo :member="$member" class="w-full h-full object-cover" />
+                            <x-member-photo :member="$member" class="w-full h-full object-cover object-top" />
                             
                             @if($member->is_verified)
                                 <div class="absolute top-3 right-3">
@@ -496,7 +496,7 @@
                                 @if($member->student_id)
                                     <div class="flex items-center text-sm">
                                         <i class="fas fa-id-card text-primary-500 mr-2"></i>
-                                        <span class="text-gray-600">{{ $member->student_id }}</span>
+                                        <span class="text-gray-600">{{ $member->display_student_id }}</span>
                                     </div>
                                 @endif
                                 @if($member->email)

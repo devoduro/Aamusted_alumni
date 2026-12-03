@@ -3,81 +3,37 @@
 @section('title', 'My Profile')
 
 @section('content')
-<!-- Enhanced Background with Gradient -->
-<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 relative overflow-hidden">
-    <!-- Animated Background Elements -->
-    <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full opacity-10 animate-pulse"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-pink-400 to-rose-500 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full opacity-5 animate-pulse" style="animation-delay: 4s"></div>
-    </div>
-
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <!-- Enhanced Profile Header -->
-        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 mb-12 overflow-hidden">
-            <div class="bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 p-8">
-                <div class="flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-8">
-                    <div class="relative group">
-                        <div class="w-32 h-32 bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center shadow-2xl ring-4 ring-white/30">
-                            @if($member->photo_path)
-                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->full_name }}" class="w-28 h-28 rounded-2xl object-cover">
-                            @else
-                                <i class="fas fa-user text-white text-4xl"></i>
-                            @endif
+<div class="min-h-screen bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Profile header -->
+        <div class="bg-white rounded-3xl shadow-xl border border-gray-100 mb-10 overflow-hidden">
+            <div class="relative p-8" style="background:linear-gradient(135deg,#9E1C60 0%,#7d1650 55%,#F5AD18 140%)">
+                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                    <div class="relative">
+                        <div class="w-32 h-32 rounded-full ring-4 ring-white/40 shadow-2xl overflow-hidden bg-white">
+                            <x-member-photo :member="$member" class="w-full h-full object-cover object-top" />
                         </div>
-                        <button class="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center text-white hover:from-yellow-500 hover:to-orange-600 transition-all duration-300 shadow-xl group-hover:scale-110">
-                            <i class="fas fa-camera text-lg"></i>
-                        </button>
-                        <div class="absolute -top-3 -left-3 w-8 h-8 bg-green-400 rounded-full animate-bounce"></div>
+                        <span class="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full text-white shadow-lg" style="background:#F5AD18" title="Change your photo in Profile settings"><i class="fas fa-camera text-sm"></i></span>
                     </div>
                     <div class="flex-1 text-center md:text-left">
-                        <h1 class="text-4xl font-bold text-white mb-2">{{ $member->full_name }}</h1>
-                        <p class="text-white/90 text-xl mb-4">{{ $member->membership_type }} Member</p>
-                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
-                            <span class="inline-flex items-center px-4 py-2 rounded-2xl text-sm font-semibold bg-white/20 backdrop-blur-sm text-white border border-white/30">
-                                <i class="fas fa-check-circle mr-2 text-green-300"></i>{{ ucfirst($member->membership_status) }}
+                        <p class="text-xs font-bold uppercase tracking-widest text-white/70">USTED Alumni Association</p>
+                        <h1 class="mt-1 text-3xl md:text-4xl font-extrabold text-white">{{ $member->full_name }}</h1>
+                        <p class="mt-1 text-white/90 font-medium">{{ $member->program ?: 'Alumnus' }}@if($member->graduation_year) &middot; Class of {{ $member->graduation_year }}@endif</p>
+                        <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <span class="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/30">
+                                @if($member->is_verified)<i class="fas fa-check-circle mr-2" style="color:#F5AD18"></i>Verified member @else<i class="fas fa-clock mr-2" style="color:#F5AD18"></i>Pending verification @endif
                             </span>
-                            <span class="inline-flex items-center px-4 py-2 rounded-2xl text-sm font-medium bg-white/10 backdrop-blur-sm text-white/90">
-                                <i class="fas fa-id-card mr-2 text-blue-300"></i>{{ $member->member_id }}
-                            </span>
-                            <span class="inline-flex items-center px-4 py-2 rounded-2xl text-sm font-medium bg-white/10 backdrop-blur-sm text-white/90">
-                                <i class="fas fa-map-marker-alt mr-2 text-red-300"></i>{{ $member->chapter }}
-                            </span>
+                            @if($member->student_id)<span class="inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90"><i class="fas fa-id-card mr-2"></i>{{ $member->student_id }}</span>@endif
+                            @if($member->faculty)<span class="inline-flex items-center rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90"><i class="fas fa-university mr-2"></i>{{ \Illuminate\Support\Str::limit($member->faculty, 40) }}</span>@endif
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="bg-white/50 backdrop-blur-sm p-6">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                    <div class="group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition-transform duration-200">
-                            <i class="fas fa-heart text-white text-2xl"></i>
-                        </div>
-                        <div class="text-2xl font-bold text-gray-900">₵{{ number_format($member->total_donations ?? 0, 0) }}</div>
-                        <div class="text-sm text-gray-600">Total Donations</div>
-                    </div>
-                    <div class="group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition-transform duration-200">
-                            <i class="fas fa-calendar-check text-white text-2xl"></i>
-                        </div>
-                        <div class="text-2xl font-bold text-gray-900">{{ $member->eventAttendances->count() ?? 0 }}</div>
-                        <div class="text-sm text-gray-600">Events Attended</div>
-                    </div>
-                    <div class="group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition-transform duration-200">
-                            <i class="fas fa-users text-white text-2xl"></i>
-                        </div>
-                        <div class="text-2xl font-bold text-gray-900">{{ $member->activeMinistries->count() ?? 0 }}</div>
-                        <div class="text-sm text-gray-600">Active Ministries</div>
-                    </div>
-                    <div class="group">
-                        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg group-hover:scale-110 transition-transform duration-200">
-                            <i class="fas fa-clock text-white text-2xl"></i>
-                        </div>
-                        <div class="text-2xl font-bold text-gray-900">{{ $member->membership_date ? $member->membership_date->diffInYears(now()) : 0 }}</div>
-                        <div class="text-sm text-gray-600">Years Member</div>
-                    </div>
-                </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-gray-100 text-center">
+                <div class="p-6"><div class="text-2xl font-extrabold" style="color:#9E1C60">{{ $member->graduation_year ?: '—' }}</div><div class="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Graduation year</div></div>
+                <div class="p-6"><div class="text-2xl font-extrabold" style="color:#9E1C60">GH₵{{ number_format((float) $member->total_dues_paid, 0) }}</div><div class="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Dues paid</div></div>
+                <div class="p-6"><div class="text-2xl font-extrabold" style="color:#F5AD18">GH₵{{ number_format((float) $member->dues_credit, 2) }}</div><div class="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Dues credit</div></div>
+                <div class="p-6"><div class="text-2xl font-extrabold" style="color:#9E1C60">{{ $member->created_at ? (int) $member->created_at->diffInYears(now()) : 0 }}</div><div class="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500">Years a member</div></div>
             </div>
         </div>
 
@@ -190,12 +146,13 @@
                                         <i class="fas fa-phone text-green-500 mr-2"></i>Phone Number
                                     </label>
                                     <div class="relative">
-                                        <input type="tel" id="phone" name="phone" value="{{ old('phone', $member->phone) }}"
+                                        <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="0241234567" value="{{ old('phone', $member->phone) }}"
                                                class="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-green-500/20 focus:border-green-500 bg-gradient-to-r from-gray-50 to-white shadow-inner transition-all duration-300">
                                         <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
                                             <i class="fas fa-mobile-alt text-green-400"></i>
                                         </div>
                                     </div>
+                                    @error('phone')<p class="text-red-500 text-sm mt-2">{{ $message }}</p>@enderror
                                 </div>
 
                                 <!-- WhatsApp Phone -->
@@ -352,6 +309,14 @@
                     </div>
 
                     <!-- Communication Preferences Section -->
+                    <div class="rounded-2xl border-2 border-amber-200 bg-amber-50 p-5">
+                        <label for="current_password_contact" class="mb-2 block text-sm font-semibold text-gray-800"><i class="fas fa-shield-alt mr-2 text-amber-600"></i>Current password <span class="font-normal text-gray-600">(only needed if you change your email or phone number)</span></label>
+                        <input type="password" id="current_password_contact" name="current_password" autocomplete="current-password"
+                               class="w-full rounded-2xl border-2 border-amber-200 bg-white px-4 py-3 focus:border-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-500/20">
+                        @error('current_password')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
+                        <p class="mt-2 text-xs text-gray-600">Your email and phone receive password-reset links and dues payment links, so we confirm it is you before they change.</p>
+                    </div>
+
                     <div>
                         <h3 class="text-lg font-semibold text-gray-900 mb-6 flex items-center">
                             <i class="fas fa-bell text-yellow-600 mr-3"></i>Communication Preferences
@@ -488,126 +453,37 @@
                 </form>
             </div>
 
-            <!-- Enhanced Member Stats Card -->
-            <div class="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-3xl shadow-xl border-2 border-purple-100 overflow-hidden">
-                <div class="bg-gradient-to-r from-purple-600 to-pink-600 p-6">
-                    <h3 class="text-xl font-bold text-white flex items-center">
-                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-chart-bar text-white"></i>
-                        </div>
-                        Member Stats
-                    </h3>
-                    <p class="text-purple-100 mt-2">Your membership journey at a glance</p>
+            <!-- Membership card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+                <div class="p-6" style="background:linear-gradient(135deg,#9E1C60,#7d1650)">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fas fa-id-badge mr-3" style="color:#F5AD18"></i>My Membership</h3>
                 </div>
-                <div class="p-8">
-                    <div class="space-y-6">
-                        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-4 border-2 border-blue-100">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                                        <i class="fas fa-calendar-alt text-white"></i>
-                                    </div>
-                                    <div class="ml-3">
-                                        <div class="text-sm font-semibold text-gray-700">Member Since</div>
-                                        <div class="text-xs text-gray-500">Joined the family</div>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <div class="font-bold text-blue-700">{{ $member->created_at->format('M Y') }}</div>
-                                    <div class="text-xs text-blue-500">{{ $member->created_at->diffForHumans() }}</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-4 border-2 border-green-100">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
-                                        <i class="fas fa-check-circle text-white"></i>
-                                    </div>
-                                    <div class="ml-3">
-                                        <div class="text-sm font-semibold text-gray-700">Status</div>
-                                        <div class="text-xs text-gray-500">Current membership</div>
-                                    </div>
-                                </div>
-                                <div class="px-4 py-2 bg-green-500 text-white rounded-full text-sm font-bold shadow-lg">
-                                    {{ ucfirst($member->status ?? 'Active') }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-2xl p-4 border-2 border-orange-100">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
-                                        <i class="fas fa-map-marker-alt text-white"></i>
-                                    </div>
-                                    <div class="ml-3">
-                                        <div class="text-sm font-semibold text-gray-700">Chapter</div>
-                                        <div class="text-xs text-gray-500">Your local chapter</div>
-                                    </div>
-                                </div>
-                                <div class="px-4 py-2 bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg">
-                                    {{ $member->chapter ?? 'N/A' }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="p-6 space-y-4 text-sm">
+                    <div class="flex items-center justify-between"><span class="text-gray-500">Member since</span><span class="font-bold text-gray-900">{{ $member->created_at->format('M Y') }}</span></div>
+                    <div class="flex items-center justify-between"><span class="text-gray-500">Status</span>
+                        <span class="rounded-full px-3 py-1 text-xs font-bold {{ $member->is_verified ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">{{ $member->is_verified ? 'Verified' : 'Pending verification' }}</span></div>
+                    @if($member->department)<div class="flex items-center justify-between gap-4"><span class="text-gray-500">Department</span><span class="text-right font-semibold text-gray-900">{{ \Illuminate\Support\Str::limit($member->department, 34) }}</span></div>@endif
+                    @if($member->campus)<div class="flex items-center justify-between"><span class="text-gray-500">Campus</span><span class="font-semibold text-gray-900">{{ $member->campus }}</span></div>@endif
                 </div>
             </div>
 
-            <!-- Enhanced Quick Links Card -->
-            <div class="bg-gradient-to-br from-white via-green-50 to-blue-50 rounded-3xl shadow-xl border-2 border-green-100 overflow-hidden">
-                <div class="bg-gradient-to-r from-green-600 to-blue-600 p-6">
-                    <h3 class="text-xl font-bold text-white flex items-center">
-                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3">
-                            <i class="fas fa-link text-white"></i>
-                        </div>
-                        Quick Links
-                    </h3>
-                    <p class="text-green-100 mt-2">Navigate to your favorite sections</p>
+            <!-- Quick links -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+                <div class="p-6" style="background:linear-gradient(135deg,#F5AD18,#db9410)">
+                    <h3 class="text-lg font-bold text-white flex items-center"><i class="fas fa-link mr-3"></i>Quick Links</h3>
                 </div>
-                <div class="p-8">
-                    <div class="space-y-4">
-                        <a href="{{ route('member.donations.index') }}" class="group flex items-center p-4 rounded-2xl bg-gradient-to-r from-red-50 to-pink-50 border-2 border-red-100 hover:border-red-300 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                            <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-200">
-                                <i class="fas fa-heart text-white"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="font-semibold text-gray-900">My Donations</div>
-                                <div class="text-sm text-gray-600">View donation history</div>
-                            </div>
-                            <i class="fas fa-arrow-right text-red-500 group-hover:translate-x-1 transition-transform duration-200"></i>
+                <div class="p-4 space-y-2">
+                    @foreach([
+                        [route('member.dashboard').'#donate-section', 'fa-credit-card', 'Pay dues', 'Now or in advance'],
+                        [route('member.find-mentors'), 'fa-user-friends', 'Find mentors', 'Connect with fellow alumni'],
+                        [route('member.events.index'), 'fa-calendar-alt', 'Events', 'Programmes and gatherings'],
+                    ] as [$href, $icon, $title, $sub])
+                        <a href="{{ $href }}" class="group flex items-center rounded-2xl p-3 transition hover:bg-gray-50">
+                            <span class="mr-4 flex h-11 w-11 items-center justify-center rounded-full text-white" style="background:#9E1C60"><i class="fas {{ $icon }}"></i></span>
+                            <span class="flex-1"><span class="block font-semibold text-gray-900">{{ $title }}</span><span class="block text-xs text-gray-500">{{ $sub }}</span></span>
+                            <i class="fas fa-arrow-right text-gray-300 transition group-hover:translate-x-1" style="color:#9E1C60"></i>
                         </a>
-                        <a href="{{ route('member.events.index') }}" class="group flex items-center p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-100 hover:border-blue-300 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-200">
-                                <i class="fas fa-calendar text-white"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="font-semibold text-gray-900">My Events</div>
-                                <div class="text-sm text-gray-600">Manage event registrations</div>
-                            </div>
-                            <i class="fas fa-arrow-right text-blue-500 group-hover:translate-x-1 transition-transform duration-200"></i>
-                        </a>
-                        <a href="{{ route('member.ministries.index') }}" class="group flex items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-100 hover:border-green-300 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-200">
-                                <i class="fas fa-hands-helping text-white"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="font-semibold text-gray-900">My Ministries</div>
-                                <div class="text-sm text-gray-600">View ministry involvement</div>
-                            </div>
-                            <i class="fas fa-arrow-right text-green-500 group-hover:translate-x-1 transition-transform duration-200"></i>
-                        </a>
-                        <a href="{{ route('member.family.index') }}" class="group flex items-center p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-100 hover:border-purple-300 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-200">
-                                <i class="fas fa-users text-white"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="font-semibold text-gray-900">Family Members</div>
-                                <div class="text-sm text-gray-600">Manage family connections</div>
-                            </div>
-                            <i class="fas fa-arrow-right text-purple-500 group-hover:translate-x-1 transition-transform duration-200"></i>
-                        </a>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>

@@ -64,7 +64,7 @@
                 <div class="flex items-center space-x-4">
                     <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
                         @if($testimony->member->photo_path)
-                            <img src="{{ asset('storage/' . $testimony->member->photo_path) }}" alt="{{ $testimony->member->full_name }}" class="w-full h-full object-cover rounded-2xl">
+                            <img src="{{ asset('storage/' . $testimony->member->photo_path) }}" alt="{{ $testimony->member->full_name }}" class="w-full h-full object-cover object-top rounded-2xl">
                         @else
                             <i class="fas fa-user text-white text-xl"></i>
                         @endif
@@ -138,7 +138,7 @@
                             <div class="flex items-center space-x-3 mb-4">
                                 <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center">
                                     @if($related->member->photo_path)
-                                        <img src="{{ asset('storage/' . $related->member->photo_path) }}" alt="{{ $related->member->full_name }}" class="w-full h-full object-cover rounded-full">
+                                        <img src="{{ asset('storage/' . $related->member->photo_path) }}" alt="{{ $related->member->full_name }}" class="w-full h-full object-cover object-top rounded-full">
                                     @else
                                         <i class="fas fa-user text-white text-sm"></i>
                                     @endif

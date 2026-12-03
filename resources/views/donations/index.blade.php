@@ -149,7 +149,7 @@
                                 <div class="flex items-center">
                                     <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
                                         @if($donation->member && $donation->member->photo_path)
-                                            <img src="{{ asset('storage/' . $donation->member->photo_path) }}" alt="{{ $donation->member->full_name }}" class="w-full h-full object-cover rounded-full">
+                                            <img src="{{ asset('storage/' . $donation->member->photo_path) }}" alt="{{ $donation->member->full_name }}" class="w-full h-full object-cover object-top rounded-full">
                                         @else
                                             <i class="fas fa-user text-white text-sm"></i>
                                         @endif

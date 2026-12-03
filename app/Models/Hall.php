@@ -125,4 +125,16 @@ class Hall extends Model
             }
         });
     }
+
+    /**
+     * Hall names for dropdowns: the managed Halls list plus any name already saved on a member
+     * (so older records and a member's current hall never disappear from the list).
+     */
+    public static function options(?string $current = null)
+    {
+        return static::where('is_active', true)->pluck('name')
+            ->merge(Member::whereNotNull('hall_residence')->where('hall_residence', '!=', '')->distinct()->pluck('hall_residence'))
+            ->when($current, fn ($c) => $c->push($current))
+            ->unique()->sort()->values();
+    }
 }

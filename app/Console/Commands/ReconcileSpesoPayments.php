@@ -28,6 +28,16 @@ class ReconcileSpesoPayments extends Command
                 }
             });
 
+        \App\Models\DuesCreditTopup::where('status', 'awaiting')->where('payment_requested_at', '<=', now()->subMinute())->orderBy('id')->limit((int) $this->option('limit'))->get()
+            ->each(function ($t) use ($timeout, &$stats) {
+                $state = app(\App\Services\DuesCreditService::class)->verify($t);
+                $state === 'completed' && $stats['paid']++;
+                if ($state === 'awaiting' && $t->fresh()->payment_requested_at->lte(now()->subMinutes($timeout))) {
+                    $t->update(['status' => 'failed']);
+                    $stats['reset']++;
+                }
+            });
+
         $this->info(collect($stats)->map(fn ($n, $k) => "{$k}: {$n}")->implode(', '));
 
         return self::SUCCESS;
