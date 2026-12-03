@@ -1,7 +1,7 @@
-# AAMUSTED Alumni - API Configuration Guide
+# USTED Alumni - API Configuration Guide
 
 ## Overview
-Comprehensive guide for configuring and managing SMS (MNotify) and Payment (Paystack) APIs in the AAMUSTED Alumni Management System.
+Comprehensive guide for configuring and managing SMS (MNotify) and Payment (Paystack) APIs in the USTED Alumni Management System.
 
 ---
 
@@ -54,7 +54,7 @@ http://127.0.0.1:8000/admin/api-config
 
 3. **Register Sender ID:**
    - Go to: Sender IDs
-   - Register "AAMUSTED" or your preferred sender ID
+   - Register "USTED" or your preferred sender ID
    - Wait for approval (usually 24-48 hours)
 
 ### **Step 2: Configure in System**
@@ -66,7 +66,7 @@ http://127.0.0.1:8000/admin/api-config
 
 2. **Enter Credentials:**
    - **API Key:** Your MNotify API key
-   - **Sender ID:** AAMUSTED (or approved sender ID)
+   - **Sender ID:** USTED (or approved sender ID)
 
 3. **Save Configuration**
 
@@ -204,12 +204,12 @@ Always store API credentials in `.env` file:
 ```env
 # SMS Configuration (MNotify)
 MNOTIFY_API_KEY=your_api_key_here
-MNOTIFY_SENDER_ID=AAMUSTED
+MNOTIFY_SENDER_ID=USTED
 
 # Payment Configuration (Paystack)
 PAYSTACK_PUBLIC_KEY=pk_test_xxxxxxxxxxxxx
 PAYSTACK_SECRET_KEY=sk_test_xxxxxxxxxxxxx
-PAYSTACK_MERCHANT_EMAIL=finance@aamusted.edu.gh
+PAYSTACK_MERCHANT_EMAIL=finance@USTED.edu.gh
 ```
 
 ### **Never:**
@@ -239,7 +239,7 @@ PAYSTACK_MERCHANT_EMAIL=finance@aamusted.edu.gh
 
 2. **Send Test SMS:**
    ```bash
-   curl "https://sms.pastechsolutions.com/smsapi?key=YOUR_KEY&to=233241234567&msg=Test&sender_id=AAMUSTED"
+   curl "https://sms.pastechsolutions.com/smsapi?key=YOUR_KEY&to=233241234567&msg=Test&sender_id=USTED"
    ```
 
 ### **Payment Testing:**
@@ -419,7 +419,7 @@ Location: `/storage/logs/laravel.log`
 - **Slack:** paystack-community.slack.com
 
 ### **System Support:**
-- **Email:** support@aamusted.edu.gh
+- **Email:** support@USTED.edu.gh
 - **Documentation:** `/docs`
 
 ---

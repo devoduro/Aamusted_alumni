@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
             MentorshipSeeder::class,
         ]);
 
-        $this->command->info('🎓 AAMUSTED Alumni Database Seeded Successfully!');
+        $this->command->info('🎓 USTED Alumni Database Seeded Successfully!');
         $this->command->info('📊 Database contains:');
         $this->command->info('   • 100+ Alumni profiles with Ghanaian names');
         $this->command->info('   • 4 Faculties with academic programs');
@@ -41,10 +41,10 @@ class DatabaseSeeder extends Seeder
         $this->command->info('   • Admin users for system management');
         $this->command->info('');
         $this->command->info('🔑 Default Admin Credentials:');
-        $this->command->info('   Email: admin@aamusted.edu.gh');
+        $this->command->info('   Email: admin@USTED.edu.gh');
         $this->command->info('   Password: admin123');
         $this->command->info('');
-        $this->command->info('   Email: registrar@aamusted.edu.gh');
+        $this->command->info('   Email: registrar@USTED.edu.gh');
         $this->command->info('   Password: registrar123');
         $this->command->info('');
         $this->command->info('🌐 Access the system at: http://127.0.0.1:8000');

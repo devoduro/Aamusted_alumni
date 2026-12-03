@@ -1,4 +1,4 @@
-# AAMUSTED Alumni Brand Colors Guide
+# USTED Alumni Brand Colors Guide
 
 ## Official Brand Colors
 
@@ -177,7 +177,7 @@
 
 ## Brand Consistency Checklist
 
-✅ All layout files updated with AAMUSTED colors
+✅ All layout files updated with USTED colors
 ✅ Tailwind config includes all color scales
 ✅ Custom CSS gradients use brand colors
 ✅ Dashboard uses consistent color themes
@@ -229,5 +229,5 @@
 ---
 
 **Last Updated:** November 11, 2025
-**System:** AAMUSTED Alumni Management System
+**System:** USTED Alumni Management System
 **Version:** 2.0

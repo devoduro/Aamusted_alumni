@@ -1,6 +1,6 @@
 @extends('components.public-layout')
 
-@section('title', 'Make a Donation - AAMUSTED Alumni')
+@section('title', 'Make a Donation - USTED Alumni')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 py-12">
@@ -19,7 +19,7 @@
                 </div>
                 <h1 class="text-4xl font-bold mb-4" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Make a Contribution</h1>
                 <p class="text-gray-600 text-lg max-w-3xl mx-auto mb-6">
-                    Your generous contribution helps support AAMUSTED alumni initiatives, scholarships, and community development programs.
+                    Your generous contribution helps support USTED alumni initiatives, scholarships, and community development programs.
                 </p>
                 <div class="flex items-center justify-center space-x-8">
                     <div class="flex items-center text-sm text-slate-500">
@@ -170,7 +170,7 @@
                 <div class="mb-6">
                     <label class="block text-sm font-semibold text-gray-700 mb-3">
                         <i class="fas fa-user-check mr-2 text-primary-500"></i>
-                        Are you an AAMUSTED Alumni Member? *
+                        Are you an USTED Alumni Member? *
                     </label>
                     <div class="grid grid-cols-2 gap-4">
                         <label class="flex items-center p-4 bg-primary-50 rounded-xl border-2 border-primary-200 cursor-pointer hover:bg-primary-100 transition-colors">
@@ -324,7 +324,7 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-    /* Custom Select2 styling for AAMUSTED brand */
+    /* Custom Select2 styling for USTED brand */
     .select2-container--default .select2-selection--single {
         border: 2px solid #d1d5db !important;
         border-radius: 0.75rem !important;

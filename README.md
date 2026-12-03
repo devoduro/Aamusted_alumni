@@ -1,7 +1,7 @@
-# AAMUSTED Alumni Database System
-**AAMUSTED Alumni Association Management Platform**
+# USTED Alumni Database System
+**USTED Alumni Association Management Platform**
 
-A comprehensive alumni management system designed specifically for AAMUSTED (Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development) Old Students Association with full Student ID integration.
+A comprehensive alumni management system designed specifically for USTED (Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development) Old Students Association with full Student ID integration.
 
 ## 🎓 Core Features
 
@@ -9,7 +9,7 @@ A comprehensive alumni management system designed specifically for AAMUSTED (Ake
 - **Student ID Integration**: Registration requires unique Student ID (Index Number/Matriculation Number)
 - **Comprehensive Profiles**: Full Name, Student ID, Graduation Year, Course/Department, Hall/Hostel/Residence
 - **Professional Information**: Current Occupation, Employer, Contact Details, Social Media handles
-- **Admin Verification**: Cross-verification against official AAMUSTED records
+- **Admin Verification**: Cross-verification against official USTED records
 
 ### Alumni Directory & Networking
 - **Advanced Search**: Filter by Name, Student ID, Program, Year, Department, Occupation, Location
@@ -56,8 +56,8 @@ A comprehensive alumni management system designed specifically for AAMUSTED (Ake
 - Link achievements to Student ID for authenticity verification
 - Success story publication system
 
-### AAMUSTED Integration
-- Sync with official AAMUSTED student database
+### USTED Integration
+- Sync with official USTED student database
 - Student ID cross-verification to prevent fake entries
 - Official record validation
 
@@ -83,8 +83,8 @@ A comprehensive alumni management system designed specifically for AAMUSTED (Ake
 7. Start server: `php artisan serve`
 
 ## 🔐 Default Admin Access
-- Email: admin@aamusted-alumni.org
+- Email: admin@USTED-alumni.org
 - Password: admin123 (Change immediately after first login)
 
 ## 📞 Support
-For technical support or feature requests, contact the AAMUSTED Old Students Association IT Committee.
+For technical support or feature requests, contact the USTED Old Students Association IT Committee.

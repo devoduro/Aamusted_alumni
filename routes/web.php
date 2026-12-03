@@ -5,7 +5,8 @@ Route::get('/add-member', [\App\Http\Controllers\MemberController::class, 'creat
 Route::post('/add-member', [\App\Http\Controllers\MemberController::class, 'store'])->middleware(['auth', 'admin'])->name('members.store');
 Route::get('/members/{member}/edit', [\App\Http\Controllers\MemberController::class, 'edit'])->middleware(['auth', 'admin'])->name('members.edit');
 Route::put('/members/{member}', [\App\Http\Controllers\MemberController::class, 'update'])->middleware(['auth', 'admin'])->name('members.update');
-Route::get('/members/{member}', [\App\Http\Controllers\MemberController::class, 'show'])->name('members.show');
+Route::get('/members/{member}', [\App\Http\Controllers\MemberController::class, 'show'])->middleware('auth:web,member')->name('members.show');
+Route::get('/members/{member}/statement', [\App\Http\Controllers\MemberController::class, 'statement'])->middleware('auth:web,member')->name('members.statement');
 
 
 use App\Http\Controllers\DashboardController;
@@ -28,9 +29,9 @@ Route::middleware('guest')->group(function () {
     
     // Password Reset
     Route::get('password/reset', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
-    Route::post('password/email', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+    Route::post('password/email', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetLinkEmail'])->middleware('throttle:5,1')->name('password.email');
     Route::get('password/reset/{token}', [\App\Http\Controllers\Auth\ResetPasswordController::class, 'showResetForm'])->name('password.reset');
-    Route::post('password/reset', [\App\Http\Controllers\Auth\ResetPasswordController::class, 'reset'])->name('password.reset.update');
+    Route::post('password/reset', [\App\Http\Controllers\Auth\ResetPasswordController::class, 'reset'])->middleware('throttle:10,1')->name('password.reset.update');
 });
 
 Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
@@ -52,6 +53,7 @@ Route::prefix('alumni')->name('alumni.')->group(function () {
     Route::get('/', [App\Http\Controllers\AlumniController::class, 'index'])->name('index');
     Route::get('/register', [App\Http\Controllers\AlumniController::class, 'create'])->name('register');
     Route::post('/register', [App\Http\Controllers\AlumniController::class, 'store'])->name('store');
+    Route::get('/check-index', [App\Http\Controllers\AlumniController::class, 'checkIndex'])->middleware('throttle:20,1')->name('check-index');
     Route::get('/batch/{year}', [App\Http\Controllers\AlumniController::class, 'batchLookup'])->name('batch');
     
     // Bulk import routes (admin only)
@@ -138,13 +140,12 @@ Route::prefix('jobs')->name('jobs.')->group(function () {
 });
 
 // Analytics Dashboard Routes
+// The old analytics screens never had their views built (and queried columns that do not exist), so they
+// 500ed once the permission check passed. Everything now lands on the yearly report + KPIs page.
 Route::prefix('analytics')->name('analytics.')->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/', [App\Http\Controllers\AnalyticsController::class, 'index'])->name('index');
-    Route::get('/demographics', [App\Http\Controllers\AnalyticsController::class, 'demographics'])->name('demographics');
-    Route::get('/financial', [App\Http\Controllers\AnalyticsController::class, 'financial'])->name('financial');
-    Route::get('/careers', [App\Http\Controllers\AnalyticsController::class, 'careers'])->name('careers');
-    Route::get('/engagement', [App\Http\Controllers\AnalyticsController::class, 'engagement'])->name('engagement');
-    Route::get('/export', [App\Http\Controllers\AnalyticsController::class, 'export'])->name('export');
+    foreach (['index' => '/', 'demographics' => '/demographics', 'financial' => '/financial', 'careers' => '/careers', 'engagement' => '/engagement', 'export' => '/export'] as $name => $uri) {
+        Route::get($uri, fn () => redirect()->route('admin.reports.yearly'))->name($name);
+    }
 });
 
 // Member First Login Routes (no middleware - must be accessible after login)
@@ -161,24 +162,7 @@ Route::middleware(['auth:web,member', 'member.first.login'])->group(function () 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/leadership', [\App\Http\Controllers\ExecutiveController::class, 'leadership'])->name('dashboard.leadership');
     
-    // Debug route to check user role (remove this after debugging)
-    Route::get('/debug-user', function() {
-        $user = auth()->user();
-        return response()->json([
-            'user_id' => $user->id,
-            'email' => $user->email,
-            'role' => $user->role,
-            'role_constant' => \App\Models\User::ROLE_ADMIN,
-            'is_admin_exact' => $user->role === \App\Models\User::ROLE_ADMIN,
-            'is_admin_string' => $user->role === 'admin',
-            'role_comparison' => [
-                'role_value' => $user->role,
-                'role_type' => gettype($user->role),
-                'constant_value' => \App\Models\User::ROLE_ADMIN,
-                'constant_type' => gettype(\App\Models\User::ROLE_ADMIN),
-            ]
-        ]);
-    })->name('debug.user');
+
 });
 
 // Admin-only Routes
@@ -193,12 +177,14 @@ Route::post('/donations/initialize', [\App\Http\Controllers\DonationController::
 Route::get('/donations/verify', [\App\Http\Controllers\DonationController::class, 'verify'])->name('donations.verify');
 Route::get('/donations/success/{donation}', [\App\Http\Controllers\DonationController::class, 'success'])->name('donations.success');
 
-// Admin Donation routes (require authentication)
-Route::get('/donations', [\App\Http\Controllers\DonationController::class, 'index'])->name('donations.index');
-Route::get('/donations/create', [\App\Http\Controllers\DonationController::class, 'create'])->name('donations.create');
-Route::get('/donations/stats', [\App\Http\Controllers\DonationController::class, 'stats'])->name('donations.stats');
-Route::get('/donations/export', [\App\Http\Controllers\DonationController::class, 'export'])->name('donations.export');
-Route::get('/donations/top-donors', [\App\Http\Controllers\DonationController::class, 'topDonors'])->name('donations.top-donors');
+// Admin Donation routes
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/donations', [\App\Http\Controllers\DonationController::class, 'index'])->name('donations.index');
+    Route::get('/donations/create', [\App\Http\Controllers\DonationController::class, 'create'])->name('donations.create');
+    Route::get('/donations/stats', [\App\Http\Controllers\DonationController::class, 'stats'])->name('donations.stats');
+    Route::get('/donations/export', [\App\Http\Controllers\DonationController::class, 'export'])->name('donations.export');
+    Route::get('/donations/top-donors', [\App\Http\Controllers\DonationController::class, 'topDonors'])->name('donations.top-donors');
+});
 
 // SMS routes
 Route::middleware(['auth'])->group(function () {
@@ -714,7 +700,7 @@ Route::middleware('auth')->prefix('test-email')->group(function () {
         
         \Mail::send('emails.alumni-registration-success', ['alumni' => $alumniRecord], function ($message) use ($alumniRecord) {
             $message->to($alumniRecord->email, $alumniRecord->first_name . ' ' . $alumniRecord->last_name)
-                    ->subject('TEST - Registration Successful - AAMUSTED Alumni');
+                    ->subject('TEST - Registration Successful - USTED Alumni');
         });
         
         return 'Registration email sent to ' . $alumniRecord->email;
@@ -729,7 +715,7 @@ Route::middleware('auth')->prefix('test-email')->group(function () {
             'totalAlumni' => $totalAlumni
         ], function ($message) use ($alumniRecord) {
             $message->to($alumniRecord->email, $alumniRecord->first_name . ' ' . $alumniRecord->last_name)
-                    ->subject('TEST - Account Approved - AAMUSTED Alumni');
+                    ->subject('TEST - Account Approved - USTED Alumni');
         });
         
         return 'Approval email sent to ' . $alumniRecord->email;
@@ -744,9 +730,38 @@ Route::middleware('auth')->prefix('test-email')->group(function () {
             'totalAlumni' => $totalAlumni
         ], function ($message) use ($alumniRecord) {
             $message->to($alumniRecord->email, $alumniRecord->first_name . ' ' . $alumniRecord->last_name)
-                    ->subject('TEST - 🎉 Happy Birthday from AAMUSTED Alumni! 🎂');
+                    ->subject('TEST - 🎉 Happy Birthday from USTED Alumni! 🎂');
         });
         
         return 'Birthday email sent to ' . $alumniRecord->email;
     })->name('test.email.birthday');
 });
+
+
+// ---------------------------------------------------------------------------
+// Alumni dues: public signed pay link, Speso webhook, admin management
+// ---------------------------------------------------------------------------
+Route::get('/dues/pay/{invoice}', [\App\Http\Controllers\DuesPayController::class, 'show'])->middleware(['signed', 'throttle:60,1'])->name('dues.pay');
+Route::post('/dues/pay/{invoice}', [\App\Http\Controllers\DuesPayController::class, 'pay'])->middleware(['signed', 'throttle:6,1'])->name('dues.pay.submit');
+Route::get('/dues/pay/{invoice}/status', [\App\Http\Controllers\DuesPayController::class, 'status'])->middleware(['signed', 'throttle:60,1'])->name('dues.pay.status');
+Route::post('/webhooks/speso', \App\Http\Controllers\Webhooks\SpesoWebhookController::class)->middleware('throttle:120,1')->name('webhooks.speso');
+
+Route::middleware(['auth', 'admin'])->prefix('admin/dues')->name('admin.dues.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\DuesController::class, 'index'])->name('index');
+    Route::get('/report', [\App\Http\Controllers\Admin\DuesController::class, 'report'])->name('report');
+    Route::post('/plans', [\App\Http\Controllers\Admin\DuesController::class, 'storePlan'])->name('plans.store');
+    Route::put('/plans/{plan}', [\App\Http\Controllers\Admin\DuesController::class, 'updatePlan'])->name('plans.update');
+    Route::delete('/plans/{plan}', [\App\Http\Controllers\Admin\DuesController::class, 'destroyPlan'])->name('plans.destroy');
+    Route::post('/plans/{plan}/send', [\App\Http\Controllers\Admin\DuesController::class, 'sendNow'])->middleware('throttle:6,1')->name('plans.send');
+    Route::post('/invoices/{invoice}/resend', [\App\Http\Controllers\Admin\DuesController::class, 'resend'])->middleware('throttle:30,1')->name('invoices.resend');
+    Route::post('/invoices/{invoice}/cancel', [\App\Http\Controllers\Admin\DuesController::class, 'cancel'])->name('invoices.cancel');
+});
+
+// Send an announcement / job opportunity to alumni (admin only)
+Route::middleware(['auth', 'admin', 'throttle:6,1'])->group(function () {
+    Route::post('/announcements/{announcement}/send', [\App\Http\Controllers\AnnouncementController::class, 'sendNotifications'])->name('announcements.send');
+    Route::post('/jobs/{job}/broadcast', [\App\Http\Controllers\JobController::class, 'broadcast'])->name('jobs.broadcast');
+});
+
+// Yearly report + performance indicators (admin only)
+Route::get('/admin/reports/yearly', [\App\Http\Controllers\Admin\YearlyReportController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.reports.yearly');

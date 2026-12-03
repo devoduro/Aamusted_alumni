@@ -168,17 +168,17 @@
     <div class="email-container">
         <div class="header">
             <div class="logo">
-                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo">
+                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo">
             </div>
             <h1>🔐 Password Reset</h1>
-            <p>AAMUSTED Alumni Association</p>
+            <p>USTED Alumni Association</p>
         </div>
         
         <div class="content">
             <p class="greeting">Hello {{ $user->name ?? $user->full_name ?? 'Alumni Member' }},</p>
             
             <p class="message">
-                You are receiving this email because we received a password reset request for your AAMUSTED Alumni account.
+                You are receiving this email because we received a password reset request for your USTED Alumni account.
             </p>
             
             <div class="button-container">
@@ -212,11 +212,11 @@
         </div>
         
         <div class="footer">
-            <strong>AAMUSTED Alumni Association</strong>
+            <strong>USTED Alumni Association</strong>
             <p>Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development</p>
             <p>P.O Box 1277, Kumasi, Ghana | P.O Box 40, Mampong-Ashanti</p>
-            <p>Email: alumni@aamusted.edu.gh | Phone: +233 (0)20 511 1906</p>
-            <p style="margin-top: 15px;">© {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.</p>
+            <p>Email: alumni@USTED.edu.gh | Phone: +233 (0)20 511 1906</p>
+            <p style="margin-top: 15px;">© {{ date('Y') }} USTED Alumni Association. All rights reserved.</p>
         </div>
     </div>
 </body>

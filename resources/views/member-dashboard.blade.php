@@ -5,13 +5,13 @@
 
 @section('content')
 <style>
-    .aamusted-gradient {
+    .USTED-gradient {
         background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);
     }
-    .aamusted-card {
+    .USTED-card {
         transition: all 0.3s ease;
     }
-    .aamusted-card:hover {
+    .USTED-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 20px 40px rgba(158, 28, 96, 0.15);
     }
@@ -24,7 +24,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Welcome Header -->
-        <div class="aamusted-gradient rounded-3xl shadow-2xl p-8 mb-8 text-white relative overflow-hidden">
+        <div class="USTED-gradient rounded-3xl shadow-2xl p-8 mb-8 text-white relative overflow-hidden">
             <!-- Decorative Elements -->
             <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-32 -mt-32"></div>
             <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-24 -mb-24"></div>
@@ -64,7 +64,7 @@
         <!-- Quick Actions & Stats -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
             <!-- Make a Contribution Card -->
-            <div class="lg:col-span-1 aamusted-gradient rounded-2xl shadow-2xl p-6 text-white relative overflow-hidden aamusted-card">
+            <div class="lg:col-span-1 USTED-gradient rounded-2xl shadow-2xl p-6 text-white relative overflow-hidden USTED-card">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
                 <div class="relative z-10">
                     <div class="flex items-center mb-4">
@@ -73,7 +73,7 @@
                         </div>
                         <div>
                             <h3 class="text-lg font-bold">Make a Contribution</h3>
-                            <p class="text-sm text-white text-opacity-80">Support AAMUSTED</p>
+                            <p class="text-sm text-white text-opacity-80">Support USTED</p>
                         </div>
                     </div>
                     <div class="mb-4">
@@ -89,7 +89,7 @@
 
             <!-- Stats Grid -->
             <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
+                <div class="bg-white rounded-2xl shadow-lg p-6 USTED-card">
                     <div class="stat-icon rounded-lg p-3 w-fit mb-3">
                         <i class="fas fa-user-friends text-2xl" style="color: #F5AD18;"></i>
                     </div>
@@ -98,7 +98,7 @@
                     <p class="text-xs text-gray-500 mt-1">{{ $asMentor }} as mentor, {{ $asMentee }} as mentee</p>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
+                <div class="bg-white rounded-2xl shadow-lg p-6 USTED-card">
                     <div class="stat-icon rounded-lg p-3 w-fit mb-3">
                         <i class="fas fa-users text-2xl" style="color: #9E1C60;"></i>
                     </div>
@@ -147,7 +147,7 @@
 
         <!-- Find Mentors Section -->
         <div class="mb-8">
-            <div class="aamusted-gradient rounded-2xl shadow-2xl p-8 text-white">
+            <div class="USTED-gradient rounded-2xl shadow-2xl p-8 text-white">
                 <div class="flex items-center justify-between">
                     <div class="flex-1">
                         <h2 class="text-3xl font-bold mb-3">
@@ -355,13 +355,13 @@
         <!-- Donation Section -->
         <div id="donate-section" class="mb-8">
             <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
-                <div class="aamusted-gradient p-6 text-white">
+                <div class="USTED-gradient p-6 text-white">
                     <div class="flex items-center justify-between">
                         <div>
                             <h2 class="text-3xl font-bold mb-2">
                                 <i class="fas fa-hand-holding-heart mr-3"></i>Make a Contribution
                             </h2>
-                            <p class="text-white text-opacity-90">Support AAMUSTED Alumni initiatives and development projects</p>
+                            <p class="text-white text-opacity-90">Support USTED Alumni initiatives and development projects</p>
                         </div>
                         <div class="hidden md:block">
                             <div class="text-5xl opacity-20">
@@ -441,7 +441,7 @@
                                 </div>
 
                                 <!-- Submit Button -->
-                                <button type="submit" id="donateBtn" class="w-full aamusted-gradient text-white font-bold py-4 px-6 rounded-lg hover:shadow-xl transform hover:scale-105 transition-all">
+                                <button type="submit" id="donateBtn" class="w-full USTED-gradient text-white font-bold py-4 px-6 rounded-lg hover:shadow-xl transform hover:scale-105 transition-all">
                                     <i class="fas fa-lock mr-2"></i>Proceed to Payment
                                 </button>
                             </form>
@@ -601,7 +601,7 @@
         <!-- Batch Mates & Mentors -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <!-- Batch Mates -->
-            <div class="bg-white rounded-2xl shadow-lg p-6 aamusted-card">
+            <div class="bg-white rounded-2xl shadow-lg p-6 USTED-card">
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <h2 class="text-2xl font-bold" style="color: #9E1C60;">
@@ -624,7 +624,7 @@
                                 @if($mate->photo_path)
                                     <img src="{{ asset('storage/' . $mate->photo_path) }}" alt="{{ $mate->first_name }}" class="w-14 h-14 rounded-full mx-auto mb-2 object-cover">
                                 @else
-                                    <div class="w-14 h-14 aamusted-gradient rounded-full mx-auto mb-2 flex items-center justify-center text-white text-lg font-bold shadow-lg">
+                                    <div class="w-14 h-14 USTED-gradient rounded-full mx-auto mb-2 flex items-center justify-center text-white text-lg font-bold shadow-lg">
                                         {{ substr($mate->first_name, 0, 1) }}{{ substr($mate->last_name, 0, 1) }}
                                     </div>
                                 @endif

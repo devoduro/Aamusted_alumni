@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>AAMUSTED Alumni Database System</title>
+        <title>USTED Alumni Database System</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -29,7 +29,7 @@
                             <i class="fas fa-graduation-cap text-white text-lg"></i>
                         </div>
                         <div>
-                            <h1 class="text-lg font-bold text-gray-900">AAMUSTED Alumni</h1>
+                            <h1 class="text-lg font-bold text-gray-900">USTED Alumni</h1>
                             <p class="text-xs text-gray-500">Old Students Association</p>
                         </div>
                     </div>
@@ -73,10 +73,10 @@
                         <i class="fas fa-graduation-cap text-white text-4xl"></i>
                     </div>
                     <h1 class="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-6">
-                        🎓 AAMUSTED Alumni
+                        🎓 USTED Alumni
                     </h1>
                     <p class="text-xl lg:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
-                        Welcome to the official database system of the AAMUSTED Old Students Association. 
+                        Welcome to the official database system of the USTED Old Students Association. 
                         Connect with fellow graduates, explore career opportunities, and strengthen our alumni network.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -97,7 +97,7 @@
                 <div class="text-center mb-16">
                     <h2 class="text-4xl font-bold text-gray-900 mb-4">Alumni Network Features</h2>
                     <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Discover the powerful features that connect AAMUSTED graduates worldwide
+                        Discover the powerful features that connect USTED graduates worldwide
                     </p>
                 </div>
 
@@ -108,7 +108,7 @@
                             <i class="fas fa-users text-white text-2xl"></i>
                         </div>
                         <h3 class="text-2xl font-bold text-gray-900 mb-4">Alumni Directory</h3>
-                        <p class="text-gray-600 mb-6">Search and connect with fellow AAMUSTED graduates by graduation year, faculty, department, or location.</p>
+                        <p class="text-gray-600 mb-6">Search and connect with fellow USTED graduates by graduation year, faculty, department, or location.</p>
                         <a href="/alumni" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">
                             Explore Directory <i class="fas fa-arrow-right ml-2"></i>
                         </a>
@@ -144,7 +144,7 @@
                             <i class="fas fa-id-card text-white text-2xl"></i>
                         </div>
                         <h3 class="text-2xl font-bold text-gray-900 mb-4">Digital ID Cards</h3>
-                        <p class="text-gray-600 mb-6">Get your official AAMUSTED Alumni digital ID card with QR code verification.</p>
+                        <p class="text-gray-600 mb-6">Get your official USTED Alumni digital ID card with QR code verification.</p>
                         <a href="#" class="text-orange-600 font-semibold hover:text-orange-700 transition-colors">
                             Get ID Card <i class="fas fa-arrow-right ml-2"></i>
                         </a>
@@ -168,7 +168,7 @@
                             <i class="fas fa-trophy text-white text-2xl"></i>
                         </div>
                         <h3 class="text-2xl font-bold text-gray-900 mb-4">Success Stories</h3>
-                        <p class="text-gray-600 mb-6">Read inspiring stories of AAMUSTED alumni making impact in their fields worldwide.</p>
+                        <p class="text-gray-600 mb-6">Read inspiring stories of USTED alumni making impact in their fields worldwide.</p>
                         <a href="#" class="text-yellow-600 font-semibold hover:text-yellow-700 transition-colors">
                             Read Stories <i class="fas fa-arrow-right ml-2"></i>
                         </a>
@@ -183,7 +183,7 @@
                 <div class="text-center mb-16">
                     <h2 class="text-4xl font-bold text-white mb-4">Alumni Network by Numbers</h2>
                     <p class="text-xl text-blue-100 max-w-2xl mx-auto">
-                        Our growing community of AAMUSTED graduates making impact worldwide
+                        Our growing community of USTED graduates making impact worldwide
                     </p>
                 </div>
 
@@ -219,12 +219,12 @@
                                 <i class="fas fa-graduation-cap text-white text-lg"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-bold">AAMUSTED Alumni</h3>
+                                <h3 class="text-xl font-bold">USTED Alumni</h3>
                                 <p class="text-gray-400 text-sm">Old Students Association</p>
                             </div>
                         </div>
                         <p class="text-gray-400 mb-6 max-w-md">
-                            Connecting generations of AAMUSTED graduates through innovative alumni network management and engagement.
+                            Connecting generations of USTED graduates through innovative alumni network management and engagement.
                         </p>
                         <div class="flex space-x-4">
                             <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
@@ -254,15 +254,15 @@
                     <div>
                         <h4 class="text-lg font-semibold mb-4">Contact</h4>
                         <ul class="space-y-2 text-gray-400">
-                            <li><i class="fas fa-envelope mr-2"></i>alumni@aamusted.edu.gh</li>
+                            <li><i class="fas fa-envelope mr-2"></i>alumni@USTED.edu.gh</li>
                             <li><i class="fas fa-phone mr-2"></i>+233 XX XXX XXXX</li>
-                            <li><i class="fas fa-map-marker-alt mr-2"></i>AAMUSTED Campus, Ghana</li>
+                            <li><i class="fas fa-map-marker-alt mr-2"></i>USTED Campus, Ghana</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-                    <p>&copy; {{ date('Y') }} AAMUSTED Old Students Association. All rights reserved.</p>
+                    <p>&copy; {{ date('Y') }} USTED Old Students Association. All rights reserved.</p>
                 </div>
             </div>
         </footer>

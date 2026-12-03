@@ -337,7 +337,7 @@ Should return number > 0
 ### **Fix 4: Test API Directly**
 
 ```bash
-curl "https://sms.pastechsolutions.com/smsapi?key=YOUR_API_KEY&to=233241234567&msg=Test&sender_id=AAMUSTED"
+curl "https://sms.pastechsolutions.com/smsapi?key=YOUR_API_KEY&to=233241234567&msg=Test&sender_id=USTED"
 ```
 
 Replace YOUR_API_KEY with actual key

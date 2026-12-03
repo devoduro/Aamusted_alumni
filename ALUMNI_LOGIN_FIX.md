@@ -148,7 +148,7 @@ Added support for 'alumni' role in User model.
 - Account details
 - Pending verification notice
 - What happens next
-- AAMUSTED branding
+- USTED branding
 
 ### 2. Registration Approved Email
 **Template:** `emails/alumni-registration-approved.blade.php`
@@ -160,7 +160,7 @@ Added support for 'alumni' role in User model.
 - Login URL and instructions
 - Available features
 - Next steps
-- AAMUSTED branding
+- USTED branding
 
 ## User Roles
 
@@ -272,6 +272,6 @@ The system now supports three user roles:
 ✅ **Alumni Role** - Added to User model
 ✅ **Login Works** - Alumni can login with email/password
 ✅ **Error Handling** - Comprehensive logging throughout
-✅ **Professional Emails** - AAMUSTED branded templates
+✅ **Professional Emails** - USTED branded templates
 
 The complete alumni registration, approval, and login system is now fully functional! 🎓✨📧🔐

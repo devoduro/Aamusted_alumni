@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Mentorship')
-@section('subtitle', 'Connect, learn, and grow with the AAMUSTED alumni community')
+@section('subtitle', 'Connect, learn, and grow with the USTED alumni community')
 
 @section('content')
 <!-- Alumni Mentorship Platform with Glass Morphism -->

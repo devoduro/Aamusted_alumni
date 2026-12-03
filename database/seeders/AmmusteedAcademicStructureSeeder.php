@@ -21,7 +21,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => 'FAST',
                 'description' => 'Faculty focusing on applied sciences and technological innovation',
                 'dean' => 'Prof. Dr. Samuel Asante',
-                'contact_email' => 'fast@aamusted.edu.gh',
+                'contact_email' => 'fast@USTED.edu.gh',
                 'is_active' => true
             ],
             [
@@ -29,7 +29,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => 'FBMS',
                 'description' => 'Faculty dedicated to business education and management studies',
                 'dean' => 'Prof. Dr. Mary Osei',
-                'contact_email' => 'fbms@aamusted.edu.gh',
+                'contact_email' => 'fbms@USTED.edu.gh',
                 'is_active' => true
             ],
             [
@@ -37,7 +37,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => 'FOE',
                 'description' => 'Faculty of Engineering offering various engineering disciplines',
                 'dean' => 'Prof. Eng. Kwame Boateng',
-                'contact_email' => 'foe@aamusted.edu.gh',
+                'contact_email' => 'foe@USTED.edu.gh',
                 'is_active' => true
             ],
             [
@@ -45,7 +45,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => 'FBE',
                 'description' => 'Faculty focusing on architecture, construction and built environment',
                 'dean' => 'Prof. Arch. Akosua Mensah',
-                'contact_email' => 'fbe@aamusted.edu.gh',
+                'contact_email' => 'fbe@USTED.edu.gh',
                 'is_active' => true
             ],
             [
@@ -53,7 +53,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => 'FAAC',
                 'description' => 'Faculty promoting arts, culture and creative industries',
                 'dean' => 'Prof. Dr. Kofi Amponsah',
-                'contact_email' => 'faac@aamusted.edu.gh',
+                'contact_email' => 'faac@USTED.edu.gh',
                 'is_active' => true
             ]
         ];
@@ -123,7 +123,7 @@ class AmmusteedAcademicStructureSeeder extends Seeder
                 'code' => $faculty->code . '_' . $deptData['code'],
                 'faculty_id' => $faculty->id,
                 'description' => 'Department of ' . $deptData['name'],
-                'contact_email' => strtolower(str_replace(' ', '', $deptData['name'])) . '@aamusted.edu.gh',
+                'contact_email' => strtolower(str_replace(' ', '', $deptData['name'])) . '@USTED.edu.gh',
                 'is_active' => true
             ]);
 

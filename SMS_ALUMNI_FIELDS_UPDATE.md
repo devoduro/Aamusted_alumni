@@ -1,7 +1,7 @@
 # SMS System - Alumni Fields Update
 
 ## Overview
-Updated the SMS system to use proper alumni-specific fields instead of church-related fields for better alignment with the AAMUSTED Alumni Management System.
+Updated the SMS system to use proper alumni-specific fields instead of church-related fields for better alignment with the USTED Alumni Management System.
 
 ---
 

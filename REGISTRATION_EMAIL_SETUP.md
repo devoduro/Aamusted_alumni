@@ -8,7 +8,7 @@
 **Status:** Alumni account is created with `is_verified = false` (requires admin approval)
 
 **What the email contains:**
-- Welcome message with AAMUSTED branding
+- Welcome message with USTED branding
 - Registration details (name, student ID, email, graduation year, program)
 - Status badge showing "Pending Verification"
 - Explanation of what happens next (2-3 business days review)
@@ -76,7 +76,7 @@ MAIL_USERNAME=hicliqsgh@gmail.com
 MAIL_PASSWORD=qcbawjupzjvtpcuk
 MAIL_ENCRYPTION=ssl
 MAIL_FROM_ADDRESS=hicliqsgh@gmail.com
-MAIL_FROM_NAME="AAMUSTED Alumni Association"
+MAIL_FROM_NAME="USTED Alumni Association"
 ```
 
 ## Code Changes Made
@@ -88,7 +88,7 @@ Added automatic email sending after registration:
 try {
     \Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
         $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                ->subject('Registration Successful - AAMUSTED Alumni Association');
+                ->subject('Registration Successful - USTED Alumni Association');
     });
     
     \Log::info('Registration email sent to: ' . $alumni->email);
@@ -109,7 +109,7 @@ try {
         'totalAlumni' => $totalAlumni
     ], function ($message) use ($alumni) {
         $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                ->subject('Account Approved - Welcome to AAMUSTED Alumni!');
+                ->subject('Account Approved - Welcome to USTED Alumni!');
     });
     
     \Log::info('Approval email sent to: ' . $alumni->email);
@@ -170,12 +170,12 @@ try {
 ## Email Features
 
 ### All Emails Include:
-✅ AAMUSTED brand colors (#9E1C60, #F5AD18, #228B22)
+✅ USTED brand colors (#9E1C60, #F5AD18, #228B22)
 ✅ Responsive design (works on mobile and desktop)
 ✅ Professional gradient headers
 ✅ Clear call-to-action buttons
 ✅ Comprehensive information
-✅ Footer with AAMUSTED branding
+✅ Footer with USTED branding
 ✅ Error handling (emails fail gracefully)
 
 ## Next Steps

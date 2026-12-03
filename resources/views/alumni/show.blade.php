@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $alumni->first_name }} {{ $alumni->middle_name }} {{ $alumni->last_name }} - AAMUSTED Alumni Profile</title>
+    <title>{{ $alumni->first_name }} {{ $alumni->middle_name }} {{ $alumni->last_name }} - USTED Alumni Profile</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -26,10 +26,10 @@
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-white p-1">
-                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold text-gray-900">AAMUSTED Alumni</h1>
+                        <h1 class="text-lg font-bold text-gray-900">USTED Alumni</h1>
                         <p class="text-xs text-gray-500">Alumni Profile</p>
                     </div>
                 </div>
@@ -444,15 +444,15 @@
                 <div class="md:col-span-2">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-white p-1">
-                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold">AAMUSTED Alumni</h3>
+                            <h3 class="text-xl font-bold">USTED Alumni</h3>
                             <p class="text-gray-400 text-sm">Old Students Association</p>
                         </div>
                     </div>
                     <p class="text-gray-400 mb-6 max-w-md">
-                        Connecting generations of AAMUSTED graduates through our comprehensive alumni network and career development platform.
+                        Connecting generations of USTED graduates through our comprehensive alumni network and career development platform.
                     </p>
                 </div>
 
@@ -471,15 +471,15 @@
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Contact</h4>
                     <ul class="space-y-2 text-gray-400">
-                        <li><i class="fas fa-envelope mr-2"></i>alumni@aamusted.edu.gh</li>
+                        <li><i class="fas fa-envelope mr-2"></i>alumni@USTED.edu.gh</li>
                         <li><i class="fas fa-phone mr-2"></i>+233 XX XXX XXXX</li>
-                        <li><i class="fas fa-map-marker-alt mr-2"></i>AAMUSTED Campus, Ghana</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>USTED Campus, Ghana</li>
                     </ul>
                 </div>
             </div>
 
             <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-                <p>&copy; {{ date('Y') }} AAMUSTED Old Students Association. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} USTED Old Students Association. All rights reserved.</p>
             </div>
         </div>
     </footer>

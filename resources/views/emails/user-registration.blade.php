@@ -95,7 +95,7 @@
         <div class="content">
             <h2>Dear {{ $user->name }},</h2>
             
-            <p>Welcome to {{ $organizationName }}! Your administrator account has been created successfully. You now have access to the AAMUSTED Alumni Management System.</p>
+            <p>Welcome to {{ $organizationName }}! Your administrator account has been created successfully. You now have access to the USTED Alumni Management System.</p>
             
             @if($password)
             <div class="credentials-box">
@@ -143,7 +143,7 @@
             
             <div class="info-box">
                 <h3 style="margin-top: 0; color: #9E1C60;">System Access</h3>
-                <p>As a user of the AAMUSTED Alumni Management System, you can:</p>
+                <p>As a user of the USTED Alumni Management System, you can:</p>
                 <ul>
                     <li>Manage alumni information and records</li>
                     <li>Track contributions and finances</li>
@@ -159,7 +159,7 @@
         
         <div class="footer">
             <p><strong>{{ $organizationName }}</strong></p>
-            <p>AAMUSTED Alumni Management System</p>
+            <p>USTED Alumni Management System</p>
             <p style="font-size: 12px; color: #999; margin-top: 10px;">
                 This email contains sensitive information. Please keep it confidential.
             </p>

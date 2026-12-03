@@ -1,14 +1,14 @@
 # Password Reset Setup Guide
 
 ## Overview
-The forgot password functionality has been enhanced with AAMUSTED branding and supports both email and SMS notifications (SMS requires additional configuration).
+The forgot password functionality has been enhanced with USTED branding and supports both email and SMS notifications (SMS requires additional configuration).
 
 ## Features Implemented
 
-### 1. **AAMUSTED Branded UI**
-- Modern gradient background with AAMUSTED colors (#9E1C60 maroon and #F5AD18 gold)
+### 1. **USTED Branded UI**
+- Modern gradient background with USTED colors (#9E1C60 maroon and #F5AD18 gold)
 - Floating animations and glass-morphism effects
-- AAMUSTED logo integration
+- USTED logo integration
 - Responsive design for all devices
 
 ### 2. **Dual User Support**
@@ -17,7 +17,7 @@ The forgot password functionality has been enhanced with AAMUSTED branding and s
 - Uses appropriate password broker for each user type
 
 ### 3. **Email Notifications**
-- Custom branded email template with AAMUSTED colors and logo
+- Custom branded email template with USTED colors and logo
 - Professional HTML email with reset link
 - Security information and expiration notice (60 minutes)
 - Alternative text link for email clients that don't support buttons
@@ -40,8 +40,8 @@ MAIL_PORT=587
 MAIL_USERNAME=your-email@gmail.com
 MAIL_PASSWORD=your-app-password
 MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=alumni@aamusted.edu.gh
-MAIL_FROM_NAME="AAMUSTED Alumni Association"
+MAIL_FROM_ADDRESS=alumni@USTED.edu.gh
+MAIL_FROM_NAME="USTED Alumni Association"
 ```
 
 ### Step 2: For Gmail Users
@@ -105,7 +105,7 @@ TWILIO_FROM=+1234567890
 ```env
 HUBTEL_CLIENT_ID=your-client-id
 HUBTEL_CLIENT_SECRET=your-client-secret
-HUBTEL_FROM=AAMUSTED
+HUBTEL_FROM=USTED
 ```
 
 **SMSGH/Hubtel or Arkesel:**
@@ -189,8 +189,8 @@ tail -f storage/logs/laravel.log
 3. `PASSWORD_RESET_SETUP.md` - This documentation
 
 ### Modified Files:
-1. `resources/views/auth/passwords/email.blade.php` - Forgot password form with AAMUSTED branding
-2. `resources/views/auth/passwords/reset.blade.php` - Reset password form with AAMUSTED branding
+1. `resources/views/auth/passwords/email.blade.php` - Forgot password form with USTED branding
+2. `resources/views/auth/passwords/reset.blade.php` - Reset password form with USTED branding
 3. `app/Http/Controllers/Auth/ForgotPasswordController.php` - Handles both User and Member models
 4. `app/Http/Controllers/Auth/ResetPasswordController.php` - Handles both User and Member models
 5. `app/Models/User.php` - Added custom notification method

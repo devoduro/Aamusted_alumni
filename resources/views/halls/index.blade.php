@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Halls & Hostels Management')
-@section('subtitle', 'Manage AAMUSTED residential facilities and alumni connections')
+@section('subtitle', 'Manage USTED residential facilities and alumni connections')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 py-8">
@@ -35,7 +35,7 @@
                 </h1>
                 
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
-                    Comprehensive management of AAMUSTED residential facilities and their alumni connections
+                    Comprehensive management of USTED residential facilities and their alumni connections
                 </p>
                 
                 <!-- Feature Highlights -->

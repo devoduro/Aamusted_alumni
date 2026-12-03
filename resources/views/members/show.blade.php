@@ -18,14 +18,8 @@
                 
                 <!-- Profile Photo -->
                 <div class="absolute -bottom-16 left-8">
-                    <div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);">
-                        @if($member->photo_path)
-                            <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->first_name }}" class="w-full h-full object-cover">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center">
-                                <span class="text-white text-4xl font-bold">{{ substr($member->first_name, 0, 1) }}{{ substr($member->last_name, 0, 1) }}</span>
-                            </div>
-                        @endif
+                    <div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">
+                        <x-member-photo :member="$member" class="w-full h-full object-cover" />
                     </div>
                 </div>
 
@@ -53,9 +47,10 @@
             <div class="pt-20 pb-8 px-8">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
                     <div class="mb-6 lg:mb-0">
-                        <h1 class="text-4xl font-bold text-gray-900 mb-2">
-                            {{ $member->first_name }} {{ $member->last_name }}
+                        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-1 break-words">
+                            {{ $member->full_name }}
                         </h1>
+                        <p class="mb-2 text-base text-gray-600">{{ collect([$member->program, $member->department, $member->faculty])->filter()->implode(' · ') }}</p>
                         @if($member->current_position)
                             <p class="text-xl font-semibold mb-2" style="color: #9E1C60;">{{ $member->current_position }}</p>
                         @endif
@@ -83,6 +78,11 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-4">
+@if((auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin') || (auth()->guard('member')->check() && auth()->guard('member')->id() === $member->id))
+                        <a href="{{ route('members.statement', $member) }}" target="_blank" rel="noopener" class="px-6 py-3 font-semibold rounded-xl border-2 transition-all duration-200 hover:bg-gray-50" style="border-color:#9E1C60;color:#9E1C60;">
+                            <i class="fas fa-print mr-2"></i>Account Statement
+                        </a>
+                        @endif
                         <a href="{{ route('members.edit', $member) }}" class="px-6 py-3 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105" style="background: linear-gradient(135deg, #9E1C60 0%, #811844 100%);" onmouseover="this.style.background='linear-gradient(135deg, #8B1854 0%, #6D1439 100%)';" onmouseout="this.style.background='linear-gradient(135deg, #9E1C60 0%, #811844 100%)';">
                             <i class="fas fa-edit mr-2"></i>Edit Alumni
                         </a>
@@ -329,6 +329,9 @@
                     </h3>
                     
                     <div class="space-y-4">
+                        @unless($member->email || $member->phone || $member->whatsapp_phone || $member->linkedin_profile)
+                            <p class="rounded-xl bg-gray-50 p-4 text-sm text-gray-500">No contact details on file yet.</p>
+                        @endunless
                         @if($member->email)
                             <div class="flex items-center p-3 rounded-xl" style="background-color: rgba(158, 28, 96, 0.1);">
                                 <i class="fas fa-envelope w-5 mr-3" style="color: #9E1C60;"></i>

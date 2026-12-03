@@ -4,7 +4,7 @@
 @section('subtitle', 'Update job posting details')
 
 @section('content')
-<!-- Job Creation Form with AAMUSTED Branding -->
+<!-- Job Creation Form with USTED Branding -->
 <div class="relative min-h-screen" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.03) 0%, rgba(245, 173, 24, 0.03) 100%);">
     <!-- Background Pattern -->
     <div class="absolute inset-0 bg-white/40 backdrop-blur-sm"></div>

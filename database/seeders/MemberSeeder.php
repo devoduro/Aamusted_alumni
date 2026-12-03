@@ -48,7 +48,7 @@ class MemberSeeder extends Seeder
             'Nyarko', 'Okyere', 'Prempeh', 'Sekyere', 'Twum', 'Wiafe'
         ];
 
-        // Academic programs from AAMUSTED
+        // Academic programs from USTED
         $programs = [
             // Faculty of Education and Communication Sciences
             'PhD Educational Leadership',
@@ -221,7 +221,7 @@ class MemberSeeder extends Seeder
             
             // Generate realistic email
             $emailPrefix = strtolower($firstName . '.' . $lastName);
-            $emailDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aamusted.edu.gh'];
+            $emailDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'USTED.edu.gh'];
             $email = $emailPrefix . $faker->numberBetween(1, 99) . '@' . $faker->randomElement($emailDomains);
 
             // Generate student ID
@@ -293,7 +293,7 @@ class MemberSeeder extends Seeder
         Member::create([
             'first_name' => 'Kwame',
             'last_name' => 'Asante',
-            'email' => 'admin@aamusted.edu.gh',
+            'email' => 'admin@USTED.edu.gh',
             'email_verified_at' => now(),
             'password' => Hash::make('admin123'),
             'phone' => '+233 24 123 4567',
@@ -312,9 +312,9 @@ class MemberSeeder extends Seeder
             'class_of_degree' => 'First Class',
             
             'current_position' => 'Vice Chancellor',
-            'employer' => 'AAMUSTED',
+            'employer' => 'USTED',
             'industry' => 'Education',
-            'work_address' => 'AAMUSTED Campus, Kumasi',
+            'work_address' => 'USTED Campus, Kumasi',
             'linkedin_profile' => 'https://linkedin.com/in/kwame-asante',
             
             'address' => 'University Campus',
@@ -342,7 +342,7 @@ class MemberSeeder extends Seeder
         Member::create([
             'first_name' => 'Akosua',
             'last_name' => 'Mensah',
-            'email' => 'registrar@aamusted.edu.gh',
+            'email' => 'registrar@USTED.edu.gh',
             'email_verified_at' => now(),
             'password' => Hash::make('registrar123'),
             'phone' => '+233 24 987 6543',
@@ -361,9 +361,9 @@ class MemberSeeder extends Seeder
             'class_of_degree' => 'First Class',
             
             'current_position' => 'Registrar',
-            'employer' => 'AAMUSTED',
+            'employer' => 'USTED',
             'industry' => 'Education',
-            'work_address' => 'AAMUSTED Registry, Kumasi',
+            'work_address' => 'USTED Registry, Kumasi',
             'linkedin_profile' => 'https://linkedin.com/in/akosua-mensah',
             
             'address' => 'East Legon, Accra',

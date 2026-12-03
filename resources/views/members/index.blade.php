@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Management')
-@section('subtitle', 'Manage AAMUSTED alumni and their information')
+@section('subtitle', 'Manage USTED alumni and their information')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 py-12">
@@ -10,13 +10,13 @@
         <!-- Hero Section -->
         <div class="text-center mb-16">
             <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl p-3">
-                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
             </div>
             <h1 class="text-5xl lg:text-6xl font-bold bg-gradient-to-r from-primary-600 via-secondary-600 to-primary-800 bg-clip-text text-transparent mb-6">
                 🎓 Alumni Management
             </h1>
             <p class="text-xl lg:text-2xl text-gray-600 max-w-3xl mx-auto mb-8">
-                Manage and connect with {{ number_format($stats['total_alumni'] ?? 0) }} AAMUSTED alumni. 
+                Manage and connect with {{ number_format($stats['total_alumni'] ?? 0) }} USTED alumni. 
                 Comprehensive management platform for our alumni network.
             </p>
             
@@ -91,17 +91,12 @@
                                 <!-- Header with Photo -->
                                 <div class="flex items-center p-4 bg-gradient-to-r from-yellow-50 to-orange-50">
                                     <div class="w-16 h-16 rounded-full overflow-hidden mr-4 border-2 border-yellow-300" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);">
-                                        @if($pending->photo_path)
-                                            <img src="{{ asset('storage/' . $pending->photo_path) }}" alt="{{ $pending->first_name }}" class="w-full h-full object-cover">
-                                        @else
-                                            <div class="w-full h-full flex items-center justify-center">
-                                                <span class="text-white text-xl font-bold">{{ substr($pending->first_name, 0, 1) }}{{ substr($pending->last_name, 0, 1) }}</span>
-                                            </div>
-                                        @endif
+                                        <x-member-photo :member="$pending" class="w-full h-full object-cover" />
                                     </div>
                                     <div class="flex-1">
                                         <h3 class="font-bold text-gray-900 text-lg">{{ $pending->first_name }} {{ $pending->middle_name }} {{ $pending->last_name }}</h3>
                                         <p class="text-sm text-gray-600">{{ $pending->student_id }}</p>
+                                        @if($pending->index_on_register === false)<span class="mt-1 inline-block rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700" title="Self-registered with an index number that was not on the register">Index not on register</span>@endif
                                     </div>
                                 </div>
 
@@ -314,15 +309,7 @@
                 <div class="group bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-rotate-1 border border-white/50 overflow-hidden">
                     <!-- Alumni Photo -->
                     <div class="h-56 relative overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);">
-                        @if($member->photo_path)
-                            <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->first_name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        @else
-                            <div class="w-full h-full flex items-center justify-center">
-                                <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                    <span class="text-white text-2xl font-bold">{{ substr($member->first_name, 0, 1) }}{{ substr($member->last_name, 0, 1) }}</span>
-                                </div>
-                            </div>
-                        @endif
+                        <x-member-photo :member="$member" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                         
                         <!-- Graduation Year Badge -->
                         @if($member->graduation_year)
@@ -464,15 +451,7 @@
                     <div class="flex flex-col md:flex-row">
                         <!-- Photo Section -->
                         <div class="md:w-48 h-48 md:h-auto relative overflow-hidden" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%);">
-                            @if($member->photo_path)
-                                <img src="{{ asset('storage/' . $member->photo_path) }}" alt="{{ $member->first_name }}" class="w-full h-full object-cover">
-                            @else
-                                <div class="w-full h-full flex items-center justify-center">
-                                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                        <span class="text-white text-2xl font-bold">{{ substr($member->first_name, 0, 1) }}{{ substr($member->last_name, 0, 1) }}</span>
-                                    </div>
-                                </div>
-                            @endif
+                            <x-member-photo :member="$member" class="w-full h-full object-cover" />
                             
                             @if($member->is_verified)
                                 <div class="absolute top-3 right-3">

@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
-@section('title', 'AAMUSTED Alumni Dashboard')
-@section('subtitle', 'Welcome to AAMUSTED Alumni Association Management System')
+@section('title', 'USTED Alumni Dashboard')
+@section('subtitle', 'Welcome to USTED Alumni Association Management System')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 space-y-8">
@@ -14,19 +14,19 @@
             <div class="absolute top-1/2 right-1/4 w-16 h-16 bg-white opacity-5 rounded-full"></div>
             <div class="absolute top-20 left-1/3 w-24 h-24 bg-white opacity-5 rounded-full"></div>
         </div>
-        <div class="relative px-8 py-12">
+        <div class="relative px-4 py-8 sm:px-8 sm:py-12">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
                 <div class="text-white">
                     <div class="flex items-center mb-4">
                         <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mr-4 backdrop-blur-sm p-2">
-                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
-                            <h1 class="text-4xl font-bold">🎓 AAMUSTED Alumni Dashboard</h1>
+                            <h1 class="text-2xl sm:text-4xl font-bold">🎓 USTED Alumni Dashboard</h1>
                             <p class="text-lg opacity-90">Old Students Association Management System</p>
                         </div>
                     </div>
-                    <p class="text-xl opacity-90 mb-8 max-w-3xl">Connecting generations of AAMUSTED graduates through innovative alumni network management and engagement</p>
+                    <p class="text-base sm:text-xl opacity-90 mb-8 max-w-3xl">Connecting generations of USTED graduates through innovative alumni network management and engagement</p>
                     
                     <!-- Quick Stats -->
                     <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -69,6 +69,28 @@
         </div>
     </div>
     
+    <!-- Dues collection -->
+    @if(isset($duesStats) && auth()->guard('web')->check())
+    <div class="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-gray-800"><i class="fas fa-file-invoice-dollar mr-2 text-primary-600"></i>Dues collection</h2>
+            <div class="flex gap-2">
+                <a href="{{ route('admin.dues.report') }}" class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50"><i class="fas fa-print mr-1"></i>Report</a>
+                <a href="{{ route('admin.dues.index') }}" class="rounded-lg bg-primary-600 px-3 py-1.5 text-sm text-white hover:bg-primary-700">Manage</a>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div class="rounded-xl bg-green-50 p-3"><p class="text-xs text-gray-500">This month</p><p class="break-words text-lg font-bold text-green-700">GH₵ {{ number_format($duesStats['collected_month'], 2) }}</p></div>
+            <div class="rounded-xl bg-pink-50 p-3"><p class="text-xs text-gray-500">This year</p><p class="break-words text-lg font-bold text-primary-600">GH₵ {{ number_format($duesStats['collected_year'], 2) }}</p></div>
+            <div class="rounded-xl bg-amber-50 p-3"><p class="text-xs text-gray-500">Outstanding ({{ $duesStats['outstanding_count'] }})</p><p class="break-words text-lg font-bold text-amber-700">GH₵ {{ number_format($duesStats['outstanding'], 2) }}</p></div>
+            <div class="rounded-xl bg-blue-50 p-3"><p class="text-xs text-gray-500">Collection rate</p><p class="text-lg font-bold text-blue-700">{{ $duesStats['rate'] }}%</p></div>
+        </div>
+        @if($recentDues->isNotEmpty())
+        <ul class="mt-4 divide-y text-sm">@foreach($recentDues as $d)<li class="flex justify-between gap-2 py-2"><span class="truncate">{{ $d->member?->first_name }} {{ $d->member?->last_name }}</span><span class="whitespace-nowrap text-gray-600">GH₵ {{ number_format((float) $d->amount, 2) }} · {{ $d->paid_at?->diffForHumans() }}</span></li>@endforeach</ul>
+        @endif
+    </div>
+    @endif
+
     <!-- Alumni Analytics Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Active Alumni -->
@@ -325,7 +347,7 @@
                         </div>
                         <div class="ml-4">
                             <p class="text-sm font-medium text-gray-900">Register Alumni</p>
-                            <p class="text-xs text-gray-500">Add new AAMUSTED graduate</p>
+                            <p class="text-xs text-gray-500">Add new USTED graduate</p>
                         </div>
                     </a>
                     <a href="{{ route('jobs.create') }}" class="flex items-center p-4 rounded-xl hover:bg-secondary-50 transition-all duration-200 group border border-transparent hover:border-secondary-200">
@@ -476,13 +498,13 @@
         </div>
     </div>
 
-    <!-- AAMUSTED Alumni Success Stories -->
+    <!-- USTED Alumni Success Stories -->
     <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-gradient-to-br from-secondary-500 to-secondary-700 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-trophy text-white text-2xl"></i>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">🎓 AAMUSTED Alumni Excellence</h3>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">🎓 USTED Alumni Excellence</h3>
             <p class="text-gray-600 max-w-2xl mx-auto">Celebrating the achievements and contributions of our distinguished graduates across various industries and sectors worldwide.</p>
         </div>
         

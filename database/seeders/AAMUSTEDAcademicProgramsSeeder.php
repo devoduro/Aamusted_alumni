@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Department;
 use App\Models\AcademicProgram;
 
-class AAMUSTEDAcademicProgramsSeeder extends Seeder
+class USTEDAcademicProgramsSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -377,7 +377,7 @@ class AAMUSTEDAcademicProgramsSeeder extends Seeder
             $this->seedPrograms($drs->id, $drsPrograms);
         }
 
-        $this->command->info('AAMUSTED Academic Programs seeded successfully!');
+        $this->command->info('USTED Academic Programs seeded successfully!');
         $this->command->info('Total programs seeded: ' . AcademicProgram::count());
     }
 
@@ -386,7 +386,7 @@ class AAMUSTEDAcademicProgramsSeeder extends Seeder
         foreach ($programs as $programData) {
             $programData['department_id'] = $departmentId;
             $programData['is_active'] = true;
-            $programData['description'] = 'This program is offered by ' . Department::find($departmentId)->name . ' at AAMUSTED.';
+            $programData['description'] = 'This program is offered by ' . Department::find($departmentId)->name . ' at USTED.';
 
             // Check if program exists (including soft deleted)
             $existing = AcademicProgram::withTrashed()->where('code', $programData['code'])->first();

@@ -94,7 +94,7 @@ class MembersExport implements FromCollection, WithHeadings, WithMapping, WithSt
     public function styles(Worksheet $sheet)
     {
         return [
-            // Style the first row as bold text with AAMUSTED colors
+            // Style the first row as bold text with USTED colors
             1 => [
                 'font' => [
                     'bold' => true,
@@ -104,7 +104,7 @@ class MembersExport implements FromCollection, WithHeadings, WithMapping, WithSt
                 'fill' => [
                     'fillType' => Fill::FILL_SOLID,
                     'startColor' => [
-                        'argb' => 'FF9E1C60', // AAMUSTED Primary Color
+                        'argb' => 'FF9E1C60', // USTED Primary Color
                     ],
                 ],
                 'alignment' => [

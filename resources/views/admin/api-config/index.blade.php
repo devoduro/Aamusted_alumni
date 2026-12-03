@@ -107,7 +107,7 @@
                         </label>
                         <input type="text" name="sender_id" value="{{ old('sender_id', $smsConfig['sender_id']) }}" 
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-secondary-500 focus:border-secondary-500"
-                               placeholder="e.g., AAMUSTED" maxlength="11" required>
+                               placeholder="e.g., USTED" maxlength="11" required>
                         <p class="text-xs text-gray-500 mt-1">Maximum 11 characters</p>
                         @error('sender_id')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -217,7 +217,7 @@
                         </label>
                         <input type="email" name="merchant_email" value="{{ old('merchant_email', $paystackConfig['merchant_email']) }}" 
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-secondary-500 focus:border-secondary-500"
-                               placeholder="merchant@aamusted.edu.gh" required>
+                               placeholder="merchant@USTED.edu.gh" required>
                         @error('merchant_email')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror

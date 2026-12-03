@@ -24,5 +24,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('admin', function ($user) {
             return $user->role === 'admin';
         });
+
+        // The analytics pages call authorize() on these; without a definition every user, admins included, got a 403.
+        Gate::define('viewAnalytics', fn ($user) => ($user->role ?? null) === 'admin');
+        Gate::define('exportAnalytics', fn ($user) => ($user->role ?? null) === 'admin');
     }
 }

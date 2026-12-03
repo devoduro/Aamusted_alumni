@@ -22,7 +22,7 @@ class HallSeeder extends Seeder
                 'capacity' => 500,
                 'current_occupancy' => 0,
                 'location' => 'North Campus',
-                'description' => 'One of the premier male halls at AAMUSTED, known for academic excellence and leadership development.',
+                'description' => 'One of the premier male halls at USTED, known for academic excellence and leadership development.',
                 'facilities' => ['Library', 'Computer Lab', 'Recreation Room', 'Dining Hall', 'Laundry'],
                 'year_established' => 1995,
                 'hall_master_name' => 'Dr. Kwame Asante',

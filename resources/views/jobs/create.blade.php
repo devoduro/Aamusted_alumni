@@ -1,10 +1,10 @@
 @extends('components.app-layout')
 
 @section('title', 'Post a Job')
-@section('subtitle', 'Share career opportunities with the AAMUSTED alumni community')
+@section('subtitle', 'Share career opportunities with the USTED alumni community')
 
 @section('content')
-<!-- Job Creation Form with AAMUSTED Branding -->
+<!-- Job Creation Form with USTED Branding -->
 <div class="relative min-h-screen" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.03) 0%, rgba(245, 173, 24, 0.03) 100%);">
     <!-- Background Pattern -->
     <div class="absolute inset-0 bg-white/40 backdrop-blur-sm"></div>
@@ -22,7 +22,7 @@
                     Post a Job Opportunity
                 </h1>
                 <p class="text-gray-600 text-xl max-w-2xl mx-auto leading-relaxed">
-                    Help fellow AAMUSTED alumni advance their careers by sharing job opportunities from your organization or network.
+                    Help fellow USTED alumni advance their careers by sharing job opportunities from your organization or network.
                 </p>
             </div>
 

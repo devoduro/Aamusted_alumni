@@ -546,4 +546,17 @@ class JobController extends Controller
             'message' => $job->is_active ? 'Job activated successfully!' : 'Job deactivated successfully!'
         ]);
     }
+
+    /** Admin: send this job opportunity to alumni by email and/or SMS. */
+    public function broadcast(\Illuminate\Http\Request $request, Job $job)
+    {
+        $email = $request->boolean('email');
+        $sms = $request->boolean('sms');
+        if (! $email && ! $sms) {
+            return back()->with('error', 'Choose email, SMS or both.');
+        }
+        $r = app(\App\Services\MemberBroadcaster::class)->job($job, $email, $sms);
+
+        return back()->with('success', "Job opportunity sent: {$r['emailed']} email(s), {$r['texted']} SMS" . ($r['failed'] ? ", {$r['failed']} failed." : '.'));
+    }
 }

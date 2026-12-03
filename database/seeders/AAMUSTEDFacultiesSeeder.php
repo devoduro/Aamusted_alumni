@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Faculty;
 use Illuminate\Support\Str;
 
-class AAMUSTEDFacultiesSeeder extends Seeder
+class USTEDFacultiesSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -119,7 +119,7 @@ class AAMUSTEDFacultiesSeeder extends Seeder
             }
         }
 
-        $this->command->info('AAMUSTED Faculties seeded successfully!');
+        $this->command->info('USTED Faculties seeded successfully!');
         $this->command->info('Kumasi Campus: ' . count($kumasiFaculties) . ' faculties');
         $this->command->info('Mampong Campus: ' . count($mampongFaculties) . ' faculties');
         $this->command->info('Total: ' . count($allFaculties) . ' faculties');

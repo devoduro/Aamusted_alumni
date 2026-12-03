@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AAMUSTED Alumni Directory - Connect with Fellow Graduates</title>
+    <title>USTED Alumni Directory - Connect with Fellow Graduates</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -245,10 +245,10 @@
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
                     <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-800 p-2 shadow-lg">
-                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold text-gray-900">AAMUSTED Alumni</h1>
+                        <h1 class="text-xl font-bold text-gray-900">USTED Alumni</h1>
                         <p class="text-xs text-gray-500">Connect. Grow. Make a Difference.</p>
                     </div>
                 </div>
@@ -381,16 +381,16 @@
             <div class="text-center">
                 <div class="inline-flex items-center justify-center mb-6 animate-fade-in">
                     <span class="px-4 py-2 text-white rounded-full text-sm font-semibold" style="background-color: #9E1C60;">
-                        🎓 The Exclusive Digital Home for AAMUSTED Alumni
+                        🎓 The Exclusive Digital Home for USTED Alumni
                     </span>
                 </div>
                 
                 <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight animate-fade-in-up delay-100" style="color: #febd0aff;">
-                    Welcome to <span class="inline-block px-6 py-2 rounded-2xl text-white animate-gradient" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); background-size: 200% 200%; box-shadow: 0 0 40px rgba(158, 28, 96, 0.6);">AAMUSTED Connect</span>
+                    Welcome to <span class="inline-block px-6 py-2 rounded-2xl text-white animate-gradient" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); background-size: 200% 200%; box-shadow: 0 0 40px rgba(158, 28, 96, 0.6);">USTED Connect</span>
                 </h1>
                 
                 <p class="text-xl lg:text-2xl text-white max-w-4xl mx-auto mb-12 leading-relaxed animate-fade-in-up delay-200">
-                    The exclusive digital home for AAMUSTED alumni worldwide. Connect with {{ number_format($stats['public_profiles']) }} verified graduates, grow your career, and make a difference together.
+                    The exclusive digital home for USTED alumni worldwide. Connect with {{ number_format($stats['public_profiles']) }} verified graduates, grow your career, and make a difference together.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-fade-in-up delay-300">
@@ -430,7 +430,7 @@
     <div id="features" class="py-20 bg-gradient-to-br from-primary-50 via-white to-secondary-50" style="box-shadow: inset 0 0 50px rgba(158, 28, 96, 0.1);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Why Join AAMUSTED Connect?</h2>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Why Join USTED Connect?</h2>
                 <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover the exclusive features that make our alumni network the most valuable professional community</p>
             </div>
             
@@ -440,7 +440,7 @@
                         <i class="fas fa-users text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Exclusive Network</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Connect with verified AAMUSTED alumni across the globe. Build meaningful relationships with fellow graduates who share your values and experiences.</p>
+                    <p class="text-gray-600 leading-relaxed mb-4">Connect with verified USTED alumni across the globe. Build meaningful relationships with fellow graduates who share your values and experiences.</p>
                     <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
                         Learn more <i class="fas fa-arrow-right ml-2"></i>
                     </div>
@@ -451,7 +451,7 @@
                         <i class="fas fa-briefcase text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Career Growth</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Access exclusive job opportunities, mentorship programs, and professional development resources tailored for AAMUSTED alumni.</p>
+                    <p class="text-gray-600 leading-relaxed mb-4">Access exclusive job opportunities, mentorship programs, and professional development resources tailored for USTED alumni.</p>
                     <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
                         Learn more <i class="fas fa-arrow-right ml-2"></i>
                     </div>
@@ -462,7 +462,7 @@
                         <i class="fas fa-hands-helping text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Give Back</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Mentor current students, support university initiatives, and contribute to the growth of future generations of AAMUSTED graduates.</p>
+                    <p class="text-gray-600 leading-relaxed mb-4">Mentor current students, support university initiatives, and contribute to the growth of future generations of USTED graduates.</p>
                     <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
                         Learn more <i class="fas fa-arrow-right ml-2"></i>
                     </div>
@@ -470,58 +470,13 @@
             </div>
         </div>
     </div>
-
-    <!-- How It Works Section -->
-    <div id="how-it-works" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">How to Get Started</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Join thousands of alumni who are already building meaningful connections and advancing their careers</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div class="text-center group">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);">
-                        <span class="text-white text-3xl font-bold">1</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">Create Your Profile</h3>
-                    <p class="text-gray-600 leading-relaxed">Sign up and complete your alumni profile with your academic background and professional information.</p>
-                    <div class="mt-4 inline-flex items-center text-primary-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                        <i class="fas fa-arrow-right"></i>
-                    </div>
-                </div>
-                
-                <div class="text-center group">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);">
-                        <span class="text-white text-3xl font-bold">2</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">Connect & Engage</h3>
-                    <p class="text-gray-600 leading-relaxed">Find and connect with fellow alumni, join communities, and participate in events and discussions.</p>
-                    <div class="mt-4 inline-flex items-center text-primary-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                        <i class="fas fa-arrow-right"></i>
-                    </div>
-                </div>
-                
-                <div class="text-center group">
-                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);">
-                        <span class="text-white text-3xl font-bold">3</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">Grow Together</h3>
-                    <p class="text-gray-600 leading-relaxed">Access career opportunities, mentorship programs, and give back to the AAMUSTED community.</p>
-                    <div class="mt-4 inline-flex items-center text-primary-600 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-                        <i class="fas fa-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+ 
     <!-- Testimonials Section -->
     <div class="py-20 bg-gradient-to-br from-secondary-50 via-white to-primary-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">What Our Alumni Say</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from fellow graduates about their experience with AAMUSTED Connect</p>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from fellow graduates about their experience with USTED Connect</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -542,7 +497,7 @@
                         <i class="fas fa-star text-secondary-500"></i>
                         <i class="fas fa-star text-secondary-500"></i>
                     </div>
-                    <p class="text-gray-600 italic leading-relaxed">"AAMUSTED Connect helped me find a mentor who guided my career transition. The network is invaluable for professional growth."</p>
+                    <p class="text-gray-600 italic leading-relaxed">"USTED Connect helped me find a mentor who guided my career transition. The network is invaluable for professional growth."</p>
                 </div>
                 
                 <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl border border-gray-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
@@ -689,15 +644,7 @@
                     <div class="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-rotate-1 border border-gray-100 overflow-hidden">
                         <!-- Alumni Photo -->
                         <div class="h-56 relative overflow-hidden bg-gradient-to-br from-primary-400 via-primary-600 to-primary-400">
-                            @if($alumnus->photo_path)
-                                <img src="{{ asset('storage/' . $alumnus->photo_path) }}" alt="{{ $alumnus->first_name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            @else
-                                <div class="w-full h-full flex items-center justify-center">
-                                    <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                        <span class="text-white text-3xl font-bold">{{ substr($alumnus->first_name, 0, 1) }}{{ substr($alumnus->last_name, 0, 1) }}</span>
-                                    </div>
-                                </div>
-                            @endif
+                            <x-member-photo :member="$alumnus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                             
                             <!-- Graduation Year Badge -->
                             @if($alumnus->graduation_year)
@@ -838,12 +785,12 @@
                 <div class="md:col-span-1">
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-800 p-2 shadow-lg">
-                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                            <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                         </div>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">AAMUSTED Alumni</h3>
+                    <h3 class="text-xl font-bold mb-2">USTED Alumni</h3>
                     <p class="text-gray-400 text-sm mb-6">
-                        The exclusive digital home for AAMUSTED alumni worldwide. Connect, grow, and make a difference together.
+                        The exclusive digital home for USTED alumni worldwide. Connect, grow, and make a difference together.
                     </p>
                 </div>
 
@@ -884,7 +831,7 @@
             <div class="border-t border-gray-800 pt-8">
                 <div class="flex flex-col md:flex-row justify-between items-center">
                     <p class="text-gray-400 text-sm mb-4 md:mb-0">
-                        &copy; {{ date('Y') }} AAMUSTED Alumni Connect. All rights reserved.
+                        &copy; {{ date('Y') }} USTED Alumni Connect. All rights reserved.
                     </p>
                     <div class="flex space-x-6">
                         <a href="#" class="text-gray-400 hover:text-primary-400 transition-colors">

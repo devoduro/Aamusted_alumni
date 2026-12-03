@@ -244,7 +244,7 @@
             <div class="church-logo">
                 🏛️
             </div>
-            <div class="church-name">AAMUSTED Alumni </div>
+            <div class="church-name">USTED Alumni </div>
 
             <div class="receipt-title">DONATION RECEIPT</div>
         </div>
@@ -434,7 +434,7 @@
         <div class="receipt-footer">
             <div class="thank-you">Thank you for your generous donation!</div>
             <div class="footer-text">
-                This receipt serves as acknowledgment of your donation to Aamusted Alumni Association.<br>
+                This receipt serves as acknowledgment of your donation to USTED Alumni Association.<br>
                 Please keep this receipt for your records and tax purposes.<br><br>
                
                 Generated on: {{ now()->format('F d, Y \a\t g:i A') }}

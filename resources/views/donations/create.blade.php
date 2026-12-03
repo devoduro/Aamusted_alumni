@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Make a Donation')
-@section('subtitle', 'Support AAMUSTED Alumni initiatives')
+@section('subtitle', 'Support USTED Alumni initiatives')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50 py-8">
@@ -12,7 +12,7 @@
                 <i class="fas fa-heart text-white text-3xl"></i>
             </div>
             <h1 class="text-3xl font-bold" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Make a Contribution</h1>
-            <p class="text-gray-600 text-lg mt-2">Your generous contribution helps support AAMUSTED alumni initiatives</p>
+            <p class="text-gray-600 text-lg mt-2">Your generous contribution helps support USTED alumni initiatives</p>
         </div>
 
         <form id="donation-form" class="space-y-8">
@@ -104,7 +104,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Member Selection -->
                     <div class="md:col-span-2">
-                        <label class="block text-sm font-semibold text-gray-800 mb-2">Are you an AAMUSTED alumni?</label>
+                        <label class="block text-sm font-semibold text-gray-800 mb-2">Are you an USTED alumni?</label>
                         <div class="flex space-x-4">
                             <label class="flex items-center">
                                 <input type="radio" name="is_member" value="yes" class="mr-2 text-primary-600 focus:ring-primary-500">

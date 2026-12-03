@@ -1,8 +1,8 @@
-# AAMUSTED Alumni Database System - Installation Guide
+# USTED Alumni Database System - Installation Guide
 
 ## 🚀 Quick Start
 
-This guide will help you set up the AAMUSTED Alumni Database System on your local machine or server.
+This guide will help you set up the USTED Alumni Database System on your local machine or server.
 
 ## 📋 Prerequisites
 
@@ -19,8 +19,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url> aamusted-alumni
-cd aamusted-alumni
+git clone <repository-url> USTED-alumni
+cd USTED-alumni
 ```
 
 ### 2. Install PHP Dependencies
@@ -53,7 +53,7 @@ Edit the `.env` file with your database credentials:
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=aamusted_alumni
+DB_DATABASE=USTED_alumni
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
 ```
@@ -69,8 +69,8 @@ MAIL_PORT=587
 MAIL_USERNAME=your_email@domain.com
 MAIL_PASSWORD=your_email_password
 MAIL_ENCRYPTION=tls
-MAIL_FROM_ADDRESS=noreply@aamusted-alumni.org
-MAIL_FROM_NAME="AAMUSTED Alumni System"
+MAIL_FROM_ADDRESS=noreply@USTED-alumni.org
+MAIL_FROM_NAME="USTED Alumni System"
 ```
 
 ### 7. Configure SMS Settings (Optional)
@@ -80,7 +80,7 @@ For SMS functionality, add your SMS provider settings:
 ```env
 SMS_PROVIDER=mnotify
 SMS_API_KEY=your_sms_api_key
-SMS_SENDER_ID=AAMUSTED
+SMS_SENDER_ID=USTED
 ```
 
 ### 8. Configure Payment Gateway (Optional)
@@ -131,7 +131,7 @@ chown -R www-data:www-data storage bootstrap/cache
 
 After seeding, you can log in with:
 
-- **Email**: admin@aamusted-alumni.org
+- **Email**: admin@USTED-alumni.org
 - **Password**: admin123
 
 **⚠️ Important**: Change the default password immediately after first login!
@@ -144,16 +144,16 @@ Create a virtual host configuration:
 
 ```apache
 <VirtualHost *:80>
-    ServerName aamusted-alumni.local
-    DocumentRoot /path/to/aamusted-alumni/public
+    ServerName USTED-alumni.local
+    DocumentRoot /path/to/USTED-alumni/public
     
-    <Directory /path/to/aamusted-alumni/public>
+    <Directory /path/to/USTED-alumni/public>
         AllowOverride All
         Require all granted
     </Directory>
     
-    ErrorLog ${APACHE_LOG_DIR}/aamusted-alumni_error.log
-    CustomLog ${APACHE_LOG_DIR}/aamusted-alumni_access.log combined
+    ErrorLog ${APACHE_LOG_DIR}/USTED-alumni_error.log
+    CustomLog ${APACHE_LOG_DIR}/USTED-alumni_access.log combined
 </VirtualHost>
 ```
 
@@ -162,8 +162,8 @@ Create a virtual host configuration:
 ```nginx
 server {
     listen 80;
-    server_name aamusted-alumni.local;
-    root /path/to/aamusted-alumni/public;
+    server_name USTED-alumni.local;
+    root /path/to/USTED-alumni/public;
     
     add_header X-Frame-Options "SAMEORIGIN";
     add_header X-Content-Type-Options "nosniff";
@@ -204,15 +204,15 @@ For better performance, set up queue workers:
 sudo apt-get install supervisor
 
 # Create supervisor configuration
-sudo nano /etc/supervisor/conf.d/aamusted-alumni-worker.conf
+sudo nano /etc/supervisor/conf.d/USTED-alumni-worker.conf
 ```
 
 Add the following configuration:
 
 ```ini
-[program:aamusted-alumni-worker]
+[program:USTED-alumni-worker]
 process_name=%(program_name)s_%(process_num)02d
-command=php /path/to/aamusted-alumni/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+command=php /path/to/USTED-alumni/artisan queue:work --sleep=3 --tries=3 --max-time=3600
 autostart=true
 autorestart=true
 stopasgroup=true
@@ -220,7 +220,7 @@ killasgroup=true
 user=www-data
 numprocs=2
 redirect_stderr=true
-stdout_logfile=/path/to/aamusted-alumni/storage/logs/worker.log
+stdout_logfile=/path/to/USTED-alumni/storage/logs/worker.log
 stopwaitsecs=3600
 ```
 
@@ -233,7 +233,7 @@ Add the following to your crontab for scheduled tasks:
 crontab -e
 
 # Add this line
-* * * * * cd /path/to/aamusted-alumni && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /path/to/USTED-alumni && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 ### SSL Certificate (Production)
@@ -312,7 +312,7 @@ For technical support or issues:
 
 1. Check the application logs
 2. Review this installation guide
-3. Contact the AAMUSTED Old Students Association IT Committee
+3. Contact the USTED Old Students Association IT Committee
 
 ## 🔄 Updates and Maintenance
 
@@ -338,17 +338,17 @@ Set up regular backups:
 
 1. **Database Backup**
    ```bash
-   mysqldump -u username -p aamusted_alumni > backup_$(date +%Y%m%d).sql
+   mysqldump -u username -p USTED_alumni > backup_$(date +%Y%m%d).sql
    ```
 
 2. **File Backup**
    ```bash
-   tar -czf aamusted_alumni_files_$(date +%Y%m%d).tar.gz /path/to/aamusted-alumni
+   tar -czf USTED_alumni_files_$(date +%Y%m%d).tar.gz /path/to/USTED-alumni
    ```
 
 ## 🎉 Congratulations!
 
-Your AAMUSTED Alumni Database System is now ready to use! 
+Your USTED Alumni Database System is now ready to use! 
 
 The system includes:
 - ✅ Alumni registration and verification

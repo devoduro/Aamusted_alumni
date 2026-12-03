@@ -55,7 +55,7 @@ Comprehensive enhancement of the alumni registration approval system at `/member
 - ✅ Welcome message with login instructions
 - ✅ Account details and member ID
 - ✅ Available features highlighted
-- ✅ AAMUSTED branded template
+- ✅ USTED branded template
 
 ## Visual Design
 
@@ -201,7 +201,7 @@ $stats['pending_registrations'] = Member::where('is_verified', false)
 ✅ **Email Integration** - Automatic notifications
 ✅ **Mobile Friendly** - Responsive design
 ✅ **Admin Only** - Secure access control
-✅ **Professional UI** - AAMUSTED branded styling
+✅ **Professional UI** - USTED branded styling
 
 The approval system is now significantly enhanced with better visibility, quicker actions, and improved user experience for both admins and alumni! 🎓✨
 

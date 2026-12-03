@@ -32,7 +32,7 @@ class PasswordResetMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'AAMUSTED Alumni - Password Reset',
+            subject: 'USTED Alumni - Password Reset',
         );
     }
 

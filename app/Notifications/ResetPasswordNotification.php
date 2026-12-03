@@ -65,7 +65,7 @@ class ResetPasswordNotification extends Notification
         ], false));
 
         return (new MailMessage)
-            ->subject('AAMUSTED Alumni - Reset Password Notification')
+            ->subject('USTED Alumni - Reset Password Notification')
             ->view('emails.password-reset-link', [
                 'user' => $notifiable,
                 'resetUrl' => $url,
@@ -87,7 +87,7 @@ class ResetPasswordNotification extends Notification
             'email' => $notifiable->getEmailForPasswordReset(),
         ], false));
 
-        return "AAMUSTED Alumni: Password reset requested. Click here to reset: {$url}";
+        return "USTED Alumni: Password reset requested. Click here to reset: {$url}";
     }
 
     /**

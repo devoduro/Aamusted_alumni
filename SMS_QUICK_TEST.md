@@ -35,7 +35,7 @@ Test SMS
 
 **Message:**
 ```
-This is a test message for AAMUSTED Alumni
+This is a test message for USTED Alumni
 ```
 
 ### **3. SELECT RECIPIENTS (CRITICAL!):**

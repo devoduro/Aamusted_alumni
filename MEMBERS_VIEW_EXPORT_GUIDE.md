@@ -212,6 +212,6 @@ Route::get('/members/export', [MemberController::class, 'export'])
 ✅ **Export to PDF** - Printable document export
 ✅ **Filter Support** - All exports respect current filters
 ✅ **Responsive Design** - Works on all devices
-✅ **Professional UI** - AAMUSTED branded styling
+✅ **Professional UI** - USTED branded styling
 
 The members page now provides comprehensive viewing and exporting capabilities! 🎓✨📊

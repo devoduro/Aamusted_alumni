@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Find Alumni Mentors')
-@section('subtitle', 'Connect with experienced AAMUSTED alumni ready to guide your career')
+@section('subtitle', 'Connect with experienced USTED alumni ready to guide your career')
 
 @section('content')
 <!-- Alumni Mentors Directory with Glass Morphism -->
@@ -23,7 +23,7 @@
                         Network of Mentors
                     </h1>
                     <p class="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
-                        Browse our directory of experienced AAMUSTED alumni who are ready to share their knowledge and guide you on your career journey.
+                        Browse our directory of experienced USTED alumni who are ready to share their knowledge and guide you on your career journey.
                     </p>
                 </div>
 

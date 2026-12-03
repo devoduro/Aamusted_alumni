@@ -50,7 +50,7 @@ class FirstLoginController extends Controller
     private function sendWelcomeSMS($member)
     {
         try {
-            $message = "Welcome to AAMUSTED Alumni Connect, {$member->first_name}! "
+            $message = "Welcome to USTED Alumni Connect, {$member->first_name}! "
                      . "Member ID: {$member->member_id}. "
                      . "Login: " . url('/login') . " "
                      . "Username: {$member->student_id}. "
@@ -110,13 +110,16 @@ class FirstLoginController extends Controller
         // Update password
         $member->update([
             'password' => Hash::make($request->password),
+            'force_password_change' => false,
+            'is_first_login' => false,
+            'last_password_change' => now(),
         ]);
 
         // Send welcome email
         try {
             Mail::send('emails.alumni-welcome', ['member' => $member], function ($message) use ($member) {
                 $message->to($member->email, $member->first_name . ' ' . $member->last_name)
-                        ->subject('Welcome to AAMUSTED Alumni Association! 🎓');
+                        ->subject('Welcome to USTED Alumni Association! 🎓');
             });
             
             \Log::info('Welcome email sent successfully to: ' . $member->email);
@@ -126,6 +129,6 @@ class FirstLoginController extends Controller
         }
 
         return redirect()->route('dashboard')
-            ->with('success', 'Password changed successfully! Welcome to AAMUSTED Alumni Portal. A welcome email has been sent to your inbox.');
+            ->with('success', 'Password changed successfully! Welcome to USTED Alumni Portal. A welcome email has been sent to your inbox.');
     }
 }

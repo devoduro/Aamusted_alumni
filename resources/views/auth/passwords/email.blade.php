@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>AAMUSTED Alumni - Reset Password</title>
+    <title>USTED Alumni - Reset Password</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,10 +161,10 @@
             <!-- Logo and Header -->
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 animate-float p-2">
-                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                 </div>
                 <h1 class="text-4xl font-bold text-white mb-2">Reset Password</h1>
-                <p class="text-white/80 text-lg">Enter your email to receive a password reset link</p>
+                <p class="text-white/80 text-lg">Enter your email or phone number to receive a reset link</p>
             </div>
             
             <!-- Reset Card -->
@@ -202,18 +202,18 @@
                 @csrf
                 
                 <div class="space-y-2">
-                    <label for="email" class="block text-sm font-semibold text-gray-700">Email Address</label>
+                    <label for="login" class="block text-sm font-semibold text-gray-700">Email or phone number</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i class="fas fa-envelope text-gray-400"></i>
                         </div>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus 
-                               autocomplete="email"
+                        <input id="login" name="login" type="text" value="{{ old('login') }}" required autofocus maxlength="120" 
+                               autocomplete="username"
                                class="input-focus block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
-                               placeholder="Enter your email address">
+                               placeholder="you@example.com or 0241234567">
                     </div>
                     <p class="text-xs text-gray-500 mt-1">
-                        <i class="fas fa-info-circle mr-1"></i>We'll send you a password reset link via email
+                        <i class="fas fa-info-circle mr-1"></i>We'll send a reset link by email, or by SMS if you enter your phone number
                     </p>
                 </div>
                 
@@ -238,7 +238,7 @@
         <!-- Footer -->
         <div class="mt-8 text-center">
             <p class="text-white/80 text-sm">
-                &copy; {{ date('Y') }} AAMUSTED Old Students Association. All rights reserved.
+                &copy; {{ date('Y') }} USTED Old Students Association. All rights reserved.
             </p>
         </div>
     </div>

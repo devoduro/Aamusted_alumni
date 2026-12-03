@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', $job->title . ' at ' . $job->company)
-@section('subtitle', 'Job Details - AAMUSTED Alumni Job Board')
+@section('subtitle', 'Job Details - USTED Alumni Job Board')
 
 @section('content')
 <!-- Job Details with Glass Morphism -->
@@ -182,7 +182,7 @@
                                 @endif
                                 <div>
                                     <h3 class="text-lg font-bold text-gray-900">{{ $job->postedBy->full_name }}</h3>
-                                    <p class="text-gray-600">{{ $job->postedBy->current_position ?? 'AAMUSTED Alumni' }}</p>
+                                    <p class="text-gray-600">{{ $job->postedBy->current_position ?? 'USTED Alumni' }}</p>
                                     @if($job->postedBy->graduation_year)
                                         <p class="text-sm text-gray-500">Class of {{ $job->postedBy->graduation_year }}</p>
                                     @endif
@@ -308,6 +308,20 @@
         </div>
     </div>
 </div>
+
+@if(auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin')
+<div class="max-w-3xl mx-auto px-4 mb-8">
+    <form method="POST" action="{{ route('jobs.broadcast', $job) }}" class="rounded-2xl border border-green-200 bg-green-50 p-4" onsubmit="return confirm('Send this job opportunity to all active alumni?')">
+        @csrf
+        <p class="mb-2 font-semibold text-gray-800"><i class="fas fa-paper-plane mr-2"></i>Send this opportunity to alumni</p>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+            <label class="flex items-center gap-2"><input type="checkbox" name="email" value="1" checked> Email</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="sms" value="1" checked> SMS</label>
+            <button class="rounded-lg bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-700">Send</button>
+        </div>
+    </form>
+</div>
+@endif
 
 <!-- Application Modal -->
 @auth

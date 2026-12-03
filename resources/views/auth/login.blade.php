@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>AAMUSTED Alumni - Login</title>
+    <title>USTED Alumni - Login</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,10 +161,10 @@
             <!-- Logo and Header -->
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 animate-float p-2">
-                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                 </div>
                 <h1 class="text-4xl font-bold text-white mb-2">Welcome Back</h1>
-                <p class="text-white/80 text-lg">Sign in to AAMUSTED Alumni System</p>
+                <p class="text-white/80 text-lg">Sign in to USTED Alumni System</p>
             </div>
             
             <!-- Login Card -->
@@ -277,7 +277,7 @@
             <!-- Footer -->
             <div class="mt-8 text-center">
                 <p class="text-white/80 text-sm">
-                    &copy; {{ date('Y') }} AAMUSTED Old Students Association. All rights reserved.
+                    &copy; {{ date('Y') }} USTED Old Students Association. All rights reserved.
                 </p>
             </div>
         </div>

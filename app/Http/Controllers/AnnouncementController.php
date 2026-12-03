@@ -335,29 +335,18 @@ class AnnouncementController extends Controller
     }
 
     /**
-     * Send announcement notifications.
+     * Send the announcement to alumni by email and/or SMS.
      */
-    public function sendNotifications(Announcement $announcement)
+    public function sendNotifications(\Illuminate\Http\Request $request, Announcement $announcement)
     {
-        // This would typically integrate with email and SMS services
-        $emailSent = false;
-        $smsSent = false;
-
-        if ($announcement->send_email) {
-            // Send email notifications
-            $emailSent = true; // Placeholder
+        $email = $request->boolean('email', (bool) $announcement->send_email);
+        $sms = $request->boolean('sms', (bool) $announcement->send_sms);
+        if (! $email && ! $sms) {
+            return back()->with('error', 'Choose email, SMS or both.');
         }
 
-        if ($announcement->send_sms) {
-            // Send SMS notifications
-            $smsSent = true; // Placeholder
-        }
+        $r = app(\App\Services\MemberBroadcaster::class)->announcement($announcement, $email, $sms);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Notifications sent successfully!',
-            'email_sent' => $emailSent,
-            'sms_sent' => $smsSent
-        ]);
+        return back()->with('success', "Announcement sent: {$r['emailed']} email(s), {$r['texted']} SMS" . ($r['failed'] ? ", {$r['failed']} failed." : '.'));
     }
 }

@@ -1,4 +1,4 @@
-# AAMUSTED Alumni System - New Features Implementation Guide
+# USTED Alumni System - New Features Implementation Guide
 
 ## Overview
 This document outlines the implementation of three major features for alumni:
@@ -332,7 +332,7 @@ public function show($id)
 public function downloadReceipt($id)
 {
     // Generate PDF receipt
-    // With AAMUSTED branding
+    // With USTED branding
     // Download
 }
 ```
@@ -374,7 +374,7 @@ return redirect($response->data->authorization_url);
 **Location**: `/resources/views/emails/contribution-receipt.blade.php`
 
 **Contents**:
-- AAMUSTED logo and branding
+- USTED logo and branding
 - Contribution details
 - Receipt number
 - Amount and currency
@@ -574,7 +574,7 @@ PAYSTACK_MERCHANT_EMAIL=your_email
 ### For Users:
 - User Guide: `/docs/user-guide.pdf`
 - Video Tutorials: Available in dashboard
-- Support Email: support@aamusted-alumni.org
+- Support Email: support@USTED-alumni.org
 - Help Center: `/help`
 
 ---
@@ -590,7 +590,7 @@ All three features are now ready for implementation:
 **Next Steps**:
 1. Run migrations to create new tables
 2. Create controllers for job applications and contributions
-3. Create views with AAMUSTED branding
+3. Create views with USTED branding
 4. Integrate payment gateway
 5. Test thoroughly
 6. Deploy to production

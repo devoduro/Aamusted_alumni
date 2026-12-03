@@ -148,7 +148,7 @@
             <div class="greeting">Congratulations, {{ $alumni->first_name }}! 🎉</div>
             
             <p style="font-size: 16px; line-height: 1.8;">
-                We're excited to inform you that your registration with the <strong>AAMUSTED Old Students Association</strong> has been <strong style="color: #228B22;">approved and verified</strong>! You are now an official member of our alumni network.
+                We're excited to inform you that your registration with the <strong>USTED Old Students Association</strong> has been <strong style="color: #228B22;">approved and verified</strong>! You are now an official member of our alumni network.
             </p>
             
             <div class="success-box">
@@ -222,7 +222,7 @@
                 <h3 style="margin-top: 0; font-size: 20px;">🚀 Get Started with These Features</h3>
                 <ul style="margin: 15px 0; padding-left: 20px; line-height: 1.8;">
                     <li><strong>Complete Your Profile:</strong> Add your photo, bio, and professional details</li>
-                    <li><strong>Download Digital ID:</strong> Get your official AAMUSTED Alumni ID card</li>
+                    <li><strong>Download Digital ID:</strong> Get your official USTED Alumni ID card</li>
                     <li><strong>Connect with Alumni:</strong> Search and network with fellow graduates</li>
                     <li><strong>Explore Job Board:</strong> Access exclusive job opportunities</li>
                     <li><strong>Join Mentorship:</strong> Become a mentor or find one</li>
@@ -259,7 +259,7 @@
             </div>
             
             <p style="font-size: 16px; line-height: 1.8;">
-                Need help getting started? Contact us at <a href="mailto:alumni@aamusted.edu.gh" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni@aamusted.edu.gh</a> or visit our <a href="{{ url('/') }}" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni portal</a>.
+                Need help getting started? Contact us at <a href="mailto:alumni@USTED.edu.gh" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni@USTED.edu.gh</a> or visit our <a href="{{ url('/') }}" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni portal</a>.
             </p>
             
             <p style="font-size: 18px; font-weight: 600; color: #228B22; text-align: center; margin-top: 30px;">
@@ -268,11 +268,11 @@
         </div>
         
         <div class="footer">
-            <div class="footer-logo">🎓 AAMUSTED Alumni Association</div>
+            <div class="footer-logo">🎓 USTED Alumni Association</div>
             <p><strong>Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development</strong></p>
             <p style="margin: 10px 0;">Connect. Grow. Make a Difference.</p>
             <p style="font-size: 12px; color: #999; margin-top: 15px;">
-                © {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.
+                © {{ date('Y') }} USTED Alumni Association. All rights reserved.
             </p>
         </div>
     </div>

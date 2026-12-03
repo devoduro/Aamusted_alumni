@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Receipt - AAMUSTED Alumni</title>
+    <title>Payment Receipt - USTED Alumni</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -125,7 +125,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>💳 Payment Receipt - AAMUSTED Alumni</h1>
+            <h1>💳 Payment Receipt - USTED Alumni</h1>
         </div>
         
         <div class="content">

@@ -3,7 +3,7 @@
 @section('title', 'Documents')
 
 @section('content')
-<!-- Enhanced Documents Page with AAMUSTED Brand -->
+<!-- Enhanced Documents Page with USTED Brand -->
 <div class="relative min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50">
     <!-- Decorative Background Elements -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">

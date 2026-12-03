@@ -5,7 +5,7 @@
 
 @section('content')
 <style>
-    .aamusted-gradient {
+    .USTED-gradient {
         background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);
     }
 </style>
@@ -48,7 +48,7 @@
                     </select>
                 </div>
                 <div class="flex items-end">
-                    <button type="submit" class="w-full px-6 py-2 aamusted-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
+                    <button type="submit" class="w-full px-6 py-2 USTED-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
                         <i class="fas fa-search mr-2"></i>Search
                     </button>
                 </div>
@@ -60,7 +60,7 @@
             @forelse($mentors as $mentor)
                 <div class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all overflow-hidden">
                     <!-- Profile Header -->
-                    <div class="aamusted-gradient p-6 text-white">
+                    <div class="USTED-gradient p-6 text-white">
                         <div class="flex items-center space-x-4">
                             @if($mentor->photo_path)
                                 <img src="{{ asset('storage/' . $mentor->photo_path) }}" class="w-20 h-20 rounded-full border-4 border-white object-cover">
@@ -135,7 +135,7 @@
                             </a>
                             <form action="{{ route('member.request-mentor', $mentor) }}" method="POST" class="flex-1">
                                 @csrf
-                                <button type="submit" class="w-full px-4 py-2 aamusted-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
+                                <button type="submit" class="w-full px-4 py-2 USTED-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
                                     <i class="fas fa-paper-plane mr-2"></i>Request
                                 </button>
                             </form>
@@ -148,7 +148,7 @@
                         <i class="fas fa-user-friends text-gray-300 text-6xl mb-4"></i>
                         <h3 class="text-2xl font-bold text-gray-900 mb-2">No Mentors Found</h3>
                         <p class="text-gray-600 mb-6">Try adjusting your search filters or check back later</p>
-                        <a href="{{ route('member.find-mentors') }}" class="inline-flex items-center px-6 py-3 aamusted-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
+                        <a href="{{ route('member.find-mentors') }}" class="inline-flex items-center px-6 py-3 USTED-gradient text-white rounded-lg hover:opacity-90 transition-all font-semibold shadow-lg">
                             <i class="fas fa-redo mr-2"></i>Clear Filters
                         </a>
                     </div>

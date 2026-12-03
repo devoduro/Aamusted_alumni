@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Executives')
-@section('subtitle', 'Meet the AAMUSTED Alumni Association Leadership 2025-2027')
+@section('subtitle', 'Meet the USTED Alumni Association Leadership 2025-2027')
 
 @section('content')
 <div class="relative min-h-screen" style="background: linear-gradient(135deg, rgba(158, 28, 96, 0.03) 0%, rgba(245, 173, 24, 0.03) 100%);">
@@ -188,25 +188,25 @@
                 <h2 class="text-3xl font-bold mb-6" style="color: #9E1C60;">Connect With Us</h2>
                 <p class="text-gray-600 mb-8 text-lg">Follow us on social media for updates and alumni news</p>
                 <div class="flex items-center justify-center space-x-8">
-                    <a href="https://facebook.com/Alumni_AAMUSTED" target="_blank" class="group">
+                    <a href="https://facebook.com/Alumni_USTED" target="_blank" class="group">
                         <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110" style="background: linear-gradient(135deg, #1877F2 0%, #0C63D4 100%);">
                             <i class="fab fa-facebook-f text-white text-2xl"></i>
                         </div>
                         <p class="text-sm mt-2 text-gray-600 font-semibold">Facebook</p>
                     </a>
-                    <a href="https://twitter.com/Alumni_AAMUSTED" target="_blank" class="group">
+                    <a href="https://twitter.com/Alumni_USTED" target="_blank" class="group">
                         <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110" style="background: linear-gradient(135deg, #000000 0%, #333333 100%);">
                             <i class="fab fa-x-twitter text-white text-2xl"></i>
                         </div>
                         <p class="text-sm mt-2 text-gray-600 font-semibold">X (Twitter)</p>
                     </a>
-                    <a href="https://linkedin.com/company/Alumni_AAMUSTED" target="_blank" class="group">
+                    <a href="https://linkedin.com/company/Alumni_USTED" target="_blank" class="group">
                         <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110" style="background: linear-gradient(135deg, #0A66C2 0%, #004182 100%);">
                             <i class="fab fa-linkedin-in text-white text-2xl"></i>
                         </div>
                         <p class="text-sm mt-2 text-gray-600 font-semibold">LinkedIn</p>
                     </a>
-                    <a href="https://instagram.com/Alumni_AAMUSTED" target="_blank" class="group">
+                    <a href="https://instagram.com/Alumni_USTED" target="_blank" class="group">
                         <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110" style="background: linear-gradient(135deg, #E4405F 0%, #C13584 50%, #833AB4 100%);">
                             <i class="fab fa-instagram text-white text-2xl"></i>
                         </div>
@@ -214,7 +214,7 @@
                     </a>
                 </div>
                 <div class="mt-8 text-gray-600">
-                    <p class="font-semibold text-lg">@Alumni_AAMUSTED</p>
+                    <p class="font-semibold text-lg">@Alumni_USTED</p>
                 </div>
             </div>
 

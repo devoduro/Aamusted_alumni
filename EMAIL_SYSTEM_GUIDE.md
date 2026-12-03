@@ -1,7 +1,7 @@
-# AAMUSTED Alumni Email System Guide
+# USTED Alumni Email System Guide
 
 ## Overview
-This document provides a comprehensive guide to the AAMUSTED Alumni email system, including all email templates and how to send them.
+This document provides a comprehensive guide to the USTED Alumni email system, including all email templates and how to send them.
 
 ## Email Configuration
 Your `.env` file is configured with Gmail SMTP:
@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Mail;
 // In AlumniController@store method, after creating the alumni record
 Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
     $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-            ->subject('Registration Successful - AAMUSTED Alumni');
+            ->subject('Registration Successful - USTED Alumni');
 });
 ```
 
@@ -47,12 +47,12 @@ Mail::send('emails.alumni-registration-approved', [
     'totalAlumni' => Member::where('is_verified', true)->count()
 ], function ($message) use ($alumni) {
     $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-            ->subject('Account Approved - Welcome to AAMUSTED Alumni!');
+            ->subject('Account Approved - Welcome to USTED Alumni!');
 });
 ```
 
 ### 3. Payment Receipt Email
-**Template:** `resources/views/emails/payment-receipt.blade.php` (Updated with AAMUSTED branding)
+**Template:** `resources/views/emails/payment-receipt.blade.php` (Updated with USTED branding)
 **When to Send:** Immediately after a payment is recorded
 **Purpose:** Provide official receipt for alumni contributions/payments
 
@@ -91,7 +91,7 @@ protected function schedule(Schedule $schedule)
                     'totalAlumni' => Member::where('is_verified', true)->count()
                 ], function ($message) use ($alumni) {
                     $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                            ->subject('🎉 Happy Birthday from AAMUSTED Alumni! 🎂');
+                            ->subject('🎉 Happy Birthday from USTED Alumni! 🎂');
                 });
             }
         }
@@ -118,7 +118,7 @@ public function store(Request $request)
     try {
         Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
             $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                    ->subject('Registration Successful - AAMUSTED Alumni');
+                    ->subject('Registration Successful - USTED Alumni');
         });
     } catch (\Exception $e) {
         \Log::error('Failed to send registration email: ' . $e->getMessage());
@@ -148,7 +148,7 @@ public function verify(Member $alumni)
             'totalAlumni' => Member::where('is_verified', true)->count()
         ], function ($message) use ($alumni) {
             $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                    ->subject('Account Approved - Welcome to AAMUSTED Alumni!');
+                    ->subject('Account Approved - Welcome to USTED Alumni!');
         });
     } catch (\Exception $e) {
         \Log::error('Failed to send approval email: ' . $e->getMessage());
@@ -217,7 +217,7 @@ class Kernel extends ConsoleKernel
                             'totalAlumni' => Member::where('is_verified', true)->count()
                         ], function ($message) use ($alumni) {
                             $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                                    ->subject('🎉 Happy Birthday from AAMUSTED Alumni! 🎂');
+                                    ->subject('🎉 Happy Birthday from USTED Alumni! 🎂');
                         });
                         
                         \Log::info('Birthday email sent to: ' . $alumni->email);
@@ -289,12 +289,12 @@ Access:
 ## Email Features
 
 ### All Email Templates Include:
-✅ **AAMUSTED Brand Colors** - Primary (#9E1C60), Secondary (#F5AD18), Accent (#228B22)
+✅ **USTED Brand Colors** - Primary (#9E1C60), Secondary (#F5AD18), Accent (#228B22)
 ✅ **Responsive Design** - Works on all devices and email clients
 ✅ **Professional Layout** - Modern gradient headers with animations
 ✅ **Clear CTAs** - Action buttons for next steps
 ✅ **Comprehensive Information** - All relevant details included
-✅ **Footer Branding** - Consistent AAMUSTED Alumni branding
+✅ **Footer Branding** - Consistent USTED Alumni branding
 
 ### Email Styling:
 - Modern gradient backgrounds
@@ -345,7 +345,7 @@ php artisan schedule:work
 4. Birthday Email
 
 ✅ **All templates feature:**
-- AAMUSTED brand colors and styling
+- USTED brand colors and styling
 - Responsive design
 - Professional layouts
 - Clear call-to-actions

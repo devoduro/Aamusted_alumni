@@ -4,7 +4,7 @@
 @section('subtitle', 'Configure general system settings and preferences')
 
 @section('content')
-<!-- Enhanced System Settings with AAMUSTED Brand -->
+<!-- Enhanced System Settings with USTED Brand -->
 <div class="relative min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50">
     <!-- Decorative Background Elements -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -29,7 +29,7 @@
                     
                     <div>
                         <h2 class="text-3xl font-bold mb-2" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">System Settings</h2>
-                        <p class="text-gray-600">Configure general system settings and preferences for the AAMUSTED Alumni management system.</p>
+                        <p class="text-gray-600">Configure general system settings and preferences for the USTED Alumni management system.</p>
                     </div>
                 </div>
             </div>

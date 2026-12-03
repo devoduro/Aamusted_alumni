@@ -258,6 +258,37 @@ class MemberController extends Controller
     }
 
     /**
+     * Printable account statement: dues and contributions for one member.
+     * Admins can print anyone's; a member can print only their own.
+     */
+    public function statement(Request $request, Member $member)
+    {
+        $admin = auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin';
+        $self = auth()->guard('member')->check() && auth()->guard('member')->id() === $member->id;
+        abort_unless($admin || $self, 403);
+
+        $data = $request->validate(['from' => ['nullable', 'date'], 'to' => ['nullable', 'date', 'after_or_equal:from']]);
+        $from = $data['from'] ?? null;
+        $to = $data['to'] ?? now()->toDateString();
+
+        $range = fn ($q, $col) => $q->when($from, fn ($q) => $q->whereDate($col, '>=', $from))->whereDate($col, '<=', $to);
+
+        $payments = $range(\App\Models\MemberPayment::where('member_id', $member->id)->where('status', 'confirmed'), 'payment_date')->orderBy('payment_date')->get();
+        $dues = $payments->where('payment_type', 'alumni_dues')->values();
+        $otherPayments = $payments->where('payment_type', '!=', 'alumni_dues')->values();
+        $donations = $range(\App\Models\Donation::where('member_id', $member->id)->where('status', 'confirmed'), 'donation_date')->orderBy('donation_date')->get();
+        $outstanding = \App\Models\DuesInvoice::with('plan:id,name')->where('member_id', $member->id)->outstanding()->orderBy('created_at')->get();
+
+        $totals = [
+            'dues' => (float) $dues->sum('amount'),
+            'contributions' => (float) $otherPayments->sum('amount') + (float) $donations->sum('amount'),
+            'outstanding' => (float) $outstanding->sum('amount'),
+        ];
+
+        return view('members.statement', compact('member', 'dues', 'otherPayments', 'donations', 'outstanding', 'totals', 'from', 'to'));
+    }
+
+    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Member $member)
@@ -460,7 +491,7 @@ class MemberController extends Controller
                         'isRemoteEnabled' => true,
                         'isHtml5ParserEnabled' => true,
                     ]);
-                return $pdf->download("aamusted_alumni_export_{$timestamp}.pdf");
+                return $pdf->download("USTED_alumni_export_{$timestamp}.pdf");
                 
             case 'csv':
             default:

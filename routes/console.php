@@ -6,3 +6,10 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+use Illuminate\Support\Facades\Schedule;
+
+// Pay links go out on each plan's schedule (monthly, quarterly, every 6 months or yearly).
+Schedule::command('dues:send')->dailyAt('08:00')->withoutOverlapping()->name('dues-send');
+// Speso's callback is the fast path, not a guarantee: sweep for anything it missed.
+Schedule::command('speso:reconcile')->everyMinute()->withoutOverlapping()->runInBackground()->name('speso-reconcile');

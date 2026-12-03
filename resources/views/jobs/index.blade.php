@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Job Board')
-@section('subtitle', 'Discover career opportunities within the AAMUSTED alumni network')
+@section('subtitle', 'Discover career opportunities within the USTED alumni network')
 
 @section('content')
 <!-- Alumni Job Board with Glass Morphism -->
@@ -23,7 +23,7 @@
                         Alumni Job Board
                     </h1>
                     <p class="text-gray-600 text-xl max-w-3xl mx-auto leading-relaxed">
-                        Connect with career opportunities shared by fellow AAMUSTED alumni. Find your next role or help others advance their careers.
+                        Connect with career opportunities shared by fellow USTED alumni. Find your next role or help others advance their careers.
                     </p>
                 </div>
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>AAMUSTED Alumni - Admin Login</title>
+    <title>USTED Alumni - Admin Login</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,10 +61,10 @@
             <!-- Logo and Header -->
             <div class="text-center mb-8">
                 <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 backdrop-blur-sm rounded-2xl mb-6 p-2">
-                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
                 </div>
                 <h1 class="text-4xl font-bold text-white mb-2">Admin Portal</h1>
-                <p class="text-white/80 text-lg">AAMUSTED Alumni System</p>
+                <p class="text-white/80 text-lg">USTED Alumni System</p>
                 <div class="mt-4 inline-flex items-center px-4 py-2 bg-yellow-500/20 border border-yellow-500/50 rounded-xl">
                     <i class="fas fa-shield-alt text-yellow-300 mr-2"></i>
                     <span class="text-yellow-100 text-sm font-semibold">Administrator Access Only</span>
@@ -116,7 +116,7 @@
                             <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus 
                                    autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
                                    class="block w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-2xl bg-gray-50/50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 text-gray-900 placeholder-gray-500 transition-all duration-300"
-                                   placeholder="admin@aamusted-alumni.org"
+                                   placeholder="admin@USTED-alumni.org"
                                    onpaste="setTimeout(() => this.value = this.value.trim(), 0)"
                                    onchange="this.value = this.value.trim()">
                         </div>
@@ -173,7 +173,7 @@
             <!-- Footer -->
             <div class="mt-8 text-center">
                 <p class="text-white/80 text-sm">
-                    &copy; {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.
+                    &copy; {{ date('Y') }} USTED Alumni Association. All rights reserved.
                 </p>
                 <div class="mt-4">
                     <a href="{{ route('login') }}" class="text-white/90 hover:text-white text-sm font-semibold transition-colors">

@@ -129,10 +129,30 @@ class AlumniController extends Controller
     /**
      * Store new alumni registration
      */
+    /** Live check from the registration form: is this index number already in the system? Status only, no personal data. */
+    public function checkIndex(Request $request)
+    {
+        $id = $this->normalizeIndex((string) $request->query('student_id'));
+        if (! preg_match(self::INDEX_PATTERN, $id)) {
+            return response()->json(['status' => 'invalid']);
+        }
+
+        return response()->json(['status' => Member::withTrashed()->where('student_id', $id)->exists() ? 'exists' : 'new']);
+    }
+
+    private const INDEX_PATTERN = '/^[A-Za-z0-9\/\-]{5,20}$/';
+
+    private function normalizeIndex(string $v): string
+    {
+        return strtoupper(preg_replace('/\s+/', '', trim($v)));
+    }
+
     public function store(Request $request)
     {
+        $request->merge(['student_id' => $this->normalizeIndex((string) $request->input('student_id'))]);
+
         $validator = Validator::make($request->all(), [
-            'student_id' => 'required|string|unique:members,student_id',
+            'student_id' => ['required', 'string', 'regex:' . self::INDEX_PATTERN, 'unique:members,student_id'],
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
             'email' => 'required|email|unique:members,email',
@@ -142,7 +162,7 @@ class AlumniController extends Controller
             'department' => 'required|string',
             'faculty' => 'required|string',
             'campus' => 'nullable|in:Kumasi,Mampong',
-            'password' => 'required|string|min:8|confirmed',
+            'password' => ['required', 'string', 'confirmed', \Illuminate\Validation\Rules\Password::min(8)->letters()->numbers()],
             'date_of_birth' => 'required|date',
             'gender' => 'required|in:male,female',
             'occupation' => 'nullable|string',
@@ -150,6 +170,9 @@ class AlumniController extends Controller
             'city' => 'nullable|string',
             'country' => 'required|string',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
+        ], [
+            'student_id.unique' => 'This index number is already in the system. Please sign in instead, or use "Forgot password" (you can reset by SMS with your phone number).',
+            'student_id.regex' => 'Enter a valid index number: 5-20 letters, digits, "/" or "-".',
         ]);
 
         if ($validator->fails()) {
@@ -157,6 +180,8 @@ class AlumniController extends Controller
         }
 
         $data = $request->all();
+        // Not on the register (the unique rule above proves it): an admin must confirm the index number before approval.
+        $data['index_on_register'] = false;
         $data['password'] = Hash::make($request->password);
         $data['alumni_registration_date'] = now();
         $data['membership_status'] = 'active';
@@ -178,7 +203,7 @@ class AlumniController extends Controller
         try {
             \Illuminate\Support\Facades\Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
                 $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                        ->subject('Registration Successful - AAMUSTED Alumni Association');
+                        ->subject('Registration Successful - USTED Alumni Association');
             });
             
             \Log::info('Registration email sent successfully to: ' . $alumni->email);
@@ -188,7 +213,7 @@ class AlumniController extends Controller
         }
 
         return redirect()->route('alumni.show', $alumni)
-            ->with('success', 'Registration successful! Please check your email for confirmation. Your account is pending verification by an administrator.');
+            ->with('success', 'Registration successful! Please check your email for confirmation. Your index number was not found on the alumni register, so an administrator will confirm it before your account is approved.');
     }
 
     /**
@@ -317,6 +342,7 @@ class AlumniController extends Controller
 
         $alumni->update([
             'is_verified' => true,
+            'index_on_register' => true, // approving confirms the index number
             'verification_date' => now(),
             'verified_by' => auth()->user()->full_name
         ]);
@@ -350,7 +376,7 @@ class AlumniController extends Controller
                 'totalAlumni' => $totalAlumni
             ], function ($message) use ($alumni) {
                 $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
-                        ->subject('Account Approved - Welcome to AAMUSTED Alumni!');
+                        ->subject('Account Approved - Welcome to USTED Alumni!');
             });
             
             \Log::info('Approval email sent successfully to: ' . $alumni->email);

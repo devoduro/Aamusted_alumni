@@ -19,11 +19,30 @@ class MNotifyService
         $this->baseUrl = 'https://sms.pastechsolutions.com';
     }
 
+    /** SMS_PROVIDER=speso routes every SMS through Speso (same as drezwel_app). */
+    protected function usesSpeso(): bool
+    {
+        return config('services.sms.provider') === 'speso';
+    }
+
+    protected function sendViaSpeso($recipient, $message, $senderId = null): array
+    {
+        $r = SpesoClient::make()->sendSms((string) $recipient, (string) $message, $senderId);
+
+        return $r['success']
+            ? ['success' => true, 'message_id' => null, 'campaign_id' => null, 'cost' => 0, 'message' => $r['message'], 'response' => $r['response'] ?? []]
+            : ['success' => false, 'error' => $r['message'], 'message' => $r['message'], 'response' => $r['response'] ?? []];
+    }
+
     /**
      * Send SMS to a single recipient.
      */
     public function sendSMS($recipient, $message, $senderId = null)
     {
+        if ($this->usesSpeso()) {
+            return $this->sendViaSpeso($recipient, $message, $senderId);
+        }
+
         try {
             $url = $this->baseUrl . '/smsapi?' . http_build_query([
                 'key' => $this->apiKey,
@@ -91,6 +110,20 @@ class MNotifyService
      */
     public function sendBulkSMS($recipients, $message, $senderId = null)
     {
+        if ($this->usesSpeso()) {
+            $sent = 0;
+            $last = null;
+            foreach ($recipients as $recipient) {
+                $r = $this->sendViaSpeso($recipient, $message, $senderId);
+                $last = $r;
+                $sent += $r['success'] ? 1 : 0;
+            }
+
+            return $sent > 0
+                ? ['success' => true, 'message_id' => null, 'cost' => 0, 'recipient_count' => $sent, 'response' => $last['response'] ?? []]
+                : ['success' => false, 'error' => $last['error'] ?? 'Bulk SMS sending failed', 'response' => $last['response'] ?? []];
+        }
+
         try {
             // Format all phone numbers
             $formattedRecipients = array_map([$this, 'formatPhoneNumber'], $recipients);

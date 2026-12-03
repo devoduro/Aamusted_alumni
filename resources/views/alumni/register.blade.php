@@ -1,7 +1,7 @@
 @extends('components.app-layout')
 
 @section('title', 'Alumni Registration')
-@section('subtitle', 'Join the AAMUSTED Old Students Association')
+@section('subtitle', 'Join the USTED Old Students Association')
 
 @section('content')
 <div class="min-h-screen bg-gradient-to-br from-slate-50 via-pink-50 to-purple-50 py-8">
@@ -10,13 +10,13 @@
         <!-- Header -->
         <div class="text-center mb-12">
             <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 bg-white p-2">
-                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED Logo" class="w-full h-full object-contain">
+                <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="USTED Logo" class="w-full h-full object-contain">
             </div>
             <h1 class="text-4xl font-bold mb-4" style="background: linear-gradient(90deg, #9E1C60 0%, #811844 50%, #9E1C60 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
                 🎓 Alumni Registration
             </h1>
             <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                Join the AAMUSTED Alumni Association and connect with fellow graduates
+                Join the USTED Alumni Association and connect with fellow graduates
             </p>
             
             <!-- Bulk Import Link for Admins -->
@@ -70,6 +70,30 @@
                 <input type="hidden" name="department_id" id="department-id-input" value="{{ old('department_id') }}">
                 <input type="hidden" name="academic_program_id" id="program-id-input" value="{{ old('academic_program_id') }}">
                 
+
+                <!-- Step 1: verify index number -->
+                <div id="index-card" class="rounded-2xl border-2 border-gray-200 bg-gray-50 p-5 transition-colors">
+                    <div class="mb-3 flex items-center gap-3">
+                        <span id="step1-badge" class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white" style="background:#9E1C60">1</span>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Verify your index number</h3>
+                            <p class="text-sm text-gray-500">We check it against the alumni register before you fill in the rest.</p>
+                        </div>
+                    </div>
+                    <label for="student-id-input" class="mb-2 block text-sm font-semibold text-gray-700">Student ID / Index Number *</label>
+                    <div class="flex flex-col gap-2 sm:flex-row">
+                        <input type="text" id="student-id-input" name="student_id" value="{{ old('student_id') }}" required maxlength="20" autocomplete="off" autocapitalize="characters" inputmode="text"
+                               placeholder="e.g. 5131040000" aria-describedby="index-hint"
+                               class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg tracking-wide focus:border-transparent focus:outline-none focus:ring-2" style="--tw-ring-color:#9E1C60">
+                        <button type="button" id="index-check-btn" class="rounded-xl px-6 py-3 font-semibold text-white sm:w-40" style="background:#9E1C60">Check</button>
+                    </div>
+                    <div id="index-hint" class="mt-3 text-sm" role="status" aria-live="polite"></div>
+                    @error('student_id')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div id="reg-rest" class="space-y-8 transition-opacity" inert aria-disabled="true" style="opacity:.45">
                 <!-- Personal Information -->
                 <div class="space-y-6">
                     <div class="border-b border-gray-200 pb-4">
@@ -245,15 +269,6 @@
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Student ID / Index Number *</label>
-                            <input type="text" name="student_id" value="{{ old('student_id') }}" required
-                                   placeholder="e.g. 5131040000"
-                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
-                            @error('student_id')
-                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
                         
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Graduation Year *</label>
@@ -421,10 +436,16 @@
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Password *</label>
-                            <input type="password" name="password" required minlength="8"
-                                   placeholder="Minimum 8 characters"
-                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
+                            <label for="pw" class="block text-sm font-semibold text-gray-700 mb-2">Password *</label>
+                            <div class="relative">
+                                <input type="password" id="pw" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"
+                                       class="w-full rounded-xl border border-gray-300 px-4 py-3 pr-12 focus:border-transparent focus:outline-none focus:ring-2" style="--tw-ring-color:#9E1C60">
+                                <button type="button" data-toggle-pw class="absolute inset-y-0 right-0 px-4 text-gray-500" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-200"><div id="pw-bar" class="h-full w-0 transition-all"></div></div>
+                            <ul id="pw-rules" class="mt-2 grid grid-cols-1 gap-x-4 text-xs text-gray-500 sm:grid-cols-3">
+                                <li data-rule="len">8+ characters</li><li data-rule="letter">A letter</li><li data-rule="digit">A number</li>
+                            </ul>
                             @error('password')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                             @enderror
@@ -432,9 +453,10 @@
                         
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password *</label>
-                            <input type="password" name="password_confirmation" required minlength="8"
+                            <input type="password" id="pw2" name="password_confirmation" required minlength="8" autocomplete="new-password"
                                    placeholder="Re-enter password"
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:border-transparent" style="--tw-ring-color: #9E1C60;" onfocus="this.style.borderColor='#9E1C60'; this.style.boxShadow='0 0 0 2px rgba(158, 28, 96, 0.2)';" onblur="this.style.borderColor='#D1D5DB'; this.style.boxShadow='none';" transition-all duration-200">
+                            <p id="pw-match" class="mt-1 text-xs"></p>
                             @error('password_confirmation')
                                 <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                             @enderror
@@ -447,7 +469,7 @@
                             <div class="text-sm text-blue-700">
                                 <p class="font-semibold mb-1">Password Requirements:</p>
                                 <ul class="list-disc list-inside space-y-1">
-                                    <li>Minimum 8 characters</li>
+                                    <li>At least 8 characters, with a letter and a number</li>
                                     <li>Both passwords must match</li>
                                 </ul>
                             </div>
@@ -463,6 +485,7 @@
                         Register as Alumni
                     </button>
                 </div>
+                </div><!-- /reg-rest -->
             </form>
         </div>
     </div>
@@ -471,6 +494,80 @@
 
 @push('scripts')
 <script>
+    // ---- Step 1: index number check gates the rest of the form -------------------------------------
+    (function () {
+        const input = document.getElementById('student-id-input'), hint = document.getElementById('index-hint'),
+              rest = document.getElementById('reg-rest'), card = document.getElementById('index-card'),
+              btn = document.getElementById('index-check-btn'), badge = document.getElementById('step1-badge');
+        const url = @json(route('alumni.check-index')), loginUrl = @json(route('login')), resetUrl = @json(route('password.request'));
+        let timer, seq = 0;
+        const unlock = (on) => {
+            if (on) { rest.removeAttribute('inert'); rest.setAttribute('aria-disabled', 'false'); rest.style.opacity = 1; }
+            else { rest.setAttribute('inert', ''); rest.setAttribute('aria-disabled', 'true'); rest.style.opacity = .45; }
+        };
+        const show = (border, html, ok) => {
+            card.className = 'rounded-2xl border-2 p-5 transition-colors ' + border;
+            hint.innerHTML = html;
+            badge.innerHTML = ok ? '<i class="fas fa-check"></i>' : '1';
+        };
+        const check = async () => {
+            const v = input.value.replace(/\s+/g, '').toUpperCase();
+            input.value = v;
+            if (v.length < 5) { unlock(false); show('border-gray-200 bg-gray-50', v ? '<span class="text-gray-500">Keep typing: index numbers are at least 5 characters.</span>' : '', false); return; }
+            const mine = ++seq;
+            btn.disabled = true; btn.textContent = 'Checking…';
+            show('border-gray-200 bg-gray-50', '<span class="text-gray-500"><i class="fas fa-spinner fa-spin mr-1"></i>Checking the alumni register…</span>', false);
+            try {
+                const r = await fetch(url + '?student_id=' + encodeURIComponent(v), {headers: {'Accept': 'application/json'}});
+                if (mine !== seq) return;
+                if (!r.ok) throw new Error('http ' + r.status);
+                const d = await r.json();
+                if (d.status === 'exists') {
+                    unlock(false);
+                    show('border-red-300 bg-red-50', '<p class="font-semibold text-red-700"><i class="fas fa-user-check mr-1"></i>This index number is already in the system.</p><p class="mt-1 text-red-700">You do not need to register again.</p><div class="mt-3 flex flex-wrap gap-2"><a class="rounded-lg px-4 py-2 font-semibold text-white" style="background:#9E1C60" href="' + loginUrl + '">Sign in</a><a class="rounded-lg border border-red-300 bg-white px-4 py-2 font-semibold text-red-700" href="' + resetUrl + '">Forgot password / reset by SMS</a></div>', false);
+                } else if (d.status === 'new') {
+                    unlock(true);
+                    show('border-amber-300 bg-amber-50', '<p class="font-semibold text-amber-800"><i class="fas fa-info-circle mr-1"></i>Index number not found on the alumni register.</p><p class="mt-1 text-amber-800">You can still register. An administrator will confirm your index number before your account is approved.</p>', true);
+                } else {
+                    unlock(false);
+                    show('border-red-300 bg-red-50', '<p class="text-red-700">Enter a valid index number: 5 to 20 letters, digits, "/" or "-".</p>', false);
+                }
+            } catch (e) {
+                if (mine !== seq) return;
+                unlock(true); // do not block people because the check is unavailable; the server re-checks on submit
+                show('border-gray-300 bg-gray-50', '<p class="text-gray-600">We could not check the register right now. You can continue; your index number is verified when you submit.</p>', true);
+            } finally { if (mine === seq) { btn.disabled = false; btn.textContent = 'Check'; } }
+        };
+        input.addEventListener('input', () => { unlock(false); clearTimeout(timer); timer = setTimeout(check, 500); });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); check(); } });
+        btn.addEventListener('click', () => { clearTimeout(timer); check(); });
+        if (input.value) check();
+    })();
+
+    // ---- Password: show/hide, strength, rules, match ------------------------------------------------
+    (function () {
+        const pw = document.getElementById('pw'), pw2 = document.getElementById('pw2'), bar = document.getElementById('pw-bar'),
+              match = document.getElementById('pw-match'), rules = document.querySelectorAll('#pw-rules [data-rule]');
+        if (!pw) return;
+        document.querySelectorAll('[data-toggle-pw]').forEach(b => b.addEventListener('click', () => {
+            const show = pw.type === 'password';
+            [pw, pw2].forEach(i => i && (i.type = show ? 'text' : 'password'));
+            b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            b.firstElementChild.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+        }));
+        const update = () => {
+            const v = pw.value, ok = {len: v.length >= 8, letter: /[A-Za-z]/.test(v), digit: /\d/.test(v)};
+            rules.forEach(li => { const g = ok[li.dataset.rule]; li.className = g ? 'text-green-600' : 'text-gray-500'; li.textContent = (g ? '✓ ' : '• ') + li.textContent.replace(/^[✓•] /, ''); });
+            let score = Object.values(ok).filter(Boolean).length + (v.length >= 12 ? 1 : 0) + (/[^A-Za-z0-9]/.test(v) ? 1 : 0);
+            bar.style.width = (v ? Math.min(score, 5) * 20 : 0) + '%';
+            bar.style.background = score <= 2 ? '#ef4444' : score <= 3 ? '#f59e0b' : '#16a34a';
+            pw.setCustomValidity(ok.len && ok.letter && ok.digit ? '' : 'Use at least 8 characters with a letter and a number.');
+            if (pw2.value) { const same = pw.value === pw2.value; match.textContent = same ? '✓ Passwords match' : 'Passwords do not match'; match.className = 'mt-1 text-xs ' + (same ? 'text-green-600' : 'text-red-600'); pw2.setCustomValidity(same ? '' : 'Passwords do not match.'); }
+            else { match.textContent = ''; pw2.setCustomValidity(''); }
+        };
+        pw.addEventListener('input', update); pw2.addEventListener('input', update); update();
+    })();
+
     // Faculty-Department-Program cascading dropdowns
     const facultySelect = document.getElementById('faculty-select');
     const departmentSelect = document.getElementById('department-select');
@@ -569,33 +666,13 @@
         facultySelect.dispatchEvent(new Event('change'));
     }
 
-    // Form submission handler for debugging
-    document.querySelector('form').addEventListener('submit', function(e) {
-        console.log('Form is being submitted...');
-        
-        // Check if all required fields are filled
-        const requiredFields = this.querySelectorAll('[required]');
-        let missingFields = [];
-        
-        requiredFields.forEach(field => {
-            if (!field.value.trim()) {
-                missingFields.push(field.name);
-            }
-        });
-        
-        if (missingFields.length > 0) {
-            console.error('Missing required fields:', missingFields);
-            e.preventDefault();
-            alert('Please fill in all required fields: ' + missingFields.join(', '));
-            return false;
-        }
-        
-        // Show loading state
+    // Submit: native validation first (scrolls to the first problem), then lock the button against double submits.
+    document.querySelector('form').addEventListener('submit', function (e) {
+        if (document.getElementById('reg-rest').hasAttribute('inert')) { e.preventDefault(); document.getElementById('student-id-input').focus(); return; }
+        if (!this.checkValidity()) { e.preventDefault(); this.reportValidity(); return; }
         const submitBtn = this.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
-        
-        console.log('Form data is valid, submitting...');
     });
 </script>
 @endpush

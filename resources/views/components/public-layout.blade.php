@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'AAMUSTED Alumni Association')</title>
+    <title>@yield('title', 'USTED Alumni Association')</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,7 +126,7 @@
                             <i class="fas fa-graduation-cap text-white text-lg"></i>
                         </div>
                         <div>
-                            <h1 class="text-xl font-bold text-gray-900">AAMUSTED Alumni</h1>
+                            <h1 class="text-xl font-bold text-gray-900">USTED Alumni</h1>
                             <p class="text-xs text-gray-600">Programs & Events</p>
                         </div>
                     </a>
@@ -266,7 +266,7 @@
                             <i class="fas fa-graduation-cap text-white"></i>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold">AAMUSTED Alumni Association</h3>
+                            <h3 class="text-xl font-bold">USTED Alumni Association</h3>
                             <p class="text-gray-300">Connecting Alumni, Building Futures</p>
                         </div>
                     </div>
@@ -298,7 +298,7 @@
             </div>
 
             <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-                <p>&copy; {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} USTED Alumni Association. All rights reserved.</p>
             </div>
         </div>
     </footer>

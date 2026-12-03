@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Faculty;
 use App\Models\Department;
 
-class AAMUSTEDDepartmentsSeeder extends Seeder
+class USTEDDepartmentsSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -280,7 +280,7 @@ class AAMUSTEDDepartmentsSeeder extends Seeder
             $this->seedDepartments($fegsDepartments);
         }
 
-        $this->command->info('AAMUSTED Departments seeded successfully!');
+        $this->command->info('USTED Departments seeded successfully!');
         $this->command->info('Total departments seeded: ' . Department::count());
     }
 

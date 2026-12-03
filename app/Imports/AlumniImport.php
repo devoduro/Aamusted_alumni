@@ -93,12 +93,12 @@ class AlumniImport implements ToModel, WithHeadingRow, WithValidation, WithBatch
         
         $memberIdPrefix = 'ALM' . date('Y');
         $memberId = $memberIdPrefix . $newNumber;
-        $digitalId = 'AAMUSTED' . date('Y') . $newNumber;
+        $digitalId = 'USTED' . date('Y') . $newNumber;
         
         // Generate default password: student_id or random if not provided
         $defaultPassword = !empty($row['student_id']) 
             ? (string)$row['student_id'] 
-            : 'AAMUSTED' . rand(1000, 9999);
+            : 'USTED' . rand(1000, 9999);
 
         return new Member([
             'first_name' => $row['first_name'] ?? '',

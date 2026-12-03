@@ -227,7 +227,7 @@
 @push('styles')
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-    /* Custom Select2 styling for AAMUSTED brand */
+    /* Custom Select2 styling for USTED brand */
     .select2-container--default .select2-selection--single {
         border: 2px solid #e2e8f0 !important;
         border-radius: 0.75rem !important;

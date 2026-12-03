@@ -42,7 +42,7 @@ php artisan tinker
 
 Then run:
 ```php
-Mail::raw('Test email from AAMUSTED', function($msg) {
+Mail::raw('Test email from USTED', function($msg) {
     $msg->to('test@example.com')->subject('Test Email');
 });
 ```
@@ -65,7 +65,7 @@ MAIL_USERNAME=hicliqsgh@gmail.com
 MAIL_PASSWORD=qcbawjupzjvtpcuk
 MAIL_ENCRYPTION=ssl
 MAIL_FROM_ADDRESS=hicliqsgh@gmail.com
-MAIL_FROM_NAME="AAMUSTED Alumni Association"
+MAIL_FROM_NAME="USTED Alumni Association"
 ```
 
 ### Gmail Requirements:
@@ -145,7 +145,7 @@ php artisan queue:work
 Use a process manager like Supervisor:
 
 ```ini
-[program:aamusted-queue]
+[program:USTED-queue]
 process_name=%(program_name)s_%(process_num)02d
 command=php /path/to/artisan queue:work --sleep=3 --tries=3
 autostart=true

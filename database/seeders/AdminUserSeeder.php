@@ -14,11 +14,11 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create admin user for AAMUSTED Alumni System
-        if (!User::where('email', 'admin@aamusted-alumni.org')->exists()) {
+        // Create admin user for USTED Alumni System
+        if (!User::where('email', 'admin@USTED-alumni.org')->exists()) {
             User::create([
-                'name' => 'AAMUSTED Alumni Administrator',
-                'email' => 'admin@aamusted-alumni.org',
+                'name' => 'USTED Alumni Administrator',
+                'email' => 'admin@USTED-alumni.org',
                 'password' => Hash::make('admin123'),
                 'role' => User::ROLE_ADMIN,
                 'email_verified_at' => now(),
@@ -29,10 +29,10 @@ class AdminUserSeeder extends Seeder
         }
 
         // Create staff user for alumni management
-        if (!User::where('email', 'staff@aamusted-alumni.org')->exists()) {
+        if (!User::where('email', 'staff@USTED-alumni.org')->exists()) {
             User::create([
                 'name' => 'Alumni Management Staff',
-                'email' => 'staff@aamusted-alumni.org',
+                'email' => 'staff@USTED-alumni.org',
                 'password' => Hash::make('staff123'),
                 'role' => User::ROLE_STAFF,
                 'email_verified_at' => now(),
@@ -44,10 +44,10 @@ class AdminUserSeeder extends Seeder
 
         // Update existing admin user if it exists and we haven't created the new one
         $existingAdmin = User::where('email', 'admin@church.com')->first();
-        if ($existingAdmin && !User::where('email', 'admin@aamusted-alumni.org')->exists()) {
+        if ($existingAdmin && !User::where('email', 'admin@USTED-alumni.org')->exists()) {
             $existingAdmin->update([
-                'name' => 'AAMUSTED Alumni Administrator',
-                'email' => 'admin@aamusted-alumni.org',
+                'name' => 'USTED Alumni Administrator',
+                'email' => 'admin@USTED-alumni.org',
             ]);
             $this->command->info('Updated existing admin user for alumni system.');
         } elseif ($existingAdmin) {

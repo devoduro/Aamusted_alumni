@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'member.first.login' => \App\Http\Middleware\MemberFirstLogin::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         ]);
+        $middleware->validateCsrfTokens(except: ['webhooks/*']); // Speso posts server-to-server; the request is signed instead
+        $middleware->web(append: [\App\Http\Middleware\SecurityHeaders::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

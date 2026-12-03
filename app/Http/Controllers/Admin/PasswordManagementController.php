@@ -63,7 +63,9 @@ class PasswordManagementController extends Controller
         
         // Update member password
         $member->update([
-            'password' => Hash::make($newPassword)
+            'password' => Hash::make($newPassword),
+            'force_password_change' => true,   // the temporary password must be replaced at next sign-in
+            'is_first_login' => true,
         ]);
         
         // Log the reset
@@ -78,8 +80,7 @@ class PasswordManagementController extends Controller
             'member_id' => $member->id,
             'reset_by' => $resetBy,
             'reset_type' => 'individual',
-            'new_password_plain' => $newPassword,
-            'notification_method' => $request->notification_method,
+                        'notification_method' => $request->notification_method,
             'notes' => $request->notes
         ]);
         
@@ -172,7 +173,9 @@ class PasswordManagementController extends Controller
                 
                 // Update member password
                 $member->update([
-                    'password' => Hash::make($newPassword)
+                    'password' => Hash::make($newPassword),
+                    'force_password_change' => true,
+                    'is_first_login' => true,
                 ]);
                 
                 // Log the reset
@@ -187,8 +190,7 @@ class PasswordManagementController extends Controller
                     'member_id' => $member->id,
                     'reset_by' => $resetBy,
                     'reset_type' => 'bulk',
-                    'new_password_plain' => $newPassword,
-                    'notification_method' => $request->notification_method,
+                                        'notification_method' => $request->notification_method,
                     'notes' => $request->notes
                 ]);
                 
@@ -295,17 +297,10 @@ class PasswordManagementController extends Controller
      */
     private function sendSMS($member, $password)
     {
-        // Integrate with your SMS provider (e.g., MNotify, Twilio, etc.)
-        $message = "Hello {$member->first_name}, your AAMUSTED Alumni password has been reset. Your new password is: {$password}. Please login and change it immediately.";
-        
-        // Example using MNotify (adjust based on your SMS service)
-        // You'll need to implement this based on your SMS provider
-        // For now, we'll just log it
-        \Log::info("SMS to {$member->phone}: {$message}");
-        
-        // TODO: Implement actual SMS sending
-        // Example:
-        // $smsService = app(SmsService::class);
-        // $smsService->send($member->phone, $message);
+        $message = "Hello {$member->first_name}, your USTED Alumni password was reset by an administrator. Temporary password: {$password}. Sign in and change it now.";
+        $r = app(\App\Services\MNotifyService::class)->sendSMS($member->phone, $message);
+        if (! ($r['success'] ?? false)) {
+            throw new \RuntimeException($r['error'] ?? $r['message'] ?? 'SMS failed');
+        }
     }
 }

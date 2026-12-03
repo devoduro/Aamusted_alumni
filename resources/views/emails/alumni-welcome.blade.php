@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to AAMUSTED Alumni Association</title>
+    <title>Welcome to USTED Alumni Association</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -186,7 +186,7 @@
     <div class="container">
         <div class="header">
             <div class="welcome-icon">🎓</div>
-            <h1>Welcome to AAMUSTED Alumni Connect!</h1>
+            <h1>Welcome to USTED Alumni Connect!</h1>
             <p>Your journey as an official alumnus begins here</p>
         </div>
         
@@ -196,7 +196,7 @@
             <div class="success-badge">✓ ACCOUNT ACTIVATED</div>
             
             <p style="font-size: 16px; line-height: 1.8;">
-                Congratulations! You have successfully completed your first login and joined the <strong>AAMUSTED Alumni Association</strong>. We are thrilled to have you as part of our growing network of distinguished alumni!
+                Congratulations! You have successfully completed your first login and joined the <strong>USTED Alumni Association</strong>. We are thrilled to have you as part of our growing network of distinguished alumni!
             </p>
             
             <div class="info-box">
@@ -273,18 +273,18 @@
             </div>
             
             <p style="font-size: 16px; line-height: 1.8; margin-top: 30px;">
-                Thank you for being part of the AAMUSTED family. Together, we're building a stronger, more connected alumni community!
+                Thank you for being part of the USTED family. Together, we're building a stronger, more connected alumni community!
             </p>
             
             <p style="margin-top: 25px;">
                 <strong>Warm regards,</strong><br>
-                <span style="color: #9E1C60; font-weight: bold;">AAMUSTED Alumni Association</span><br>
+                <span style="color: #9E1C60; font-weight: bold;">USTED Alumni Association</span><br>
                 <span style="font-size: 14px; color: #666;">Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development</span>
             </p>
         </div>
         
         <div class="footer">
-            <p style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">🎓 AAMUSTED Alumni Association</p>
+            <p style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">🎓 USTED Alumni Association</p>
             <p style="font-size: 14px; opacity: 0.9;">Building Bridges, Creating Opportunities</p>
             
             <div class="social-icons">
@@ -303,7 +303,7 @@
             
             <p style="font-size: 12px; opacity: 0.7; margin-top: 20px;">
                 This is an automated message. Please do not reply to this email.<br>
-                © {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.
+                © {{ date('Y') }} USTED Alumni Association. All rights reserved.
             </p>
         </div>
     </div>

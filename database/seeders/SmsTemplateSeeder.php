@@ -26,7 +26,7 @@ class SmsTemplateSeeder extends Seeder
             [
                 'name' => 'Birthday Wishes',
                 'category' => 'birthday',
-                'message' => 'Happy Birthday {{first_name}}! 🎉 Wishing you many more years of joy, health, and prosperity. The AAMUSTED Alumni family celebrates you today!',
+                'message' => 'Happy Birthday {{first_name}}! 🎉 Wishing you many more years of joy, health, and prosperity. The USTED Alumni family celebrates you today!',
                 'description' => 'Default birthday message for alumni members',
                 'is_active' => true,
                 'variables' => ['first_name'],
@@ -35,7 +35,7 @@ class SmsTemplateSeeder extends Seeder
             [
                 'name' => 'Welcome New Alumni',
                 'category' => 'welcome',
-                'message' => 'Welcome to AAMUSTED Alumni Association, {{first_name}}! We are excited to have you join our alumni family. Stay connected!',
+                'message' => 'Welcome to USTED Alumni Association, {{first_name}}! We are excited to have you join our alumni family. Stay connected!',
                 'description' => 'Welcome message for new alumni members',
                 'is_active' => true,
                 'variables' => ['first_name'],
@@ -53,7 +53,7 @@ class SmsTemplateSeeder extends Seeder
             [
                 'name' => 'Event Announcement',
                 'category' => 'event',
-                'message' => 'Hi {{first_name}}! Join us for {{event_name}} on {{event_date}} at {{event_time}}. AAMUSTED Alumni Association.',
+                'message' => 'Hi {{first_name}}! Join us for {{event_name}} on {{event_date}} at {{event_time}}. USTED Alumni Association.',
                 'description' => 'General event announcement template',
                 'is_active' => true,
                 'variables' => ['first_name', 'event_name', 'event_date', 'event_time'],
@@ -62,7 +62,7 @@ class SmsTemplateSeeder extends Seeder
             [
                 'name' => 'Contribution Thank You',
                 'category' => 'thank_you',
-                'message' => 'Thank you {{first_name}} for your generous contribution of GHS {{amount}}. Your support helps AAMUSTED Alumni Association grow!',
+                'message' => 'Thank you {{first_name}} for your generous contribution of GHS {{amount}}. Your support helps USTED Alumni Association grow!',
                 'description' => 'Thank you message for contributions',
                 'is_active' => true,
                 'variables' => ['first_name', 'amount'],
@@ -71,7 +71,7 @@ class SmsTemplateSeeder extends Seeder
             [
                 'name' => 'Important Notice',
                 'category' => 'emergency',
-                'message' => 'IMPORTANT: {{message}}. Please contact the alumni office for more information. AAMUSTED Alumni Association',
+                'message' => 'IMPORTANT: {{message}}. Please contact the alumni office for more information. USTED Alumni Association',
                 'description' => 'Important notification template',
                 'is_active' => true,
                 'variables' => ['message'],

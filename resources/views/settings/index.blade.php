@@ -1,10 +1,10 @@
 @extends('components.app-layout')
 
 @section('title', 'System Settings')
-@section('subtitle', 'Configure and monitor your AAMUSTED Alumni management system')
+@section('subtitle', 'Configure and monitor your USTED Alumni management system')
 
 @section('content')
-<!-- Enhanced Settings Page with AAMUSTED Brand -->
+<!-- Enhanced Settings Page with USTED Brand -->
 <div class="relative min-h-screen bg-gradient-to-br from-slate-50 via-secondary-50 to-primary-50">
     <!-- Decorative Background Elements -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -22,7 +22,7 @@
                     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
                         <div class="text-white">
                             <h1 class="text-4xl font-bold mb-3">System Settings</h1>
-                            <p class="text-xl opacity-90 mb-6">Configure and monitor your AAMUSTED Alumni management system</p>
+                            <p class="text-xl opacity-90 mb-6">Configure and monitor your USTED Alumni management system</p>
                             <div class="flex flex-wrap gap-4">
                                 <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-4 py-2">
                                     <div class="text-2xl font-bold">{{ $systemStats['total_users'] }}</div>

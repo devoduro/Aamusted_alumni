@@ -164,14 +164,14 @@
         <div class="header">
             <div class="welcome-icon">🎓</div>
             <h1>Registration Successful!</h1>
-            <p style="margin: 10px 0 0 0; font-size: 16px; position: relative; z-index: 1;">Welcome to the AAMUSTED Alumni Network</p>
+            <p style="margin: 10px 0 0 0; font-size: 16px; position: relative; z-index: 1;">Welcome to the USTED Alumni Network</p>
         </div>
         
         <div class="content">
             <div class="greeting">Dear {{ $alumni->first_name }} {{ $alumni->last_name }},</div>
             
             <p style="font-size: 16px; line-height: 1.8;">
-                Congratulations! 🎉 Your registration with the <strong>AAMUSTED Old Students Association</strong> has been successfully submitted. We're thrilled to have you join our growing network of distinguished alumni!
+                Congratulations! 🎉 Your registration with the <strong>USTED Old Students Association</strong> has been successfully submitted. We're thrilled to have you join our growing network of distinguished alumni!
             </p>
             
             <div class="info-box">
@@ -212,7 +212,7 @@
                     <li><strong>Verification:</strong> Our admin team will verify your details within 2-3 business days</li>
                     <li><strong>Email Notification:</strong> You'll receive a confirmation email once your account is approved</li>
                     <li><strong>Profile Access:</strong> After approval, you can log in and complete your profile</li>
-                    <li><strong>Digital ID Card:</strong> Download your official AAMUSTED Alumni digital ID card</li>
+                    <li><strong>Digital ID Card:</strong> Download your official USTED Alumni digital ID card</li>
                     <li><strong>Network Access:</strong> Connect with fellow alumni, access job opportunities, and join mentorship programs</li>
                 </ul>
             </div>
@@ -241,16 +241,16 @@
             </div>
             
             <p style="font-size: 16px; line-height: 1.8;">
-                If you have any questions about your registration or the alumni network, please don't hesitate to reach out to us at <a href="mailto:alumni@aamusted.edu.gh" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni@aamusted.edu.gh</a>
+                If you have any questions about your registration or the alumni network, please don't hesitate to reach out to us at <a href="mailto:alumni@USTED.edu.gh" style="color: #9E1C60; text-decoration: none; font-weight: 600;">alumni@USTED.edu.gh</a>
             </p>
             
             <p style="font-size: 16px; font-weight: 600; color: #9E1C60;">
-                Welcome to the AAMUSTED Alumni family! 🎓
+                Welcome to the USTED Alumni family! 🎓
             </p>
         </div>
         
         <div class="footer">
-            <div class="footer-logo">🎓 AAMUSTED Alumni Association</div>
+            <div class="footer-logo">🎓 USTED Alumni Association</div>
             <p><strong>Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development</strong></p>
             <p style="margin: 10px 0;">Connect. Grow. Make a Difference.</p>
             <div class="social-links">
@@ -260,7 +260,7 @@
                 <a href="#">📸 Instagram</a>
             </div>
             <p style="font-size: 12px; color: #999; margin-top: 15px;">
-                © {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.
+                © {{ date('Y') }} USTED Alumni Association. All rights reserved.
             </p>
         </div>
     </div>

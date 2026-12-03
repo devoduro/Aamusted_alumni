@@ -137,7 +137,7 @@
 
                             <div class="bg-gray-50 rounded-2xl p-6 mb-6">
                                 <p class="text-gray-700 text-lg leading-relaxed">
-                                    {{ $announcement->content ?? 'We are excited to welcome our new alumni members who joined our community this month. Please take a moment to connect with them and help them feel at home in our alumni network. Together, we continue to strengthen the bonds that unite us as proud graduates of AAMUSTED.' }}
+                                    {{ $announcement->content ?? 'We are excited to welcome our new alumni members who joined our community this month. Please take a moment to connect with them and help them feel at home in our alumni network. Together, we continue to strengthen the bonds that unite us as proud graduates of USTED.' }}
                                 </p>
                             </div>
 
@@ -198,10 +198,11 @@
                                 <i class="fas fa-edit mr-2"></i>
                                 Edit
                             </a>
-                            <button class="flex items-center justify-center px-4 py-3 text-sm font-semibold text-accent-600 bg-accent-50 border border-accent-200 rounded-xl hover:bg-accent-100 hover:shadow-lg transition-all duration-200">
-                                <i class="fas fa-paper-plane mr-2"></i>
-                                Send Now
-                            </button>
+                            <form method="POST" action="{{ route('announcements.send', $announcement) }}" class="w-full rounded-xl border border-green-200 bg-green-50 p-3 text-sm" onsubmit="return confirm('Send this announcement to all active alumni?')">
+                                @csrf
+                                <div class="mb-2 flex gap-3"><label class="flex items-center gap-1"><input type="checkbox" name="email" value="1" checked> Email</label><label class="flex items-center gap-1"><input type="checkbox" name="sms" value="1" checked> SMS</label></div>
+                                <button class="w-full rounded-lg bg-green-600 px-3 py-2 font-semibold text-white hover:bg-green-700"><i class="fas fa-paper-plane mr-2"></i>Send to alumni</button>
+                            </form>
                             <button class="flex items-center justify-center px-4 py-3 text-sm font-semibold text-gray-600 bg-gray-50 border border-gray-200 rounded-xl hover:bg-gray-100 hover:shadow-lg transition-all duration-200">
                                 <i class="fas fa-archive mr-2"></i>
                                 Archive

@@ -7,7 +7,7 @@ use App\Models\User;
 
 // Temporary test route - DELETE AFTER TESTING
 Route::get('/test-admin-login', function() {
-    $email = 'admin@aamusted-alumni.org';
+    $email = 'admin@USTED-alumni.org';
     $password = 'admin123';
     
     echo "<h1>Admin Login Test</h1>";

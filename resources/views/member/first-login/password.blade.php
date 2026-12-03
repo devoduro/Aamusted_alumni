@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Change Password - AAMUSTED Alumni</title>
+    <title>Change Password - USTED Alumni</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        .aamusted-gradient {
+        .USTED-gradient {
             background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%);
         }
-        .aamusted-maroon {
+        .USTED-maroon {
             background-color: #9E1C60;
         }
-        .aamusted-gold {
+        .USTED-gold {
             background-color: #F5AD18;
         }
     </style>
@@ -25,7 +25,7 @@
         <div class="bg-white rounded-2xl shadow-2xl p-8">
             <!-- Header -->
             <div class="text-center mb-8">
-                <div class="w-20 h-20 aamusted-gradient rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
+                <div class="w-20 h-20 USTED-gradient rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
                     <i class="fas fa-lock text-white text-3xl"></i>
                 </div>
                 <h1 class="text-3xl font-bold mb-2" style="color: #9E1C60;">Change Your Password</h1>
@@ -157,7 +157,7 @@
                 <!-- Submit Button -->
                 <button 
                     type="submit"
-                    class="w-full aamusted-gradient text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+                    class="w-full USTED-gradient text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
                 >
                     <i class="fas fa-shield-alt mr-2"></i>Change Password & Continue
                 </button>
@@ -168,7 +168,7 @@
                 <p>
                     <i class="fas fa-question-circle mr-1"></i>
                     Need help? Contact 
-                    <a href="mailto:support@aamusted.edu.gh" class="hover:underline" style="color: #9E1C60;">support@aamusted.edu.gh</a>
+                    <a href="mailto:support@USTED.edu.gh" class="hover:underline" style="color: #9E1C60;">support@USTED.edu.gh</a>
                 </p>
             </div>
         </div>

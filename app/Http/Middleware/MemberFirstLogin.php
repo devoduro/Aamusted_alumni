@@ -31,7 +31,7 @@ class MemberFirstLogin
                 }
             }
             // Check if member needs to change password (password is still default student_id)
-            elseif (!empty($member->student_id) && Hash::check($member->student_id, $member->password)) {
+            elseif ($member->force_password_change || (!empty($member->student_id) && Hash::check($member->student_id, $member->password))) {
                 // Allow access to the password change route
                 if (!$request->routeIs('member.first-login.password') && !$request->routeIs('member.first-login.password.update')) {
                     return redirect()->route('member.first-login.password')

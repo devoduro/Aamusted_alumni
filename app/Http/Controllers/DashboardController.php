@@ -102,6 +102,18 @@ class DashboardController extends Controller
             'alumni_2000s' => Member::where('graduation_year', '<', 2010)->count(),
         ];
         
+        // Dues collection (pay links sent to members)
+        $duesStats = [
+            'collected_month' => (float) \App\Models\DuesInvoice::where('status', 'paid')->whereYear('paid_at', now()->year)->whereMonth('paid_at', now()->month)->sum('amount'),
+            'collected_year' => (float) \App\Models\DuesInvoice::where('status', 'paid')->whereYear('paid_at', now()->year)->sum('amount'),
+            'outstanding' => (float) \App\Models\DuesInvoice::outstanding()->sum('amount'),
+            'outstanding_count' => \App\Models\DuesInvoice::outstanding()->count(),
+            'paid_count' => \App\Models\DuesInvoice::where('status', 'paid')->count(),
+        ];
+        $duesStats['rate'] = ($duesStats['paid_count'] + $duesStats['outstanding_count']) > 0
+            ? round($duesStats['paid_count'] / ($duesStats['paid_count'] + $duesStats['outstanding_count']) * 100) : 0;
+        $recentDues = \App\Models\DuesInvoice::with('member:id,first_name,last_name')->where('status', 'paid')->latest('paid_at')->limit(5)->get();
+
         // Get recent alumni activities
         $recentAlumni = Member::orderBy('created_at', 'desc')
             ->limit(5)
@@ -200,6 +212,8 @@ class DashboardController extends Controller
         
         return view('dashboard', compact(
             'alumniStats',
+            'duesStats',
+            'recentDues',
             'recentAlumni',
             'recentJobs',
             'recentApplications',

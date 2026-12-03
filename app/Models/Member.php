@@ -17,6 +17,7 @@ class Member extends Authenticatable
     protected $fillable = [
         'member_id',
         'student_id',
+        'index_on_register',
         'first_name',
         'last_name',
         'middle_name',
@@ -116,6 +117,7 @@ class Member extends Authenticatable
         'mentorship_areas' => 'array',
         'career_interests' => 'array',
         'is_verified' => 'boolean',
+        'index_on_register' => 'boolean',
         'is_admin' => 'boolean',
         'willing_to_mentor' => 'boolean',
         'seeking_mentorship' => 'boolean',
@@ -309,8 +311,9 @@ class Member extends Authenticatable
     // Accessors
     public function getFullNameAttribute()
     {
-        $name = $this->first_name . ' ' . $this->last_name;
-        return $this->title ? $this->title . ' ' . $name : $name;
+        // Title + first + middle + last, skipping anything blank.
+        return collect([$this->title, $this->first_name, $this->middle_name, $this->last_name])
+            ->map(fn ($p) => trim((string) $p))->filter()->implode(' ');
     }
 
     public function getAgeAttribute()
@@ -350,7 +353,7 @@ class Member extends Authenticatable
 
     public function generateDigitalId()
     {
-        $prefix = 'AAMUSTED';
+        $prefix = 'USTED';
         $year = $this->graduation_year ?? now()->year;
         $lastDigitalId = static::where('digital_id_number', 'like', $prefix . $year . '%')
                               ->orderBy('digital_id_number', 'desc')

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'AAMUSTED Alumni Management System') }}</title>
+    <title>{{ config('app.name', 'USTED Alumni Management System') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +113,9 @@
     @stack('styles')
 </head>
 <body class="font-sans antialiased bg-gray-50">
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+    <div x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false" class="min-h-screen flex overflow-x-hidden">
+        <!-- Mobile backdrop: tap outside to close the menu -->
+        <div x-cloak x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black/40 md:hidden" aria-hidden="true"></div>
         <!-- Sidebar -->
         <aside 
             x-cloak
@@ -123,11 +125,12 @@
             <!-- Logo -->
             <div class="flex items-center justify-center h-16 px-6 border-b border-gray-200">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-primary-600 to-primary-800 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-graduation-cap text-white text-lg"></i>
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden border border-gray-100">
+                        <img src="{{ asset('images/logos/aamusted_logo.jpg') }}" alt="AAMUSTED logo" class="w-full h-full object-contain p-0.5"
+                             onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'fas fa-graduation-cap text-primary-600 text-lg'}))">
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AAMUSTED Alumni</h1>
+                        <h1 class="text-lg font-bold" style="background: linear-gradient(135deg, #9E1C60 0%, #F5AD18 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">USTED Alumni</h1>
                         <p class="text-xs text-gray-500">Alumni Management</p>
                     </div>
                 </div>
@@ -320,6 +323,24 @@
                         <span>Alumni Dues</span>
                     </a>
                     
+                    @if(auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin')
+                    <a href="{{ route('admin.reports.yearly') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl {{ request()->routeIs('admin.reports.*') ? 'bg-indigo-50 text-indigo-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center">
+                            <i class="fas fa-chart-pie text-white text-sm"></i>
+                        </div>
+                        <span>Yearly Report &amp; KPIs</span>
+                    </a>
+                    @endif
+
+                    @if(auth()->guard('web')->check() && auth()->guard('web')->user()->role === 'admin')
+                    <a href="{{ route('admin.dues.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600 rounded-xl {{ request()->routeIs('admin.dues.*') ? 'bg-rose-50 text-rose-600 font-medium shadow-sm' : '' }}">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center">
+                            <i class="fas fa-file-invoice-dollar text-white text-sm"></i>
+                        </div>
+                        <span>Dues &amp; Pay Links</span>
+                    </a>
+                    @endif
+
                     <a href="{{ route('donations.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 transition-all duration-200 hover:bg-purple-50 hover:text-purple-600 rounded-xl {{ request()->routeIs('donations.*') ? 'bg-purple-50 text-purple-600 font-medium shadow-sm' : '' }}">
                         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
                             <i class="fas fa-hand-holding-heart text-white text-sm"></i>
@@ -451,14 +472,15 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-1 flex flex-col min-h-screen">
+        <div class="flex-1 min-w-0 flex flex-col min-h-screen">
             <!-- Top Navigation -->
             <header class="bg-white border-b border-gray-200 shadow-sm">
                 <div class="flex items-center justify-between h-14 px-4 md:px-6">
                     <!-- Mobile Menu Button -->
                     <button 
                         @click="sidebarOpen = !sidebarOpen" 
-                        class="text-gray-600 md:hidden focus:outline-none"
+                        aria-label="Toggle navigation menu" :aria-expanded="sidebarOpen.toString()"
+                        class="text-gray-600 md:hidden focus:outline-none p-2 -ml-2"
                     >
                         <i class="fas fa-bars text-lg"></i>
                     </button>
@@ -596,7 +618,7 @@
                 @else
                     <div class="py-2 mt-1">
                         <h1 class="text-2xl font-bold text-gray-800">@yield('title', 'Dashboard')</h1>
-                        <p class="text-sm text-gray-500">@yield('subtitle', 'Welcome to AAMUSTED Alumni Management System')</p>
+                        <p class="text-sm text-gray-500">@yield('subtitle', 'Welcome to USTED Alumni Management System')</p>
                     </div>
                 @endif
                 
@@ -612,7 +634,7 @@
             <footer class="py-4 px-6 border-t border-gray-200">
                 <div class="flex flex-col md:flex-row justify-between items-center">
                     <p class="text-sm text-gray-500">
-                        &copy; {{ date('Y') }} AAMUSTED Alumni Management System. All rights reserved.
+                        &copy; {{ date('Y') }} USTED Alumni Management System. All rights reserved.
                     </p>
                     <div class="mt-2 md:mt-0">
                         <a href="#" class="text-sm text-gray-500 hover:text-primary-600 mr-4">Privacy Policy</a>

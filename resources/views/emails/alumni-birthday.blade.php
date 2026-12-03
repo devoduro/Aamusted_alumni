@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday from AAMUSTED Alumni!</title>
+    <title>Happy Birthday from USTED Alumni!</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -188,7 +188,7 @@
             
             <div class="birthday-message">
                 <p>
-                    On behalf of the entire <strong>AAMUSTED Alumni Association</strong>, we want to celebrate this special day with you! 
+                    On behalf of the entire <strong>USTED Alumni Association</strong>, we want to celebrate this special day with you! 
                     You are a valued member of our alumni family, and we're grateful to have you as part of our community.
                 </p>
                 
@@ -210,7 +210,7 @@
             </div>
             
             <div class="celebration-box">
-                <h3>🎁 Your Birthday Wishes from AAMUSTED</h3>
+                <h3>🎁 Your Birthday Wishes from USTED</h3>
                 <ul style="margin: 15px 0; padding-left: 20px; line-height: 2;">
                     <li>May your career continue to flourish and reach new heights</li>
                     <li>May you find joy in every moment and peace in every challenge</li>
@@ -265,16 +265,16 @@
             
             <p style="font-size: 18px; font-weight: 700; color: #9E1C60; text-align: center; margin-top: 30px;">
                 With warm wishes,<br>
-                The AAMUSTED Alumni Family 🎓❤️
+                The USTED Alumni Family 🎓❤️
             </p>
         </div>
         
         <div class="footer">
-            <div class="footer-logo">🎓 AAMUSTED Alumni Association</div>
+            <div class="footer-logo">🎓 USTED Alumni Association</div>
             <p><strong>Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development</strong></p>
             <p style="margin: 10px 0;">Connect. Grow. Make a Difference.</p>
             <p style="font-size: 12px; color: #999; margin-top: 15px;">
-                © {{ date('Y') }} AAMUSTED Alumni Association. All rights reserved.
+                © {{ date('Y') }} USTED Alumni Association. All rights reserved.
             </p>
         </div>
     </div>
