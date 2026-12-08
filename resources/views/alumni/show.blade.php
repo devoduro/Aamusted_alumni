@@ -72,6 +72,21 @@
                 </a>
             </div>
 
+            @if(auth()->guard('member')->id() === $alumni->id)
+                @include('partials.activation-banner', ['member' => $alumni])
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow">
+                    <p class="text-sm text-gray-600"><i class="fas fa-user-edit mr-2" style="color:#9E1C60"></i>This is how others see your profile. Add or change your email, phone number and other details any time.</p>
+                    <a href="{{ route('member.profile') }}" class="rounded-xl px-5 py-2.5 text-sm font-bold text-white" style="background:#9E1C60"><i class="fas fa-edit mr-2"></i>Edit my profile</a>
+                </div>
+            @endif
+
+            @unless(auth()->guard('member')->id() === $alumni->id)
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow">
+                    <p class="text-sm text-gray-600"><i class="fas fa-user-check mr-2" style="color:#9E1C60"></i><strong>Is this your profile?</strong> Sign in with your <strong>index number</strong> (use it as your password too the first time). You will then be asked to add your email and phone number and choose your own password, and you can activate your membership by paying the annual dues.</p>
+                    <a href="{{ route('login') }}" class="rounded-xl px-5 py-2.5 text-sm font-bold text-white" style="background:#9E1C60"><i class="fas fa-sign-in-alt mr-2"></i>Sign in</a>
+                </div>
+            @endunless
+
             <!-- Profile Header -->
             <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden mb-8 border border-white/50">
                 <div class="relative">

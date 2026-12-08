@@ -61,6 +61,7 @@
             </div>
         </div>
 
+        @include('partials.activation-banner', ['member' => $member])
         @include('partials.member-dues', ['member' => $member])
 
         <!-- Quick Actions & Stats -->

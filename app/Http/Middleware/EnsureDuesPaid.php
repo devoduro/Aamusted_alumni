@@ -26,6 +26,6 @@ class EnsureDuesPaid
             return $next($request);
         }
 
-        return response()->view('dues-required', ['feature' => $feature, 'home' => $member && ! $web ? route('member.dashboard') : route('dashboard')], 403);
+        return response()->view('dues-required', ['feature' => $feature, 'member' => $member, 'home' => $member && ! $web ? route('member.dashboard') : route('dashboard')], 403);
     }
 }

@@ -12,6 +12,20 @@ use App\Services\MNotifyService;
 
 class FirstLoginController extends Controller
 {
+    /** Step 1 of a first sign-in: unclaimed profiles must pay the activation dues before anything can be edited. */
+    public function showActivate(\Illuminate\Http\Request $request)
+    {
+        $member = $request->user('member');
+        if ($member->isActivated()) {
+            return redirect()->route('member.first-login.email');
+        }
+
+        return view('member.first-login.activate', [
+            'member' => $member,
+            'fee' => number_format((float) \App\Models\DuesPlan::activation()->amount, 2),
+        ]);
+    }
+
     /**
      * Show the email setup form
      */
@@ -26,12 +40,16 @@ class FirstLoginController extends Controller
      */
     public function updateEmail(Request $request)
     {
+        $request->merge(['phone' => \App\Support\Phone::clean($request->input('phone'))]);
+        $member = Auth::guard('member')->user();
         $request->validate([
-            'email' => ['required', 'email', 'unique:members,email', 'unique:users,email'],
-            'phone' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:255', 'unique:members,email,' . $member->id, 'unique:users,email'],
+            'phone' => ['required', 'regex:/^0\d{9}$/', 'unique:members,phone,' . $member->id],
+        ], [
+            'phone.regex' => 'Enter a 10-digit mobile number, e.g. 0241234567.',
+            'phone.unique' => 'This phone number is already registered to another member. Contact the alumni office if it is yours.',
         ]);
 
-        $member = Auth::guard('member')->user();
         $member->update([
             'email' => $request->email,
             'phone' => $request->phone,
@@ -53,9 +71,8 @@ class FirstLoginController extends Controller
             $message = "Welcome to USTED Alumni Connect, {$member->first_name}! "
                      . "Member ID: {$member->member_id}. "
                      . "Login: " . url('/login') . " "
-                     . "Username: {$member->student_id}. "
-                     . "Password: {$member->student_id}. "
-                     . "Change password after first login.";
+                     . "Sign in with your index number. "
+                     . "Next, pay your annual dues of GHS " . number_format(\App\Models\DuesPlan::activationFee(), 2) . " from your dashboard to activate your account.";
 
             // Use MNotify SMS service
             $smsService = app(MNotifyService::class);

@@ -1,5 +1,4 @@
 {{-- Quick-link tiles (managed by admin) --}}
-@php $tiles = $tiles->reject(fn ($t) => str_contains($t->url, 'jobs') && ! \App\Models\Member::viewerHasPaidDues())->values(); @endphp
 @if($tiles->isNotEmpty())
 <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-{{ min(max($tiles->count(), 1), 3) }}">

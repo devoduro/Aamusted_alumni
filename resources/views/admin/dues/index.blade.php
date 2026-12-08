@@ -21,6 +21,7 @@
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-semibold">Dues plans</h2>
             <div class="flex flex-wrap gap-2">
+                <a href="{{ route('admin.dues.paid') }}" class="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"><i class="fas fa-check-circle mr-1 text-green-600"></i>Paid members</a>
                 <a href="{{ route('admin.dues.report') }}" class="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"><i class="fas fa-print mr-1"></i>Print report</a>
                 <button type="button" @click="creating = !creating; editing = null" class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white hover:bg-primary-700"><i class="fas fa-plus mr-1"></i>New plan</button>
             </div>

@@ -48,6 +48,17 @@ class MemberDuesController extends Controller
         return response()->json(['reference' => $topup->reference, 'message' => 'Approve the payment prompt on your phone.']);
     }
 
+    /** Start (or resume) paying the annual dues that activate the account; lands on the Speso pay page. */
+    public function activate(Request $request, \App\Services\DuesService $dues)
+    {
+        $member = $request->user('member');
+        if ($member->isActivated()) {
+            return back()->with('success', 'Your account is already active.');
+        }
+
+        return redirect($dues->activationInvoice($member)->payUrl());
+    }
+
     /** Polled while the member approves the prompt; asks Speso so it works without webhooks. */
     public function status(Request $request, string $reference)
     {

@@ -32,7 +32,7 @@
                     <i class="fas fa-info-circle mt-1 mr-3" style="color: #F5AD18;"></i>
                     <div class="text-sm" style="color: #9E1C60;">
                         <p class="font-semibold mb-1">First Time Login</p>
-                        <p>You're logging in for the first time. Please provide your email address and phone number to receive important updates, notifications, and SMS alerts.</p>
+                        <p>You're signing in for the first time. We don't hold your contact details yet, so please give us your email address and phone number. We use them for your payment receipts, notifications and password reset. After this you will set your own password and can activate your account by paying the annual dues.</p>
                     </div>
                 </div>
             </div>

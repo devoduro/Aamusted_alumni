@@ -200,10 +200,14 @@ class AlumniController extends Controller
         // Generate QR code for digital ID
         $this->generateDigitalIdCard($alumni);
 
+        // Registration is completed by paying the annual dues (GHS 50 by default), which activates the account.
+        $invoice = app(\App\Services\DuesService::class)->activationInvoice($alumni);
+        $payUrl = $invoice->status !== 'paid' ? $invoice->payUrl() : null;
+
         // Send registration success email (immediate, not queued)
         $emailSent = false;
         try {
-            \Illuminate\Support\Facades\Mail::send('emails.alumni-registration-success', ['alumni' => $alumni], function ($message) use ($alumni) {
+            \Illuminate\Support\Facades\Mail::send('emails.alumni-registration-success', ['alumni' => $alumni, 'payUrl' => $payUrl, 'fee' => $invoice->amount], function ($message) use ($alumni) {
                 $message->to($alumni->email, $alumni->first_name . ' ' . $alumni->last_name)
                         ->subject('Registration Successful - USTED Alumni Association');
             });
@@ -218,10 +222,16 @@ class AlumniController extends Controller
         // Welcome SMS (SpesoClient never throws; a failure is logged and must not block registration).
         $sms = \App\Services\SpesoClient::make()->sendSms(
             $alumni->phone,
-            "Hello {$alumni->first_name}, welcome to the USTED Alumni Association! Your registration was received and is pending verification by our admin. We will notify you once your account is approved. You can sign in with your index number."
+            "Hello {$alumni->first_name}, welcome to the USTED Alumni Association! " . ($payUrl
+                ? 'To activate your account, pay the annual dues of GHS ' . number_format((float) $invoice->amount, 2) . " here: {$payUrl} . Your details will also be verified by our admin."
+                : 'Your registration is pending verification by our admin; we will notify you once it is approved.')
         );
         if (! $sms['success']) {
             \Log::warning('Registration SMS not sent to member ' . $alumni->id . ': ' . $sms['message']);
+        }
+
+        if ($invoice->status !== 'paid') {
+            return redirect($invoice->payUrl());
         }
 
         return redirect()->route('alumni.show', $alumni)

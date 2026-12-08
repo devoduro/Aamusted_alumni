@@ -262,16 +262,10 @@
                     <a href="{{ route('executives.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
                         <i class="fas fa-users-crown mr-1"></i>Executives
                     </a>
-@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
-                        <i class="fas fa-briefcase mr-1"></i>Jobs
-                    </a>
-@endif
-                    <a href="{{ route('mentorship.mentors') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
-                        <i class="fas fa-user-tie mr-1"></i>Mentors
-                    </a>
-                    <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Features</a>
-                    <a href="#how-it-works" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">How It Works</a>
+                        <i class="fas fa-briefcase mr-1"></i>Job Opportunities</a>
+                    <a href="{{ route('mentors.public') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
+                        <i class="fas fa-user-friends mr-1"></i>Mentorship</a>
                 </div>
 
                 <!-- Auth Links -->
@@ -308,16 +302,10 @@
                     <a href="{{ route('executives.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
                         <i class="fas fa-users-crown mr-2"></i>Executives
                     </a>
-@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
-                        <i class="fas fa-briefcase mr-2"></i>Jobs
-                    </a>
-@endif
-                    <a href="{{ route('mentorship.mentors') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
-                        <i class="fas fa-user-tie mr-2"></i>Network of Mentors
-                    </a>
-                    <a href="#features" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">Features</a>
-                    <a href="#how-it-works" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">How It Works</a>
+                        <i class="fas fa-briefcase mr-2"></i>Job Opportunities</a>
+                    <a href="{{ route('mentors.public') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
+                        <i class="fas fa-user-friends mr-2"></i>Mentorship</a>
                     @if (Route::has('login'))
                         @auth
                             <a href="{{ url('/dashboard') }}"  class="block px-4 py-3 text-white rounded-xl font-semibold text-center transition-all duration-200" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);" onmouseover="this.style.backgroundColor='#8B1854'" onmouseout="this.style.backgroundColor='#9E1C60'">
@@ -608,8 +596,6 @@
                     <h4 class="text-lg font-bold mb-4">Quick Links</h4>
                     <ul class="space-y-3">
                         <li><a href="/alumni" class="text-gray-400 hover:text-primary-400 transition-colors">Find Alumni</a></li>
-                        <li><a href="#features" class="text-gray-400 hover:text-primary-400 transition-colors">Features</a></li>
-                        <li><a href="#how-it-works" class="text-gray-400 hover:text-primary-400 transition-colors">How It Works</a></li>
                         <li><a href="/alumni/register" class="text-gray-400 hover:text-primary-400 transition-colors">Join Network</a></li>
                     </ul>
                 </div>

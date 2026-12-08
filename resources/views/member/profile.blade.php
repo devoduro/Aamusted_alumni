@@ -5,6 +5,8 @@
 @section('content')
 <div class="min-h-screen bg-gray-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        @include('partials.activation-banner', ['member' => $member])
+
         <!-- Profile header -->
         <div class="bg-white rounded-3xl shadow-xl border border-gray-100 mb-10 overflow-hidden">
             <div class="relative p-8" style="background:linear-gradient(135deg,#9E1C60 0%,#7d1650 55%,#F5AD18 140%)">

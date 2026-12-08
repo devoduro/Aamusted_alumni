@@ -42,6 +42,9 @@ Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logou
 // Public Routes (accessible to everyone)
 Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::post('/membership-status', [\App\Http\Controllers\HomeController::class, 'membershipStatus'])->middleware('throttle:10,1')->name('membership.status');
+// Mentorship from the public menu: sign in and have dues paid (the gate), then on to the mentor directory for this kind of user.
+Route::get('/mentors', fn () => auth('member')->check() ? redirect()->route('member.find-mentors') : redirect()->route('mentorship.mentors'))
+    ->middleware('dues.paid:mentors')->name('mentors.public');
 Route::get('/stories', [\App\Http\Controllers\HomeController::class, 'stories'])->name('stories.index');
 Route::get('/stories/{story}', [\App\Http\Controllers\HomeController::class, 'story'])->name('stories.show');
 
@@ -149,8 +152,9 @@ Route::prefix('analytics')->name('analytics.')->middleware(['auth', 'admin'])->g
     }
 });
 
-// Member First Login Routes (no middleware - must be accessible after login)
-Route::middleware(['auth:member'])->group(function () {
+// Member First Login Routes (the first-login middleware keeps unactivated members on the activation step)
+Route::middleware(['auth:member', 'member.first.login'])->group(function () {
+    Route::get('/member/first-login/activate', [App\Http\Controllers\Member\FirstLoginController::class, 'showActivate'])->name('member.first-login.activate');
     Route::get('/member/first-login/email', [App\Http\Controllers\Member\FirstLoginController::class, 'showEmailForm'])->name('member.first-login.email');
     Route::post('/member/first-login/email', [App\Http\Controllers\Member\FirstLoginController::class, 'updateEmail'])->name('member.first-login.email.update');
     Route::get('/member/first-login/password', [App\Http\Controllers\Member\FirstLoginController::class, 'showPasswordForm'])->name('member.first-login.password');
@@ -346,12 +350,13 @@ Route::prefix('member')->name('member.')->group(function () {
     });
 
     // Authenticated member routes
-    Route::middleware('auth:member')->group(function () {
+    Route::middleware(['auth:member', 'member.first.login'])->group(function () {
         Route::post('/logout', [App\Http\Controllers\MemberAuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [App\Http\Controllers\MemberAuthController::class, 'dashboard'])->name('dashboard');
         Route::get('/profile', [App\Http\Controllers\MemberAuthController::class, 'profile'])->name('profile');
         Route::put('/profile', [App\Http\Controllers\MemberAuthController::class, 'updateProfile'])->name('profile.update');
         Route::post('/password/change', [App\Http\Controllers\MemberAuthController::class, 'changePassword'])->name('password.change');
+        Route::post('/activation/pay', [App\Http\Controllers\MemberDuesController::class, 'activate'])->middleware('throttle:10,1')->name('activation.pay');
         Route::post('/dues/topup', [App\Http\Controllers\MemberDuesController::class, 'topup'])->middleware('throttle:6,1')->name('dues.topup');
         Route::get('/dues/topup/{reference}', [App\Http\Controllers\MemberDuesController::class, 'status'])->middleware('throttle:60,1')->name('dues.topup.status');
         Route::post('/enable-mentoring', [App\Http\Controllers\MemberAuthController::class, 'enableMentoring'])->name('enable-mentoring');
@@ -754,6 +759,10 @@ Route::post('/webhooks/speso', \App\Http\Controllers\Webhooks\SpesoWebhookContro
 Route::middleware(['auth', 'admin'])->prefix('admin/dues')->name('admin.dues.')->group(function () {
     Route::get('/', [\App\Http\Controllers\Admin\DuesController::class, 'index'])->name('index');
     Route::get('/report', [\App\Http\Controllers\Admin\DuesController::class, 'report'])->name('report');
+    Route::get('/paid', [\App\Http\Controllers\Admin\DuesController::class, 'paid'])->name('paid');
+    Route::get('/awaiting', [\App\Http\Controllers\Admin\DuesController::class, 'awaiting'])->name('awaiting');
+    Route::post('/awaiting/remind-all', [\App\Http\Controllers\Admin\DuesController::class, 'remindAllActivation'])->middleware('throttle:3,1')->name('awaiting.remind-all');
+    Route::post('/awaiting/{member}/remind', [\App\Http\Controllers\Admin\DuesController::class, 'remindActivation'])->middleware('throttle:30,1')->name('awaiting.remind');
     Route::post('/plans', [\App\Http\Controllers\Admin\DuesController::class, 'storePlan'])->name('plans.store');
     Route::put('/plans/{plan}', [\App\Http\Controllers\Admin\DuesController::class, 'updatePlan'])->name('plans.update');
     Route::delete('/plans/{plan}', [\App\Http\Controllers\Admin\DuesController::class, 'destroyPlan'])->name('plans.destroy');

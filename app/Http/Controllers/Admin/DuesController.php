@@ -107,6 +107,104 @@ class DuesController extends Controller
     }
 
     /** Printable report of dues and/or contributions. */
+    /** Everyone who has paid dues: who, how much, when, and whether it activated their account. */
+    public function paid(Request $request)
+    {
+        $query = DuesInvoice::query()->where('status', 'paid')
+            ->with(['member:id,first_name,last_name,student_id,phone,email,activated_at', 'plan:id,name,is_activation'])
+            ->when($request->input('type') === 'activation', fn ($q) => $q->whereHas('plan', fn ($p) => $p->where('is_activation', true)))
+            ->when($request->filled('from'), fn ($q) => $q->whereDate('paid_at', '>=', $request->from))
+            ->when($request->filled('to'), fn ($q) => $q->whereDate('paid_at', '<=', $request->to))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $s = '%' . $request->q . '%';
+                $q->whereHas('member', fn ($m) => $m->where('first_name', 'like', $s)->orWhere('last_name', 'like', $s)->orWhere('phone', 'like', $s)->orWhere('email', 'like', $s)->orWhere('student_id', 'like', $s));
+            })
+            ->latest('paid_at');
+
+        if ($request->boolean('export')) {
+            return response()->streamDownload(function () use ($query) {
+                $out = fopen('php://output', 'w');
+                fputcsv($out, ['Name', 'Index number', 'Phone', 'Email', 'Plan', 'Period', 'Amount (GHS)', 'Paid on', 'Network', 'Reference', 'Activated']);
+                $query->clone()->lazyById(200)->each(function ($i) use ($out) {
+                    $m = $i->member;
+                    fputcsv($out, [trim(($m?->first_name ?? '') . ' ' . ($m?->last_name ?? '')), $m?->student_id, $m?->phone, $m?->email, $i->plan?->name, $i->period_label, $i->amount,
+                        $i->paid_at?->format('Y-m-d H:i'), $i->payment_network, $i->payment_reference, $m?->activated_at ? 'Yes' : 'No']);
+                });
+                fclose($out);
+            }, 'paid-members-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv']);
+        }
+
+        $totals = ['count' => (clone $query)->reorder()->count(), 'sum' => (float) (clone $query)->reorder()->sum('amount')];
+
+        return view('admin.dues.paid', [
+            'payments' => $query->paginate(25)->withQueryString(),
+            'totals' => $totals,
+            'activated' => Member::whereNotNull('activated_at')->count(),
+            'awaiting' => Member::whereNull('activated_at')->where('is_active', true)->count(),
+        ]);
+    }
+
+    /** Members who have not activated their account yet, with a button to SMS them their payment link. */
+    public function awaiting(Request $request)
+    {
+        $members = Member::query()->whereNull('activated_at')->where('is_active', true)
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $s = '%' . $request->q . '%';
+                $q->where(fn ($m) => $m->where('first_name', 'like', $s)->orWhere('last_name', 'like', $s)->orWhere('phone', 'like', $s)->orWhere('student_id', 'like', $s));
+            })
+            ->latest('id')->paginate(25)->withQueryString();
+
+        return view('admin.dues.awaiting', [
+            'members' => $members,
+            'withPhone' => Member::whereNull('activated_at')->where('is_active', true)->whereNotNull('phone')->where('phone', '!=', '')->count(),
+        ]);
+    }
+
+    public function remindActivation(Member $member)
+    {
+        return back()->with(...$this->sendActivationReminder($member));
+    }
+
+    public function remindAllActivation()
+    {
+        $sent = $skipped = 0;
+        Member::whereNull('activated_at')->where('is_active', true)->whereNotNull('phone')->where('phone', '!=', '')
+            ->limit(300)->get()->each(function ($m) use (&$sent, &$skipped) {
+                [$type] = $this->sendActivationReminder($m);
+                $type === 'success' ? $sent++ : $skipped++;
+            });
+
+        return back()->with($sent ? 'success' : 'error', "Reminders sent: {$sent}. Skipped (no phone, reminded in the last 24 hours, or SMS failed): {$skipped}.");
+    }
+
+    /** @return array{0:string,1:string} flash key and message */
+    private function sendActivationReminder(Member $member): array
+    {
+        if ($member->isActivated()) {
+            return ['error', "{$member->first_name} is already activated."];
+        }
+        if (empty($member->phone)) {
+            return ['error', "{$member->first_name} has no phone number."];
+        }
+        $key = 'activation-reminder:' . $member->id;
+        if (\Illuminate\Support\Facades\Cache::has($key)) {
+            return ['error', "{$member->first_name} was reminded in the last 24 hours."];
+        }
+
+        $invoice = $this->dues->activationInvoice($member);
+        if ($invoice->status === 'paid') {
+            return ['error', "{$member->first_name} is already activated."];
+        }
+        $sms = SpesoClient::make()->sendSms($member->phone,
+            "Hello {$member->first_name}, your USTED Alumni account is not active yet. Pay the annual dues of GHS " . number_format((float) $invoice->payable, 2) . ' to activate it: ' . $invoice->payUrl());
+        if (! $sms['success']) {
+            return ['error', "SMS to {$member->first_name} failed: {$sms['message']}"];
+        }
+        \Illuminate\Support\Facades\Cache::put($key, true, now()->addHours(24));
+
+        return ['success', "Reminder sent to {$member->first_name} {$member->last_name}."];
+    }
+
     public function report(Request $request)
     {
         $data = $request->validate([

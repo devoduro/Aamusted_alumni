@@ -100,6 +100,31 @@ class DuesService
         return $out;
     }
 
+    /** This year's activation invoice for a member: created on first use, reused afterwards. Credit already held is applied to it. */
+    public function activationInvoice(Member $member): DuesInvoice
+    {
+        $plan = DuesPlan::activation();
+        $invoice = DuesInvoice::firstOrCreate(
+            ['dues_plan_id' => $plan->id, 'member_id' => $member->id, 'period_label' => $plan->periodLabel()],
+            ['amount' => $plan->amount, 'due_date' => today()->addDays(14), 'status' => 'pending']
+        );
+        if ($invoice->status === 'cancelled') {
+            $invoice->update(['status' => 'pending', 'credit_applied' => 0]);
+        }
+        $this->applyCredit($invoice->setRelation('member', $member)->setRelation('plan', $plan));
+
+        return $invoice->fresh();
+    }
+
+    /** A paid activation invoice switches the account on. Safe to call repeatedly. */
+    private function activateIfNeeded(DuesInvoice $invoice): void
+    {
+        $invoice->loadMissing('plan');
+        if ($invoice->plan?->is_activation) {
+            Member::whereKey($invoice->member_id)->whereNull('activated_at')->update(['activated_at' => now()]);
+        }
+    }
+
     /** Send the MoMo prompt. Rethrows when Speso is unreachable or refuses. */
     public function request(DuesInvoice $invoice, string $mobile, string $network): void
     {
@@ -204,11 +229,13 @@ class DuesService
         });
 
         if ($first) {
+            $this->activateIfNeeded($invoice);
             try {
                 $m = $invoice->member()->first();
                 if ($m && filled($m->phone)) {
                     $this->sms->sendSMS($m->phone, "Dear {$m->first_name}, we received your alumni dues ({$invoice->period_label}) of GHS "
-                        . number_format($invoice->payable, 2) . ". Receipt {$payment->receipt_number}. Thank you! - USTED Alumni");
+                        . number_format($invoice->payable, 2) . ". Receipt {$payment->receipt_number}."
+                        . ($invoice->plan?->is_activation ? ' Your account is now active.' : '') . ' Thank you! - USTED Alumni');
                     $payment->update(['sms_sent' => true, 'sms_sent_at' => now()]);
                 }
             } catch (Throwable $e) {
@@ -258,6 +285,9 @@ class DuesService
             return false;
         }
         $invoice->refresh();
+        if ($result['full']) {
+            $this->activateIfNeeded($invoice);
+        }
 
         try {
             $m = $invoice->member()->first();

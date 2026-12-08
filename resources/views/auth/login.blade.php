@@ -54,7 +54,7 @@
             </a>
 
             <h1 class="text-3xl font-extrabold text-gray-900">Sign in</h1>
-            <p class="mt-2 text-gray-500">Use your email address or index number.</p>
+            <p class="mt-2 text-gray-500">Use your email address or index number. <span class="block mt-1 text-sm">First time here? Your index number is both your username and your password; you will then add your email and phone and choose a new password.</span></p>
 
             @if (session('status'))
                 <div class="mt-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"><i class="fas fa-check-circle mt-0.5 text-green-500"></i><span>{{ session('status') }}</span></div>

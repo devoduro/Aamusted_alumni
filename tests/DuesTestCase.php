@@ -39,6 +39,7 @@ abstract class DuesTestCase extends TestCase
             $t->boolean('receive_sms')->default(true);
             $t->decimal('total_dues_paid', 10, 2)->default(0);
             $t->decimal('dues_credit', 10, 2)->default(0);
+            $t->timestamp('activated_at')->nullable();
             $t->date('last_dues_payment')->nullable();
             $t->timestamps();
             $t->softDeletes();
@@ -70,6 +71,7 @@ abstract class DuesTestCase extends TestCase
         (include base_path('database/migrations/2026_11_30_000001_create_dues_tables.php'))->up();
         // members.dues_credit is created above (SQLite cannot add columns the same way); the rest comes from the real migration.
         Schema::table('dues_invoices', fn ($t) => $t->decimal('credit_applied', 10, 2)->default(0));
+        Schema::table('dues_plans', fn ($t) => $t->boolean('is_activation')->default(false));
         Schema::create('dues_credit_topups', function ($t) {
             $t->id();
             $t->unsignedBigInteger('member_id');

@@ -71,6 +71,7 @@
             </div>
         </div>
 
+        @include('partials.activation-banner', ['member' => $member])
         @include('partials.member-dues', ['member' => $member])
 
         <!-- Enhanced Quick Stats with Modern Cards -->

@@ -61,6 +61,7 @@ class Member extends Authenticatable
         'membership_type',
         'total_dues_paid',
         'dues_credit',
+        'activated_at',
         'last_dues_payment',
         'chapter',
         'family_id',
@@ -113,6 +114,7 @@ class Member extends Authenticatable
         'cgpa' => 'decimal:2',
         'total_dues_paid' => 'decimal:2',
         'dues_credit' => 'decimal:2',
+        'activated_at' => 'datetime',
         'skills_talents' => 'array',
         'skills' => 'array',
         'interests' => 'array',
@@ -517,6 +519,11 @@ class Member extends Authenticatable
         $member = auth()->guard('member')->user() ?? ($web ? static::where('email', $web->email)->first() : null);
 
         return (bool) $member?->hasPaidDues();
+    }
+
+    public function isActivated(): bool
+    {
+        return $this->activated_at !== null;
     }
 
     public function outstandingDues()

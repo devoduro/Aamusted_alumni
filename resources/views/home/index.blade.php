@@ -262,16 +262,10 @@
                     <a href="{{ route('executives.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
                         <i class="fas fa-users-crown mr-1"></i>Executives
                     </a>
-@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
-                        <i class="fas fa-briefcase mr-1"></i>Jobs
-                    </a>
-@endif
-                    <a href="{{ route('mentorship.mentors') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
-                        <i class="fas fa-user-tie mr-1"></i>Mentors
-                    </a>
-                    <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Features</a>
-                    <a href="#how-it-works" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">How It Works</a>
+                        <i class="fas fa-briefcase mr-1"></i>Job Opportunities</a>
+                    <a href="{{ route('mentors.public') }}" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">
+                        <i class="fas fa-user-friends mr-1"></i>Mentorship</a>
                 </div>
 
                 <!-- Auth Links -->
@@ -308,16 +302,10 @@
                     <a href="{{ route('executives.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
                         <i class="fas fa-users-crown mr-2"></i>Executives
                     </a>
-@if(\App\Models\Member::viewerHasPaidDues())
                     <a href="{{ route('jobs.index') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
-                        <i class="fas fa-briefcase mr-2"></i>Jobs
-                    </a>
-@endif
-                    <a href="{{ route('mentorship.mentors') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
-                        <i class="fas fa-user-tie mr-2"></i>Network of Mentors
-                    </a>
-                    <a href="#features" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">Features</a>
-                    <a href="#how-it-works" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">How It Works</a>
+                        <i class="fas fa-briefcase mr-2"></i>Job Opportunities</a>
+                    <a href="{{ route('mentors.public') }}" class="block px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-gray-50 rounded-lg transition-colors">
+                        <i class="fas fa-user-friends mr-2"></i>Mentorship</a>
                     @if (Route::has('login'))
                         @auth
                             <a href="{{ url('/dashboard') }}"  class="block px-4 py-3 text-white rounded-xl font-semibold text-center transition-all duration-200" style="background-color: #9E1C60; box-shadow: 0 0 30px rgba(158, 28, 96, 0.6);" onmouseover="this.style.backgroundColor='#8B1854'" onmouseout="this.style.backgroundColor='#9E1C60'">
@@ -474,51 +462,6 @@
 
     @include('home._sections')
 
-    <!-- Why Join Section -->
-    <div id="features" class="py-20 bg-gradient-to-br from-primary-50 via-white to-secondary-50" style="box-shadow: inset 0 0 50px rgba(158, 28, 96, 0.1);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Why Join USTED Connect?</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover the exclusive features that make our alumni network the most valuable professional community</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-users text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Exclusive Network</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Connect with verified USTED alumni across the globe. Build meaningful relationships with fellow graduates who share your values and experiences.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-                
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-briefcase text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Career Growth</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Access exclusive job opportunities, mentorship programs, and professional development resources tailored for USTED alumni.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-                
-                <div class="feature-card group bg-white p-8 rounded-2xl border-2 border-primary-200 hover:border-primary-400 hover:shadow-2xl shadow-lg transition-all duration-300" style="box-shadow: 0 4px 20px rgba(158, 28, 96, 0.1);">
-                    <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300" style="background-color: #9E1C60; box-shadow: 0 0 20px rgba(158, 28, 96, 0.4);">
-                        <i class="fas fa-hands-helping text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 transition-colors" style="color: #9E1C60;">Give Back</h3>
-                    <p class="text-gray-600 leading-relaxed mb-4">Mentor current students, support university initiatives, and contribute to the growth of future generations of USTED graduates.</p>
-                    <div class="mt-6 flex items-center font-semibold opacity-0 group-hover:opacity-100 transition-opacity" style="color: #9E1C60;">
-                        Learn more <i class="fas fa-arrow-right ml-2"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
- 
     <!-- Testimonials Section -->
     <div class="py-20 bg-gradient-to-br from-secondary-50 via-white to-primary-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -613,8 +556,6 @@
                     <h4 class="text-lg font-bold mb-4">Quick Links</h4>
                     <ul class="space-y-3">
                         <li><a href="/alumni" class="text-gray-400 hover:text-primary-400 transition-colors">Find Alumni</a></li>
-                        <li><a href="#features" class="text-gray-400 hover:text-primary-400 transition-colors">Features</a></li>
-                        <li><a href="#how-it-works" class="text-gray-400 hover:text-primary-400 transition-colors">How It Works</a></li>
                         <li><a href="/alumni/register" class="text-gray-400 hover:text-primary-400 transition-colors">Join Network</a></li>
                     </ul>
                 </div>

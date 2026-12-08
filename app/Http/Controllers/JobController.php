@@ -193,6 +193,11 @@ class JobController extends Controller
      */
     public function store(Request $request)
     {
+        // Jobs are posted by administrators only (from the dashboard).
+        if (! Auth::guard('web')->user()?->isAdmin()) {
+            abort(403, 'Only administrators can post jobs.');
+        }
+
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'company' => 'required|string|max:255',

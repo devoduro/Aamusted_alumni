@@ -25,6 +25,10 @@
                 <p class="mt-1 text-4xl font-bold" style="color:#9E1C60">GH₵ {{ number_format($invoice->payable, 2) }}</p>
             </div>
 
+            @if($invoice->plan->is_activation && $st !== 'paid')
+                <div class="rounded-lg p-3 text-sm" style="background:rgba(245,173,24,.15)">Pay the annual dues to <strong>activate your alumni account</strong>. You can also pay later from your dashboard after signing in.</div>
+            @endif
+
             @if(session('pay_error'))
                 <div class="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{{ session('pay_error') }}</div>
             @endif
@@ -33,6 +37,7 @@
                 <div class="rounded-xl bg-green-50 p-4 text-center">
                     <p class="text-lg font-semibold text-green-700">Payment received. Thank you!</p>
                     <p class="mt-1 text-sm text-green-700">Paid {{ $invoice->paid_at?->format('d M Y, H:i') }}. A receipt SMS has been sent.</p>
+                    @if($invoice->plan->is_activation)<p class="mt-2 text-sm font-semibold text-green-800">Your account is now active.</p><a href="{{ route('login') }}" class="mt-3 inline-block rounded-lg px-5 py-2 text-sm font-semibold text-white" style="background:#9E1C60">Sign in</a>@endif
                 </div>
             @elseif($st === 'cancelled')
                 <div class="rounded-xl bg-gray-100 p-4 text-center text-sm text-gray-600">This invoice was cancelled. Please contact the alumni office.</div>

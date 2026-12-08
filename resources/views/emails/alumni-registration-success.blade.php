@@ -206,6 +206,14 @@
                 </div>
             </div>
             
+            @if(!empty($payUrl))
+            <div style="background:#fff7e0;border:2px solid #F5AD18;border-radius:10px;padding:22px;margin:25px 0;text-align:center;">
+                <h3 style="margin:0 0 8px;color:#9E1C60;">⚡ Activate your account</h3>
+                <p style="margin:0 0 16px;font-size:15px;">Pay the annual dues of <strong>GH₵{{ number_format((float) ($fee ?? 50), 2) }}</strong> with Mobile Money to activate your membership.</p>
+                <a href="{{ $payUrl }}" style="display:inline-block;background:#9E1C60;color:#fff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:8px;">Pay GH₵{{ number_format((float) ($fee ?? 50), 0) }} &amp; activate</a>
+            </div>
+            @endif
+
             <div class="highlight-box">
                 <h3>🚀 What Happens Next?</h3>
                 <ul>
