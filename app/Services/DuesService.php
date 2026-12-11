@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\MemberPayment;
 use App\Support\Phone;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
@@ -129,7 +130,9 @@ class DuesService
     public function request(DuesInvoice $invoice, string $mobile, string $network): void
     {
         $attempt = $invoice->payment_attempts + 1;
-        $orderId = 'DUES-' . $invoice->reference . '-' . $attempt;
+        // Unique per request: Speso refuses a reused order_id, and a previous try may have reached it even if we never heard back.
+        $orderId = 'DUES-' . $invoice->reference . '-' . $attempt . '-' . strtoupper(Str::random(4));
+        $invoice->update(['payment_order_id' => $orderId]);   // so a late webhook or a status check can still find it
 
         SpesoClient::make()->requestCollection($orderId, $mobile, $network, $invoice->payable, "USTED Alumni dues {$invoice->period_label}");
 
