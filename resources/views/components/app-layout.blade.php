@@ -153,7 +153,7 @@
                         <span class="font-medium">Home</span>
                     </a>
                     
-                    <a href="{{ route('member.profile') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-yellow-50 rounded-xl group {{ request()->routeIs('member.profile') ? 'shadow-md' : '' }}">
+                    <a href="{{ route('member.profile') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-yellow-50 rounded-xl group {{ request()->routeIs('member.profile') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('member.profile') ? 'background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);' : '' }}">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);">
                             <i class="fas fa-user-edit text-white"></i>
                         </div>
@@ -193,14 +193,14 @@
                         <h3 class="text-xs font-semibold uppercase tracking-wider text-purple-600">Contribute</h3>
                     </div>
                     
-                    <a href="#donate-section" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 rounded-xl group">
+                    <a href="{{ route('dashboard') }}#donate-section" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 rounded-xl group">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #EC4899 0%, #A855F7 100%);">
                             <i class="fas fa-hand-holding-heart text-white"></i>
                         </div>
                         <span class="font-medium">Make Donation</span>
                     </a>
                     
-                    <a href="{{ route('member-payments.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-emerald-50 hover:to-cyan-50 rounded-xl group {{ request()->routeIs('member-payments.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('member-payments.*') ? 'background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);' : '' }}">
+                    <a href="{{ route('dashboard') }}#my-dues" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-emerald-50 hover:to-cyan-50 rounded-xl group">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);">
                             <i class="fas fa-coins text-white"></i>
                         </div>
@@ -213,11 +213,11 @@
                         <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500">Account</h3>
                     </div>
                     
-                    <a href="{{ route('profile') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-slate-50 hover:to-gray-50 rounded-xl group {{ request()->routeIs('profile*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('profile*') ? 'background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(107, 114, 128, 0.1) 100%);' : '' }}">
+                    <a href="{{ route('member.payments.history') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-slate-50 hover:to-gray-50 rounded-xl group {{ request()->routeIs('member.payments.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('member.payments.*') ? 'background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(107, 114, 128, 0.1) 100%);' : '' }}">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #64748B 0%, #6B7280 100%);">
-                            <i class="fas fa-user-circle text-white"></i>
+                            <i class="fas fa-receipt text-white"></i>
                         </div>
-                        <span class="font-medium">My Profile</span>
+                        <span class="font-medium">Payment History</span>
                     </a>
                     
                     <a href="{{ route('password.change') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 transition-all duration-200 hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50 rounded-xl group {{ request()->routeIs('password.*') ? 'shadow-md' : '' }}" style="{{ request()->routeIs('password.*') ? 'background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%);' : '' }}">
@@ -438,7 +438,7 @@
                         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-stone-500 to-stone-600 flex items-center justify-center">
                             <i class="fas fa-history text-white text-sm"></i>
                         </div>
-                        <span>Activity Logs</span>
+                        <span>Activity &amp; Visitor Logs</span>
                     </a>
                 </div>
                 @else

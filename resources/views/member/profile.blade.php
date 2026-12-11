@@ -1,6 +1,7 @@
 @extends('member.layouts.app')
 
 @section('title', 'My Profile')
+@section('subtitle', 'Your details, photo and password')
 
 @section('content')
 <div class="min-h-screen bg-gray-50">

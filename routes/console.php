@@ -13,3 +13,6 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('dues:send')->dailyAt('08:00')->withoutOverlapping()->name('dues-send');
 // Speso's callback is the fast path, not a guarantee: sweep for anything it missed.
 Schedule::command('speso:reconcile')->everyMinute()->withoutOverlapping()->runInBackground()->name('speso-reconcile');
+
+// Visitor log: keep 180 days of page views.
+Schedule::call(fn () => \App\Models\SiteVisit::where('created_at', '<', now()->subDays(180))->delete())->dailyAt('03:00')->name('prune-site-visits');

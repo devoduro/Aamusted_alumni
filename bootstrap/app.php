@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         ]);
         $middleware->validateCsrfTokens(except: ['webhooks/*']); // Speso posts server-to-server; the request is signed instead
-        $middleware->web(append: [\App\Http\Middleware\SecurityHeaders::class]);
+        $middleware->web(append: [\App\Http\Middleware\SecurityHeaders::class, \App\Http\Middleware\TrackVisits::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

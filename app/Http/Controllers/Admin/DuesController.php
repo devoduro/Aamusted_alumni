@@ -8,6 +8,7 @@ use App\Models\DuesInvoice;
 use App\Models\DuesPlan;
 use App\Models\Member;
 use App\Models\MemberPayment;
+use App\Models\PaymentAttempt;
 use App\Services\DuesService;
 use App\Services\SpesoClient;
 use Illuminate\Http\Request;
@@ -108,6 +109,49 @@ class DuesController extends Controller
 
     /** Printable report of dues and/or contributions. */
     /** Everyone who has paid dues: who, how much, when, and whether it activated their account. */
+    /** Every mobile money prompt members started, successful and failed, with the reason for each failure. */
+    public function attempts(Request $request)
+    {
+        $groups = ['successful' => ['completed'], 'failed' => ['failed', 'expired'], 'pending' => ['requested', 'awaiting', 'review']];
+        $query = PaymentAttempt::query()->with(['member:id,first_name,last_name,student_id,phone,email', 'payment:id,receipt_number'])
+            ->when(isset($groups[$request->input('status')]), fn ($q) => $q->whereIn('status', $groups[$request->status]))
+            ->when(in_array($request->input('kind'), ['dues', 'advance'], true), fn ($q) => $q->where('kind', $request->kind))
+            ->when($request->filled('member'), fn ($q) => $q->where('member_id', (int) $request->member))
+            ->when($request->filled('from'), fn ($q) => $q->whereDate('created_at', '>=', $request->from))
+            ->when($request->filled('to'), fn ($q) => $q->whereDate('created_at', '<=', $request->to))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $s = '%' . $request->q . '%';
+                $q->where(fn ($w) => $w->where('mobile', 'like', $s)->orWhere('order_id', 'like', $s)->orWhere('speso_reference', 'like', $s)
+                    ->orWhereHas('member', fn ($m) => $m->where('first_name', 'like', $s)->orWhere('last_name', 'like', $s)->orWhere('phone', 'like', $s)->orWhere('email', 'like', $s)->orWhere('student_id', 'like', $s)));
+            })
+            ->latest('id');
+
+        if ($request->boolean('export')) {
+            return response()->streamDownload(function () use ($query) {
+                $out = fopen('php://output', 'w');
+                fputcsv($out, ['Date', 'Name', 'Index number', 'Member phone', 'Paid for', 'Type', 'Amount (GHS)', 'Network', 'MoMo number', 'Status', 'Reason', 'Speso reference', 'Receipt', 'Order ID']);
+                $query->clone()->lazyById(200)->each(function (PaymentAttempt $a) use ($out) {
+                    $m = $a->member;
+                    fputcsv($out, [$a->created_at?->format('Y-m-d H:i:s'), trim(($m?->first_name ?? '') . ' ' . ($m?->last_name ?? '')), $m?->student_id, $m?->phone, $a->description,
+                        $a->kind === 'advance' ? 'Advance' : 'Dues', $a->amount, $a->network, $a->mobile, $a->status_label, $a->failure_reason, $a->speso_reference, $a->payment?->receipt_number, $a->order_id]);
+                });
+                fclose($out);
+            }, 'payment-attempts-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv']);
+        }
+
+        $base = $query->clone()->reorder();
+        $totals = [
+            'all' => $base->clone()->count(),
+            'successful' => $base->clone()->where('status', 'completed')->count(),
+            'failed' => $base->clone()->whereIn('status', $groups['failed'])->count(),
+            'pending' => $base->clone()->whereIn('status', $groups['pending'])->count(),
+            'received' => (float) $base->clone()->where('status', 'completed')->sum('amount'),
+        ];
+        $attempts = $query->paginate(30)->withQueryString();
+
+        return view('admin.dues.attempts', compact('attempts', 'totals'));
+    }
+
     public function paid(Request $request)
     {
         $query = DuesInvoice::query()->where('status', 'paid')

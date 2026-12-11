@@ -40,6 +40,11 @@ class MemberAuthController extends Controller
         ->first();
 
         if (!$member || !Hash::check($password, $member->password)) {
+            \App\Models\ActivityLog::create([
+                'user_id' => $member?->id ?? 0, 'user_type' => \App\Models\Member::class, 'action' => 'login_failed',
+                'description' => 'Failed member sign-in for "' . \Illuminate\Support\Str::limit($loginField, 80) . '"' . ($member ? ' (wrong password)' : ' (no active account)'),
+                'ip_address' => $request->ip(), 'user_agent' => $request->userAgent(),
+            ]);
             throw ValidationException::withMessages([
                 'login' => ['The provided credentials are incorrect.'],
             ]);
@@ -48,6 +53,7 @@ class MemberAuthController extends Controller
         Auth::guard('member')->login($member, $request->boolean('remember'));
 
         $request->session()->regenerate();
+        \App\Services\ActivityLogger::log('login', "Member signed in ({$member->email})");
 
         return redirect()->intended(route('member.dashboard'));
     }
@@ -57,6 +63,7 @@ class MemberAuthController extends Controller
      */
     public function logout(Request $request)
     {
+        \App\Services\ActivityLogger::log('logout', 'Member signed out');
         Auth::guard('member')->logout();
 
         $request->session()->invalidate();

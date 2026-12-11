@@ -16,6 +16,7 @@
             <h2 class="text-lg font-semibold">Paid members</h2>
             <div class="flex gap-2">
                 <a href="{{ route('admin.dues.index') }}" class="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"><i class="fas fa-arrow-left mr-1"></i>Dues</a>
+                <a href="{{ route('admin.dues.attempts') }}" class="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"><i class="fas fa-list mr-1"></i>All attempts</a>
                 <a href="{{ route('admin.dues.awaiting') }}" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 hover:bg-amber-100"><i class="fas fa-bell mr-1"></i>Awaiting activation ({{ number_format($awaiting) }})</a>
                 <a href="{{ route('admin.dues.paid', array_merge(request()->query(), ['export' => 1])) }}" class="rounded-lg bg-gray-800 px-3 py-2 text-sm font-medium text-white hover:bg-gray-900"><i class="fas fa-download mr-1"></i>Export CSV</a>
             </div>

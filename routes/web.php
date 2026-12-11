@@ -173,6 +173,7 @@ Route::middleware(['auth:web,member', 'member.first.login'])->group(function () 
 // Admin-only Routes
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
+    Route::get('/activity-logs/visitors', [ActivityLogController::class, 'visitors'])->name('activity-logs.visitors');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 });
 
@@ -761,6 +762,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin/dues')->name('admin.dues.')-
     Route::get('/', [\App\Http\Controllers\Admin\DuesController::class, 'index'])->name('index');
     Route::get('/report', [\App\Http\Controllers\Admin\DuesController::class, 'report'])->name('report');
     Route::get('/paid', [\App\Http\Controllers\Admin\DuesController::class, 'paid'])->name('paid');
+    Route::get('/attempts', [\App\Http\Controllers\Admin\DuesController::class, 'attempts'])->name('attempts');
     Route::get('/awaiting', [\App\Http\Controllers\Admin\DuesController::class, 'awaiting'])->name('awaiting');
     Route::post('/awaiting/remind-all', [\App\Http\Controllers\Admin\DuesController::class, 'remindAllActivation'])->middleware('throttle:3,1')->name('awaiting.remind-all');
     Route::post('/awaiting/{member}/remind', [\App\Http\Controllers\Admin\DuesController::class, 'remindActivation'])->middleware('throttle:30,1')->name('awaiting.remind');
