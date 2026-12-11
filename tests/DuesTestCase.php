@@ -87,6 +87,7 @@ abstract class DuesTestCase extends TestCase
             $t->unsignedBigInteger('member_payment_id')->nullable();
             $t->timestamps();
         });
+        (include base_path('database/migrations/2026_12_11_000001_create_payment_attempts_table.php'))->up();
         Schema::create('dues_credit_entries', function ($t) {
             $t->id();
             $t->unsignedBigInteger('member_id');

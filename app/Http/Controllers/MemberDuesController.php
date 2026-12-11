@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\DuesCreditTopup;
+use App\Models\MemberPayment;
+use App\Models\PaymentAttempt;
 use App\Services\DuesCreditService;
 use App\Services\SpesoClient;
 use App\Support\Phone;
@@ -57,6 +59,47 @@ class MemberDuesController extends Controller
         }
 
         return redirect($dues->activationInvoice($member)->payUrl());
+    }
+
+    /** Every payment the member made or tried: online attempts (failed ones included) plus payments recorded by the office. */
+    public function history(Request $request)
+    {
+        $member = $request->user('member');
+        $filter = in_array($request->query('status'), ['successful', 'failed', 'pending'], true) ? $request->query('status') : 'all';
+
+        $attempts = PaymentAttempt::where('member_id', $member->id)->latest('id')->get();
+        $onlinePaymentIds = $attempts->pluck('member_payment_id')->filter()->all();
+        $statusMap = ['completed' => 'successful', 'failed' => 'failed', 'expired' => 'failed', 'requested' => 'pending', 'awaiting' => 'pending', 'review' => 'pending'];
+
+        $rows = $attempts->map(fn (PaymentAttempt $a) => [
+            'date' => $a->created_at,
+            'description' => $a->description,
+            'amount' => (float) $a->amount,
+            'method' => trim('Mobile Money ' . (SpesoClient::NETWORKS[$a->network] ?? $a->network) . ($a->mobile ? ' · ' . substr($a->mobile, 0, 3) . '****' . substr($a->mobile, -3) : '')),
+            'reference' => $a->payment?->receipt_number ?? $a->speso_reference,
+            'group' => $statusMap[$a->status] ?? 'pending',
+            'label' => $a->status_label,
+            'note' => $a->failure_reason,
+        ])->concat(
+            MemberPayment::where('member_id', $member->id)->whereNotIn('id', $onlinePaymentIds)->get()->map(fn (MemberPayment $p) => [
+                'date' => $p->created_at ?? $p->payment_date,
+                'description' => $p->description ?: ucwords(str_replace('_', ' ', (string) $p->payment_type)),
+                'amount' => (float) $p->amount,
+                'method' => ucwords(str_replace('_', ' ', (string) $p->payment_method)),
+                'reference' => $p->receipt_number,
+                'group' => $p->status === 'confirmed' ? 'successful' : ($p->status === 'pending' ? 'pending' : 'failed'),
+                'label' => ucfirst((string) $p->status),
+                'note' => null,
+            ])
+        )->sortByDesc('date')->values();
+
+        $counts = ['all' => $rows->count()] + $rows->countBy('group')->all() + ['successful' => 0, 'failed' => 0, 'pending' => 0];
+        $totalPaid = $rows->where('group', 'successful')->sum('amount');
+        $shown = $filter === 'all' ? $rows : $rows->where('group', $filter)->values();
+        $page = new \Illuminate\Pagination\LengthAwarePaginator($shown->forPage((int) $request->query('page', 1), 20)->values(), $shown->count(), 20,
+            null, ['path' => $request->url(), 'query' => $request->query()]);
+
+        return view('member.payments.index', compact('page', 'counts', 'filter', 'totalPaid'));
     }
 
     /** Polled while the member approves the prompt; asks Speso so it works without webhooks. */

@@ -359,6 +359,7 @@ Route::prefix('member')->name('member.')->group(function () {
         Route::post('/activation/pay', [App\Http\Controllers\MemberDuesController::class, 'activate'])->middleware('throttle:10,1')->name('activation.pay');
         Route::post('/dues/topup', [App\Http\Controllers\MemberDuesController::class, 'topup'])->middleware('throttle:6,1')->name('dues.topup');
         Route::get('/dues/topup/{reference}', [App\Http\Controllers\MemberDuesController::class, 'status'])->middleware('throttle:60,1')->name('dues.topup.status');
+        Route::get('/payments', [App\Http\Controllers\MemberDuesController::class, 'history'])->name('payments.history');
         Route::post('/enable-mentoring', [App\Http\Controllers\MemberAuthController::class, 'enableMentoring'])->name('enable-mentoring');
         
         // Mentorship routes

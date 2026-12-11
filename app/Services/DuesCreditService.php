@@ -6,6 +6,7 @@ use App\Models\DuesCreditEntry;
 use App\Models\DuesCreditTopup;
 use App\Models\Member;
 use App\Models\MemberPayment;
+use App\Models\PaymentAttempt;
 use App\Support\Phone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -32,13 +33,20 @@ class DuesCreditService
     {
         $topup = DuesCreditTopup::create(['member_id' => $member->id, 'amount' => round($amount, 2), 'status' => 'awaiting']);
         $orderId = self::ORDER_PREFIX . $topup->reference;
+        $log = PaymentAttempt::create([
+            'member_id' => $member->id, 'kind' => 'advance', 'dues_credit_topup_id' => $topup->id, 'order_id' => $orderId,
+            'description' => 'Dues paid in advance', 'amount' => $topup->amount, 'network' => $network, 'mobile' => Phone::clean($mobile), 'status' => 'requested',
+        ]);
 
         try {
             SpesoClient::make()->requestCollection($orderId, $mobile, $network, (float) $topup->amount, 'USTED Alumni dues payment');
         } catch (Throwable $e) {
+            PaymentAttempt::markSendFailed($log, $e);   // the attempt stays in the member's history; the top-up itself is dropped
+            $log->update(['dues_credit_topup_id' => null]);
             $topup->delete();
             throw $e;
         }
+        $log->update(['status' => 'awaiting']);
 
         $topup->update(['payment_order_id' => $orderId, 'payment_network' => $network, 'payment_mobile' => Phone::clean($mobile), 'payment_requested_at' => now()]);
 
@@ -70,6 +78,7 @@ class DuesCreditService
         if ($status === 'failed') {
             if ($topup->status === 'awaiting') {
                 $topup->update(['status' => 'failed']);
+                PaymentAttempt::resolve($topup->payment_order_id, 'failed', $reference, null, 'Declined, cancelled or insufficient balance. Nothing was charged.');
             }
 
             return $topup->fresh()->status;
@@ -79,6 +88,7 @@ class DuesCreditService
         }
         if ($topup->status === 'awaiting' && $amount !== null && bccomp((string) $amount, number_format((float) $topup->amount, 2, '.', ''), 2) !== 0) {
             Log::warning('Speso dues top-up amount mismatch; left for manual review', ['topup' => $topup->reference, 'expected' => $topup->amount, 'received' => $amount]);
+            PaymentAttempt::resolve($topup->payment_order_id, 'review', $reference, null, 'Amount received differs from the amount requested; the dues office will review it.');
 
             return 'mismatch';
         }
@@ -108,6 +118,8 @@ class DuesCreditService
 
             return true;
         });
+
+        PaymentAttempt::resolve($topup->payment_order_id, 'completed', $reference, $topup->fresh()->member_payment_id);
 
         if ($first) {
             $member = $topup->member()->first();

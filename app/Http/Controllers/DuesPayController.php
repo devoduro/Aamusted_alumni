@@ -65,6 +65,7 @@ class DuesPayController extends Controller
             $invoice->refresh();
             if ($invoice->status === 'awaiting' && $invoice->payment_requested_at?->lte(now()->subMinutes((int) config('services.speso.prompt_timeout', 30)))) {
                 $invoice->update(['status' => 'pending']);
+                \App\Models\PaymentAttempt::expire($invoice->payment_order_id);
             }
         }
 

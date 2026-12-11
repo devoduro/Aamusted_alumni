@@ -7,6 +7,7 @@ use App\Models\DuesInvoice;
 use App\Models\DuesPlan;
 use App\Models\Member;
 use App\Models\MemberPayment;
+use App\Models\PaymentAttempt;
 use App\Support\Phone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -132,9 +133,23 @@ class DuesService
         $attempt = $invoice->payment_attempts + 1;
         // Unique per request: Speso refuses a reused order_id, and a previous try may have reached it even if we never heard back.
         $orderId = 'DUES-' . $invoice->reference . '-' . $attempt . '-' . strtoupper(Str::random(4));
+        PaymentAttempt::expire($invoice->payment_order_id, 'Replaced by a newer payment attempt.');
         $invoice->update(['payment_order_id' => $orderId]);   // so a late webhook or a status check can still find it
 
-        SpesoClient::make()->requestCollection($orderId, $mobile, $network, $invoice->payable, "USTED Alumni dues {$invoice->period_label}");
+        $invoice->loadMissing('plan');
+        $log = PaymentAttempt::create([
+            'member_id' => $invoice->member_id, 'kind' => 'dues', 'dues_invoice_id' => $invoice->id, 'order_id' => $orderId,
+            'description' => trim(($invoice->plan?->name ?? 'Alumni dues') . ' ' . $invoice->period_label),
+            'amount' => $invoice->payable, 'network' => $network, 'mobile' => Phone::clean($mobile), 'status' => 'requested',
+        ]);
+
+        try {
+            SpesoClient::make()->requestCollection($orderId, $mobile, $network, $invoice->payable, "USTED Alumni dues {$invoice->period_label}");
+        } catch (Throwable $e) {
+            PaymentAttempt::markSendFailed($log, $e);
+            throw $e;
+        }
+        $log->update(['status' => 'awaiting']);
 
         $invoice->update([
             'status' => 'awaiting', 'payment_order_id' => $orderId, 'payment_attempts' => $attempt,
@@ -175,15 +190,18 @@ class DuesService
         if ($status === 'completed') {
             if ($invoice->status !== 'paid' && $amount !== null && bccomp((string) $amount, number_format($invoice->payable, 2, '.', ''), 2) !== 0) {
                 Log::warning('Speso dues amount mismatch; left for manual review', ['invoice' => $invoice->reference, 'expected' => $invoice->payable, 'received' => $amount]);
+                PaymentAttempt::resolve($invoice->payment_order_id, 'review', $reference, null, 'Amount received differs from the amount due; the dues office will review it.');
 
                 return 'mismatch';
             }
             $this->settle($invoice, $reference, $network);
+            PaymentAttempt::resolve($invoice->payment_order_id, 'completed', $reference, $invoice->fresh()->member_payment_id);
 
             return 'paid';
         }
 
         if ($status === 'failed') {
+            PaymentAttempt::resolve($invoice->payment_order_id, 'failed', $reference, null, 'Declined, cancelled or insufficient balance. Nothing was charged.');
             DB::transaction(function () use ($invoice) {
                 $row = DuesInvoice::lockForUpdate()->find($invoice->id);
                 if ($row->status === 'awaiting') {

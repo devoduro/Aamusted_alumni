@@ -76,6 +76,9 @@
                 <a href="{{ route('member.dashboard') }}#donate-section" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl text-gray-700 hover:bg-gray-100">
                     <i class="fas fa-credit-card mr-3 w-5 text-center"></i>Pay Dues
                 </a>
+                <a href="{{ route('member.payments.history') }}" class="flex items-center px-3 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('member.payments.*') ? 'text-white shadow' : 'text-gray-700 hover:bg-gray-100' }}" style="{{ request()->routeIs('member.payments.*') ? 'background:#9E1C60' : '' }}">
+                    <i class="fas fa-receipt mr-3 w-5 text-center"></i>Payment History
+                </a>
 
                 <div class="border-t border-gray-200 my-4"></div>
 

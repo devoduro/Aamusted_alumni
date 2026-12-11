@@ -24,6 +24,7 @@ class ReconcileSpesoPayments extends Command
                 isset($stats[$state]) && $stats[$state]++;
                 if ($state === 'awaiting' && $i->fresh()->payment_requested_at->lte(now()->subMinutes($timeout))) {
                     $i->update(['status' => 'pending']);
+                    \App\Models\PaymentAttempt::expire($i->payment_order_id);
                     $stats['reset']++;
                 }
             });
@@ -34,6 +35,7 @@ class ReconcileSpesoPayments extends Command
                 $state === 'completed' && $stats['paid']++;
                 if ($state === 'awaiting' && $t->fresh()->payment_requested_at->lte(now()->subMinutes($timeout))) {
                     $t->update(['status' => 'failed']);
+                    \App\Models\PaymentAttempt::expire($t->payment_order_id);
                     $stats['reset']++;
                 }
             });
