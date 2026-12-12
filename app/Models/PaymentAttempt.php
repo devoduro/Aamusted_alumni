@@ -37,18 +37,26 @@ class PaymentAttempt extends Model
         return self::LABELS[$this->status] ?? ucfirst($this->status);
     }
 
-    /** The prompt could not be sent at all. Keeps the reason in words a member understands. */
+    /** Plain-language reason a prompt could not be sent, safe to show members and admins. */
+    public static function reasonFor(Throwable $e): string
+    {
+        $msg = trim($e->getMessage());
+
+        return match (true) {
+            str_contains($msg, 'connect to payment provider') => 'Mobile money service was not responding. Nothing was charged.',
+            str_contains($msg, 'not whitelisted') => 'Online payment is unavailable: this website\'s server is not approved by the payment provider (Speso IP whitelist). Nothing was charged.',
+            str_contains($msg, 'API key') => 'Online payment is unavailable: the payment provider rejected the website\'s API key. Nothing was charged.',
+            default => 'Prompt could not be sent: ' . mb_substr($msg, 0, 150),
+        };
+    }
+
+    /** The prompt could not be sent at all. */
     public static function markSendFailed(?self $attempt, Throwable $e): void
     {
         if (! $attempt) {
             return;
         }
-        $msg = $e->getMessage();
-        $reason = match (true) {
-            str_contains($msg, 'connect to payment provider') => 'Mobile money service was not responding. Nothing was charged.',
-            str_contains($msg, 'not whitelisted'), str_contains($msg, 'API key') => 'Online payment was unavailable. Nothing was charged.',
-            default => 'Prompt could not be sent: ' . mb_substr($msg, 0, 150),
-        };
+        $reason = self::reasonFor($e);
         $attempt->update(['status' => 'failed', 'failure_reason' => $reason]);
     }
 

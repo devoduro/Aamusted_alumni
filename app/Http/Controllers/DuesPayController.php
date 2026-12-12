@@ -48,9 +48,7 @@ class DuesPayController extends Controller
         } catch (Throwable $e) {
             report($e);
 
-            return redirect($invoice->payUrl())->with('pay_error', str_contains($e->getMessage(), 'connect to payment provider')
-                ? 'The mobile money service is not responding right now. Nothing was charged. Please try again in a few minutes.'
-                : 'We could not send the payment prompt. Check the number and network, then try again.');
+            return redirect($invoice->payUrl())->with('pay_error', \App\Models\PaymentAttempt::reasonFor($e));
         }
 
         return redirect($invoice->payUrl());
