@@ -346,7 +346,8 @@ Route::get('/programs/{program}/registration/{registration}/file/{fileIndex}', [
 Route::prefix('member')->name('member.')->group(function () {
     // Guest routes
     Route::middleware('guest:member')->group(function () {
-        Route::get('/login', [App\Http\Controllers\MemberAuthController::class, 'showLoginForm'])->name('login');
+        // One sign-in page for everyone: /login accepts staff, and members by email or index number.
+        Route::get('/login', fn () => redirect()->route('login'))->name('login');
         Route::post('/login', [App\Http\Controllers\MemberAuthController::class, 'login']);
     });
 
