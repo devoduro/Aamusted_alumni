@@ -1,0 +1,912 @@
+[
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Construction Technology and Management with Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Plumbing and Gas Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Ed. Applied Technology (Building Construction and Wood)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Wood Technology with Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Automotive and Mechanical Technology Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Welding and Fabrication Engineering Technology with Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Architecture and Civil Engineering",
+  "faculty": "FTE",
+  "name": "B.Ed. Design and Communication Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "Diploma in Construction Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Architecture and Civil Engineering",
+  "faculty": "FTE",
+  "name": "Diploma in Architecture and Digital Construction",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "Diploma in Wood Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Automotive and Mechanical Technology Education",
+  "faculty": "FTE",
+  "name": "Diploma in Welding and Fabrication Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Mechanical Engineering Technology Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Mechanical Engineering Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Automotive Engineering Technology Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Electrical and Electronics Engineering with Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Electrical and Electronics Engineering",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Civil Engineering",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Biomedical Equipment Engineering",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Sc. Renewable Energy Engineering with Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. Applied Technology (Electrical and Electronics)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. Applied Technology (Automotive and Mechanical)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. STEM (Engineering with Biomedical Science)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. STEM (Engineering with Manufacturing)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. STEM (Engineering with Robotics)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "Diploma in Automotive Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "Diploma in Mechanical Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "B.Sc. Fashion Design and Textiles Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Art and Design Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Home Economics (Clothing and Textiles)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "B.Sc. Catering and Hospitality Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Home Economics (Food and Nutrition)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "Diploma in Fashion Design and Textiles",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "Diploma in Catering and Hospitality",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Information Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Cyber Security and Digital Forensics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Statistical Computing",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Computing with Artificial Intelligence (AI)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Computing with Internet of Things (IOT)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Information Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Mathematics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Mathematics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "Diploma in Cyber Security and Digital Forensics",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "Diploma in Information Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "B.Ed. English",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "B.Ed. French",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "B.Ed. Arabic",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "B.Ed. Ghanaian Language (Asante Twi)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "B.Ed. Social Studies",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "B.Ed. Geography",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "B.Ed. Early Grade",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "B.Ed. Upper Primary",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "B.Ed. Physical Education and Health",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "Postgraduate Diploma in Education",
+  "degree": "diploma",
+  "years": 1
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Accounting",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Banking and Finance",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Ed. Business Studies (Accounting)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Procurement and Supply Chain Management",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Business Information Systems",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Marketing",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Economics with Social Studies",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Economics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.B.A. Management",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Ed. Business Studies (Management)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Ed. Economics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Entrepreneurship Education",
+  "faculty": "IEDEI",
+  "name": "B.Sc. Entrepreneurship Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Entrepreneurship Education",
+  "faculty": "IEDEI",
+  "name": "B.Sc. Marketing and Entrepreneurship",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Competency-Based Training",
+  "faculty": "ICBTR",
+  "name": "Diploma in Education, Competency-Based Training (CBT)",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "B.Ed. Agricultural Science",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "B.Sc. Agricultural Science Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Agricultural Economics and Extension Education",
+  "faculty": "FAE",
+  "name": "B.Sc. Agribusiness Management and Entrepreneurship",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Agricultural Engineering and Mechanisation Education",
+  "faculty": "FAE",
+  "name": "B.Sc. Agricultural Engineering, Technology and Innovations Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "B.Sc. Nutrition and Dietetics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "B.Sc. Biological Sciences",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "B.Ed. Biology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Integrated Science Education",
+  "faculty": "FSE",
+  "name": "B.Ed. General Science",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Integrated Science Education",
+  "faculty": "FSE",
+  "name": "B.Ed. Mathematics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Chemistry Education",
+  "faculty": "FSE",
+  "name": "B.Ed. Chemistry",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Physics Education",
+  "faculty": "FSE",
+  "name": "B.Ed. Physics",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Environmental Health and Sanitation Education",
+  "faculty": "FEHE",
+  "name": "B.Sc. Environmental Health and Sanitation",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Environmental Health and Sanitation Education",
+  "faculty": "FEHE",
+  "name": "B.Sc. Occupational Health and Safety",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "B.Sc. Public Health (Nutrition)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "B.Sc. Public Health (Health Promotion)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "B.Sc. Public Health (Disease Control)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. Early Grade",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. Physical Education and Health",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. English",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. Ghanaian Language (Asante Twi)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. French",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Studies",
+  "faculty": "FEGS",
+  "name": "B.Ed. Arabic",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "Master of Arts in Educational Leadership",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "Master of Philosophy in Accounting",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "Master of Philosophy in Business Management",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "Master of Philosophy in Catering and Hospitality",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "Master of Philosophy in Construction Management",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "Master of Philosophy in Educational Leadership",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "Master of Philosophy in English",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "Master of Philosophy in Information Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "Master of Philosophy in Mathematics Education",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "Master of Science in Information Technology Education",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "Master of Technology in Catering and Hospitality",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "Master of Technology in Construction Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Electrical and Electronics Technology Education",
+  "faculty": "FTE",
+  "name": "Master of Technology in Electrical and Electronics Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Automotive and Mechanical Technology Education",
+  "faculty": "FTE",
+  "name": "Master of Technology in Mechanical Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "Masters in Business Administration (Accounting)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "Masters in Business Administration (Finance)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "Masters in Business Administration (Human Resource Management and Organisational Behaviour)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "Masters in Business Administration (Marketing)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "Postgraduate Diploma in Education (ITPDLL)",
+  "degree": "diploma",
+  "years": 1
+ },
+ {
+  "dept": "Department of Integrated Science Education",
+  "faculty": "FSE",
+  "name": "M.Ed. Science",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "M.Ed. Agriculture (Crop Science Option)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "M.Ed. Agriculture (Soil Science Option)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Animal Science Education",
+  "faculty": "FAE",
+  "name": "M.Ed. Agriculture (Animal Science Option)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Agricultural Economics and Extension Education",
+  "faculty": "FAE",
+  "name": "M.Ed. Agriculture (Agricultural Economics and Extension Option)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "M.Phil. Crop/Soil Science",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Animal Science Education",
+  "faculty": "FAE",
+  "name": "M.Phil. Animal Science",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Agricultural Economics and Extension Education",
+  "faculty": "FAE",
+  "name": "M.Phil. Agribusiness Management and Entrepreneurship",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Agricultural Economics and Extension Education",
+  "faculty": "FAE",
+  "name": "M.Phil. Agricultural Extension and Rural Entrepreneurship",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "1 Year Top-Up to M.Phil. Crop/Soil Science",
+  "degree": "master",
+  "years": 1
+ },
+ {
+  "dept": "Department of Animal Science Education",
+  "faculty": "FAE",
+  "name": "1 Year Top-Up to M.Phil. Animal Science",
+  "degree": "master",
+  "years": 1
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "M.Phil. Biology Education",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "M.Phil. Biology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "M.Phil. Science Education",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "M.Phil. Public Health",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "Master of Public Health (MPH)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Public Health Education",
+  "faculty": "FEHE",
+  "name": "M.Phil. Environmental and Occupational Health Education",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Environmental Health and Sanitation Education",
+  "faculty": "FEHE",
+  "name": "M.Phil. Environmental Sanitation and Hygiene",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Environmental Health and Sanitation Education",
+  "faculty": "FEHE",
+  "name": "M.Phil. Water and Environmental Management",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Crop and Soil Science Education",
+  "faculty": "FAE",
+  "name": "PhD. Crop/Soil Science",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Animal Science Education",
+  "faculty": "FAE",
+  "name": "PhD. Animal Science",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "PhD Biology",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Biological Science Education",
+  "faculty": "FSE",
+  "name": "PhD Biology Education",
+  "degree": "phd",
+  "years": 3
+ }
+]
