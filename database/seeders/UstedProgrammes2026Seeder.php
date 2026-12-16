@@ -41,6 +41,10 @@ class UstedProgrammes2026Seeder extends Seeder
                 $exists = AcademicProgram::withTrashed()->whereIn('department_id', $facultyDeptIds->push($deptId))->get(['name'])
                     ->contains(fn ($p) => $this->key($p->name) === $key);
                 if ($exists) {
+                    // A programme this seeder created earlier moves if its department was corrected.
+                    AcademicProgram::where('code', 'like', 'P26-%')->whereIn('department_id', $facultyDeptIds)->get()
+                        ->filter(fn ($p) => $this->key($p->name) === $key && $p->department_id !== $deptId)
+                        ->each(fn ($p) => $p->update(['department_id' => $deptId]));
                     continue;
                 }
 
@@ -73,10 +77,22 @@ class UstedProgrammes2026Seeder extends Seeder
             $this->department($dCode, $dName, $f->id);
         }
 
-        $fet = Faculty::where('code', 'FET')->first();
-        if ($fet) {
-            $this->department('DET', 'Department of Engineering and Technology', $fet->id);
+        // Departments listed on the faculty pages (usted.edu.gh/fet, /fbe-main-1, /fecs-main) that the departments table does not show.
+        $extra = [
+            'FET' => [['DMAE-F', 'Department of Mechanical and Automotive Engineering'], ['DEEE-F', 'Department of Electrical and Electronics Engineering'], ['DCE-F', 'Department of Civil Engineering']],
+            'FBE' => [['DECE', 'Department of Economics Education'], ['DHRMBS', 'Department of Human Resource Management and Business Strategy']],
+            'FECS' => [['DEL-K', 'Department of Educational Leadership (Kumasi)']],
+        ];
+        foreach ($extra as $fCode => $list) {
+            $fid = Faculty::where('code', $fCode)->value('id');
+            foreach ($list as [$dCode, $dName]) {
+                if ($fid) {
+                    $this->department($dCode, $dName, $fid);
+                }
+            }
         }
+        // The single placeholder created earlier for Engineering is replaced by its three real departments.
+        Department::where('code', 'DET')->update(['is_active' => false]);
     }
 
     private function department(string $code, string $name, int $facultyId): void

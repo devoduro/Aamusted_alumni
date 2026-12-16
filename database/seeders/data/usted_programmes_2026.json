@@ -70,105 +70,105 @@
   "years": 2
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Sc. Mechanical Engineering Technology Education",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Sc. Mechanical Engineering Technology",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Sc. Automotive Engineering Technology Education",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Sc. Electrical and Electronics Engineering with Education",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Sc. Electrical and Electronics Engineering",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Civil Engineering",
   "faculty": "FET",
   "name": "B.Sc. Civil Engineering",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Sc. Biomedical Equipment Engineering",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Sc. Renewable Energy Engineering with Education",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Ed. Applied Technology (Electrical and Electronics)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Ed. Applied Technology (Automotive and Mechanical)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Ed. STEM (Engineering with Biomedical Science)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Ed. STEM (Engineering with Manufacturing)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Ed. STEM (Engineering with Robotics)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "Diploma in Automotive Technology",
   "degree": "diploma",
   "years": 2
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "Diploma in Mechanical Technology",
   "degree": "diploma",
@@ -532,7 +532,7 @@
   "years": 4
  },
  {
-  "dept": "Department of Physics Education",
+  "dept": "Department of Integrated Science Education",
   "faculty": "FSE",
   "name": "B.Ed. Physics",
   "degree": "bachelor",
@@ -1001,14 +1001,14 @@
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Electrical and Electronics Engineering",
   "faculty": "FET",
   "name": "B.Ed. Applied Technology (Electrical and Electronics) (Sandwich)",
   "degree": "bachelor",
   "years": 4
  },
  {
-  "dept": "Department of Engineering and Technology",
+  "dept": "Department of Mechanical and Automotive Engineering",
   "faculty": "FET",
   "name": "B.Ed. Applied Technology (Automotive and Mechanical) (Sandwich)",
   "degree": "bachelor",
@@ -1034,5 +1034,362 @@
   "name": "B.Ed. Home Economics (Food and Nutrition) (Sandwich)",
   "degree": "bachelor",
   "years": 4
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "MPhil Mechanical Engineering Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "MPhil Automotive Engineering Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "MTech Mechanical Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "MTech Automotive Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "B.Sc. Welding and Fabrication Technology Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mechanical and Automotive Engineering",
+  "faculty": "FET",
+  "name": "Diploma in Welding and Fabrication Technology",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "MPhil Power Systems Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "MTech Electrical and Electronics Engineering",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "B.Sc. Electrical and Electronics Engineering with Education (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "B.Sc. Renewable Energy Engineering",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "Diploma in Electrical and Electronics Engineering",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Electrical and Electronics Engineering",
+  "faculty": "FET",
+  "name": "Diploma in Renewable Energy Engineering",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "PhD. Construction Technology",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "PhD. Construction Management",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "M.Phil. Construction Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "M.Phil. Construction Management",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "M.Tech. Construction Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "M.Tech. Construction Management",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Plumbing, Gas and Sanitary Technology",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "2-year Diploma in Construction Technology (Sandwich)",
+  "degree": "diploma",
+  "years": 2
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "PhD. Wood Science and Technology",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "M.Phil. Wood Science and Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "M.Tech. Wood Science and Technology",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Wood Science and Technology Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Wood Technology with Education (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Sc. Construction Technology and Management with Education (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "M.Phil. Information Technology (Weekend)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "MSc. Information Technology Education (Sandwich)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "One Year Top-Up MSc. Information Technology Education",
+  "degree": "master",
+  "years": 1
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "PhD. Mathematics Education",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "M.Phil. Mathematics Education (Weekend)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "M.Ed. Mathematics Education (Sandwich)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Mathematics Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Economics Education",
+  "faculty": "FBE",
+  "name": "B.A. Economics with Social Studies Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Economics Education",
+  "faculty": "FBE",
+  "name": "B.A. Economics Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Economics Education",
+  "faculty": "FBE",
+  "name": "B.A. Social Studies with Economics Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Human Resource Management and Business Strategy",
+  "faculty": "FBE",
+  "name": "B.Bus. Administration (Human Resource Management)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Human Resource Management and Business Strategy",
+  "faculty": "FBE",
+  "name": "B.Bus. Administration (Executive Office Administration)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Human Resource Management and Business Strategy",
+  "faculty": "FBE",
+  "name": "B.Bus. Administration (Secretarial Education)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Bus. Administration (Management)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Administration (Accounting)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Accounting Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Administration (Banking and Finance)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Administration (Procurement and Supply Chain Management)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Management Education",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Marketing and Entrepreneurship (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Educational Leadership (Kumasi)",
+  "faculty": "FECS",
+  "name": "M.A. Educational Leadership",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Educational Leadership (Kumasi)",
+  "faculty": "FECS",
+  "name": "M.Phil. Educational Leadership (Educational Leadership Dept.)",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Educational Leadership (Kumasi)",
+  "faculty": "FECS",
+  "name": "PhD. Educational Leadership",
+  "degree": "phd",
+  "years": 3
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "M.Phil. Teaching and Learning",
+  "degree": "master",
+  "years": 2
+ },
+ {
+  "dept": "Department of Interdisciplinary Studies",
+  "faculty": "FECS",
+  "name": "Postgraduate Diploma in Teaching and Learning in Higher Education (PGDTLHE)",
+  "degree": "diploma",
+  "years": 1
+ },
+ {
+  "dept": "Department of Languages Education",
+  "faculty": "FECS",
+  "name": "M.Phil. English",
+  "degree": "master",
+  "years": 2
  }
 ]
