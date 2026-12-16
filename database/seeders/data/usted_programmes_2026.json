@@ -387,7 +387,7 @@
  {
   "dept": "Department of Management Studies",
   "faculty": "FBE",
-  "name": "B.Sc. Procurement and Supply Chain Management",
+  "name": "B.Sc. Procurement and Supply Chain Management (formerly Purchasing and Supply)",
   "degree": "bachelor",
   "years": 4
  },
@@ -908,5 +908,131 @@
   "name": "PhD Biology Education",
   "degree": "phd",
   "years": 3
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Accounting (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Procurement and Supply Chain Management (formerly Purchasing and Supply) (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Accounting Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Banking and Finance (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Economics (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.B.A. Management (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Management Studies",
+  "faculty": "FBE",
+  "name": "B.Sc. Marketing (Weekend/Evening)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Information Technology (Weekend)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Sc. Mathematics (Weekend)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Information Technology Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Information Technology (Weekend)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Mathematics (Weekend)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Mathematics Education",
+  "faculty": "FASME",
+  "name": "B.Ed. Mathematics (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Construction Technology and Management Education",
+  "faculty": "FTE",
+  "name": "B.Ed. Applied Technology (Building Construction and Wood) (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Architecture and Civil Engineering",
+  "faculty": "FTE",
+  "name": "B.Ed. Design and Communication Technology (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. Applied Technology (Electrical and Electronics) (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Engineering and Technology",
+  "faculty": "FET",
+  "name": "B.Ed. Applied Technology (Automotive and Mechanical) (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Art and Design Technology (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Fashion and Textiles Design Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Home Economics (Clothing and Textiles) (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
+ },
+ {
+  "dept": "Department of Catering and Hospitality Education",
+  "faculty": "FVE",
+  "name": "B.Ed. Home Economics (Food and Nutrition) (Sandwich)",
+  "degree": "bachelor",
+  "years": 4
  }
 ]
