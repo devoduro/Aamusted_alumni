@@ -586,6 +586,7 @@
     const facultySelect = document.getElementById('faculty-select');
     const departmentSelect = document.getElementById('department-select');
     const programSelect = document.getElementById('program-select');
+    let facultyDepartments = [];
     
     // Faculty change handler
     facultySelect.addEventListener('change', async function() {
@@ -613,6 +614,7 @@
             try {
                 const response = await fetch(`/api/academic/departments/faculty/${facultyId}`);
                 const departments = await response.json();
+                facultyDepartments = departments;
                 
                 departmentSelect.innerHTML = '<option value="">Select Department</option>';
                 departments.forEach(dept => {
@@ -653,13 +655,24 @@
                 const programs = await response.json();
                 
                 programSelect.innerHTML = '<option value="">Select Program</option>';
-                programs.forEach(prog => {
+                const addOption = (parent, prog, deptId) => {
                     const option = document.createElement('option');
                     option.value = prog.name;
                     option.setAttribute('data-program-id', prog.id);
+                    option.setAttribute('data-dept-id', deptId);
                     option.textContent = prog.name;
-                    programSelect.appendChild(option);
-                });
+                    parent.appendChild(option);
+                };
+                programs.forEach(prog => addOption(programSelect, prog, departmentId));
+
+                // A programme is easy to look for under the wrong department (e.g. Procurement under Accounting),
+                // so the faculty's other programmes are listed underneath; picking one switches the department.
+                const others = facultyDepartments.filter(d => String(d.id) !== String(departmentId));
+                const lists = await Promise.all(others.map(d => fetch(`/api/academic/programs/department/${d.id}`).then(r => r.json()).then(list => [d, list]).catch(() => [d, []])));
+                const group = document.createElement('optgroup');
+                group.label = 'Other programmes in this faculty';
+                lists.forEach(([d, list]) => list.forEach(prog => addOption(group, prog, d.id)));
+                if (group.children.length) programSelect.appendChild(group);
                 programSelect.disabled = false;
             } catch (error) {
                 console.error('Error loading programs:', error);
@@ -677,6 +690,16 @@
         
         // Update hidden program ID field
         document.getElementById('program-id-input').value = programId || '';
+
+        // Chose a programme from another department of the faculty: move the department selection with it.
+        const deptId = selectedOption.getAttribute('data-dept-id');
+        if (deptId && deptId !== document.getElementById('department-id-input').value) {
+            const match = [...departmentSelect.options].find(o => o.getAttribute('data-department-id') === deptId);
+            if (match) {
+                departmentSelect.value = match.value;
+                document.getElementById('department-id-input').value = deptId;
+            }
+        }
     });
     
     // Trigger change event if faculty is pre-selected (for edit mode)
